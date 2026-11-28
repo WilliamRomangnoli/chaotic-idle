@@ -1,0 +1,1 @@
+Feche o Godot. Copie a pasta chaotic_hud para a pasta Godot, mesclando e substituindo pvp_hud.gd. Requer a atualizacao PvP anterior. Nao substitui o servidor nem os controles. Teste localmente antes de publicar.

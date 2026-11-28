@@ -1,0 +1,1 @@
+Copie chaotic_hud para a pasta Godot e substitua os arquivos. Requer HUD V2 e integracao PvP anterior. Nao altera servidor.

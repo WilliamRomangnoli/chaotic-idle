@@ -1,0 +1,1 @@
+Base: HUD V4. Feche Godot, faca backup e substitua apenas pvp_online.gd na raiz do projeto. Nao altere servidor. Teste soco, skills, erro de ataque e golpe final. Maxxor usa cor e inclinacao; Frafdo usa frames hurt e cor. Nao testado no motor Godot.

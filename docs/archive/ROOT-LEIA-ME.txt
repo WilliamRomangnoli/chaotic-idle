@@ -1,0 +1,10 @@
+CHAOTIC IDLE — MVP PVP
+1. Extraia o ZIP. Godot/ contém o projeto completo; Servidor/ contém o servidor Python WebSocket.
+2. Para testar localmente: instale Python 3.11+, abra terminal em Servidor e execute:
+   python -m pip install -r requirements.txt
+   python server.py
+3. Abra Godot/project.godot. Execute duas instâncias do jogo (ou exporte Web e sirva localmente). Selecione Modo batalha 1v1, criatura, confirmar. O endereço padrão é ws://127.0.0.1:8765.
+4. Para internet: crie repositório GitHub com os arquivos de Servidor na raiz. No Render crie Web Service Python, conecte o repositório, build: pip install -r requirements.txt ; start: python server.py. Escolha plano gratuito se disponível. O servidor usa PORT automaticamente. Não use serviço Static Site.
+5. Copie o domínio do serviço Render e substitua a URL em Godot/pvp_config.gd por wss://SEU-SERVICO.onrender.com (sem https://). Exporte Web como index.html, compacte todos os arquivos na raiz do ZIP e substitua no itch.io. Não publique o ZIP de código-fonte no itch.io.
+6. Abra Chrome e Edge, nomes diferentes, selecione criaturas e confirme. ESC cancela a busca ou abandona a partida. A fila é FIFO, salas independentes. Tempo máximo 180 segundos; maior energia vence, empate se igual. Desconexão dá vitória ao outro.
+Limitações: protótipo sem autenticação, reconexão ou persistência. Servidor valida movimento, cooldown e dano, mas usa colisões e tempos aproximados dos efeitos solo. Pulo visual não evita dano. Não há previsão de movimento no cliente; latência pode ser perceptível. Godot e exportação Web ainda não foram executados neste ambiente. Teste antes de publicar. Servidor Python escolhido em vez de Node.js.

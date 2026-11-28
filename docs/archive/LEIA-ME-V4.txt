@@ -1,0 +1,1 @@
+Requer HUD V3 instalada. Feche Godot, faça backup e copie os dois scripts mantendo os caminhos. Não altere pvp_config.gd nem o servidor. A escala e posição da arena são apenas visuais. Teste PC e celular antes de publicar.
