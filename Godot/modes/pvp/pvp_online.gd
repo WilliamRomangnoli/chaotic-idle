@@ -17,6 +17,7 @@ var combat_started := false
 var countdown_label: Label
 var fight_time := 0.0
 var finished := false
+var result_screen: CanvasLayer
 var elapsed := 0.0
 var send_timer := 0.0
 var pending_attack := -1
@@ -54,10 +55,6 @@ func _ready() -> void:
 		finished = true
 
 func _process(delta: float) -> void:
-	if finished:
-		if socket.get_ready_state() == WebSocketPeer.STATE_CLOSING:
-			socket.poll()
-		return
 	elapsed += delta
 	socket.poll()
 	var state := socket.get_ready_state()
@@ -70,6 +67,8 @@ func _process(delta: float) -> void:
 			if msg is Dictionary:
 				_message(msg)
 	elif state == WebSocketPeer.STATE_CLOSED or (not joined and elapsed > 120.0):
+		if is_instance_valid(result_screen):
+			result_screen.call("unavailable")
 		status.text = "Conexão encerrada. Volte e tente novamente."
 		finished = true
 		return
@@ -111,6 +110,8 @@ func _message(msg: Dictionary) -> void:
 		"waiting":
 			status.text = "Buscando adversário... (ESC ou seta para cancelar)"
 		"match":
+			if finished:
+				_reset_round()
 			you = int(msg.you)
 			for i in 2:
 				var p: Dictionary = msg.players[i]
@@ -156,12 +157,12 @@ func _message(msg: Dictionary) -> void:
 			_setup_countdown()
 			_show_countdown(int(msg.get("countdown", 0)))
 		"state":
-			if you >= 0:
+			if you >= 0 and not finished:
 				_update_players(msg.players)
 				_show_countdown(int(msg.get("countdown", 0)))
 				status.text = "PVP 1V1  |  %ds" % int(msg.remaining)
 		"attack":
-			if you >= 0:
+			if you >= 0 and not finished:
 				_effect(msg)
 		"result":
 			if finished:
@@ -189,7 +190,36 @@ func _message(msg: Dictionary) -> void:
 			result.outcome = 0 if winner == -1 else (1 if winner == you else -1)
 			result.reason = str(msg.get("reason", ""))
 			add_child(result)
-			socket.close()
+			result_screen = result
+			result.rematch_requested.connect(func(): _send({"type":"rematch"}))
+			result.exit_requested.connect(func(): _send({"type":"leave_result"}))
+		"rematch_requested":
+			if is_instance_valid(result_screen):
+				result_screen.call("opponent_requested")
+		"rematch_unavailable":
+			if is_instance_valid(result_screen):
+				result_screen.call("unavailable")
+
+func _reset_round() -> void:
+	for child in get_children():
+		if child != layer and child != navigation:
+			remove_child(child)
+			child.queue_free()
+	fighters.clear()
+	targets.clear()
+	health_bars.clear()
+	hit_tweens.clear()
+	hit_started.clear()
+	result_screen = null
+	mobile_controls = null
+	finished = false
+	combat_started = false
+	fight_time = 0.0
+	send_timer = 0.0
+	pending_attack = -1
+	pending_jump = false
+	navigation.show()
+	navigation.set_process_input(true)
 
 func _setup_countdown() -> void:
 	var overlay := CanvasLayer.new()

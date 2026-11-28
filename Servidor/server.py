@@ -15,6 +15,8 @@ def snapshot(r):
 async def finish(r,winner,reason):
     if r['done']: return
     r['done']=True
+    r['votes']=set()
+    r['eligible']=reason!='desconexão'
     await broadcast(r,dict(type='result',winner=winner,reason=reason))
 async def tick(r):
     try:
@@ -49,6 +51,38 @@ async def tick(r):
             e=[p['energy'] for p in r['p']]
             if min(e)==0 or now>=r['end']: await finish(r,-1 if e[0]==e[1] else int(e[1]>e[0]),'energia' if min(e)==0 else 'tempo')
     finally: rooms.pop(r['id'],None)
+async def start_match(pair):
+    rid=uuid.uuid4().hex
+    start=time.monotonic()+3
+    room=dict(start=start,id=rid,ws=[q[0] for q in pair],p=[player(q[1],q[2],i) for i,q in enumerate(pair)],end=start+180,hits=[],done=False)
+    rooms[rid]=room
+    for w in room['ws']: clients[w]=room
+    await asyncio.gather(*(send(w,dict(type='match',you=i,players=room['p'],countdown=3)) for i,w in enumerate(room['ws'])))
+    asyncio.create_task(tick(room))
+
+async def leave_result(ws,r):
+    if clients.get(ws) is r: clients[ws]=None
+    if r.get('eligible'):
+        r['eligible']=False
+        r['votes'].clear()
+        other=r['ws'][1-r['ws'].index(ws)]
+        if clients.get(other) is r:
+            await send(other,dict(type='rematch_unavailable'))
+
+async def request_rematch(ws,r):
+    if not r.get('eligible') or any(clients.get(w) is not r for w in r['ws']):
+        await send(ws,dict(type='rematch_unavailable'))
+        return
+    r['votes'].add(ws)
+    if len(r['votes'])==2:
+        r['eligible']=False
+        await start_match([(w,p['name'],p['creature']) for w,p in zip(r['ws'],r['p'])])
+    else:
+        await send(ws,dict(type='rematch_waiting'))
+        other=r['ws'][1-r['ws'].index(ws)]
+        if clients.get(other) is r:
+            await send(other,dict(type='rematch_requested'))
+
 async def handler(ws):
     clients[ws]=None
     try:
@@ -62,13 +96,11 @@ async def handler(ws):
                 if c not in ('MAXXOR','FRAFDO') or not isinstance(name,str): continue
                 queue.append((ws,name[:24] or 'Player',c)); await send(ws,{'type':'waiting'})
                 if len(queue)>=2:
-                    pair=[queue.pop(0),queue.pop(0)]; rid=uuid.uuid4().hex
-                    start=time.monotonic()+3
-                    room=dict(start=start,id=rid,ws=[q[0] for q in pair],p=[player(q[1],q[2],i) for i,q in enumerate(pair)],end=start+180,hits=[],done=False)
-                    rooms[rid]=room
-                    for i,w in enumerate(room['ws']): clients[w]=room
-                    await asyncio.gather(*(send(w,dict(type='match',you=i,players=room['p'],countdown=3)) for i,w in enumerate(room['ws'])))
-                    asyncio.create_task(tick(room))
+                    await start_match([queue.pop(0),queue.pop(0)])
+            elif r and r['done'] and t=='rematch':
+                await request_rematch(ws,r)
+            elif r and r['done'] and t=='leave_result':
+                await leave_result(ws,r)
             elif r and not r['done'] and t=='input':
                 i=r['ws'].index(ws); p=r['p'][i]; now=time.monotonic()
                 if now < r['start']: continue
@@ -87,6 +119,7 @@ async def handler(ws):
     finally:
         queue[:]=[q for q in queue if q[0]!=ws]; r=clients.pop(ws,None)
         if r and not r['done']: await finish(r,1-r['ws'].index(ws),'desconexão')
+        elif r: await leave_result(ws,r)
 async def main():
     async with serve(handler,'0.0.0.0',int(os.getenv('PORT','8765')),max_size=4096,ping_interval=20): await asyncio.Future()
 if __name__=='__main__': asyncio.run(main())
