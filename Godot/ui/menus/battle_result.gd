@@ -3,6 +3,10 @@ extends CanvasLayer
 var outcome: int = 0
 var reason: String = ""
 var leaving := false
+signal rematch_requested
+signal exit_requested
+var rematch_button: Button
+var rematch_status: Label
 
 func _ready() -> void:
 	layer = 50
@@ -36,7 +40,15 @@ func _ready() -> void:
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(detail)
 	column.add_child(HSeparator.new())
-	var again := _button("PLAY AGAIN", Color("594722"))
+	rematch_status = Label.new()
+	rematch_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(rematch_status)
+	rematch_button = _button("REMATCH", Color("594722"))
+	column.add_child(rematch_button)
+	rematch_button.pressed.connect(_request_rematch)
+	if reason == "desconexão":
+		unavailable()
+	var again := _button("NEW MATCH", Color("26262c"))
 	column.add_child(again)
 	again.pressed.connect(_leave.bind("res://modes/pvp/pvp_online.tscn"))
 	var menu := _button("MAIN MENU", Color("26262c"))
@@ -67,6 +79,7 @@ func _leave(path: String) -> void:
 	if leaving:
 		return
 	leaving = true
+	exit_requested.emit()
 	call_deferred("_change", path)
 
 func _change(path: String) -> void:
@@ -77,3 +90,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_leave("res://ui/menus/main_menu.tscn")
+
+func _request_rematch() -> void:
+	rematch_button.disabled = true
+	rematch_status.text = "Waiting for opponent..."
+	rematch_requested.emit()
+
+func opponent_requested() -> void:
+	if not rematch_button.disabled:
+		rematch_status.text = "Opponent wants a rematch!"
+
+func unavailable() -> void:
+	rematch_button.disabled = true
+	rematch_status.text = "Rematch unavailable"
