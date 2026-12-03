@@ -1,0 +1,236 @@
+{
+  "creatures": {
+    "MAXXOR": {
+      "courage": 110,
+      "power": 75,
+      "wisdom": 90,
+      "speed": 60,
+      "elements": [
+        "fire",
+        "earth"
+      ],
+      "battlegear": "",
+      "tribe": "overworld",
+      "energy": 100,
+      "ability": "heal"
+    },
+    "FRAFDO": {
+      "courage": 80,
+      "power": 75,
+      "wisdom": 45,
+      "speed": 85,
+      "elements": [],
+      "battlegear": "",
+      "tribe": "overworld",
+      "energy": 100,
+      "ability": "support"
+    },
+    "CHAOR": {
+      "courage": 100,
+      "power": 85,
+      "wisdom": 60,
+      "speed": 65,
+      "elements": [
+        "fire"
+      ],
+      "battlegear": "",
+      "tribe": "underworld",
+      "energy": 100,
+      "ability": "counter"
+    },
+    "MUDEENU": {
+      "courage": 55,
+      "power": 35,
+      "wisdom": 70,
+      "speed": 30,
+      "elements": [],
+      "battlegear": "",
+      "tribe": "mipedian",
+      "energy": 100,
+      "ability": "first_strike"
+    },
+    "ODU_BATHAX": {
+      "courage": 55,
+      "power": 60,
+      "wisdom": 50,
+      "speed": 40,
+      "elements": [
+        "earth"
+      ],
+      "battlegear": "",
+      "tribe": "danian",
+      "energy": 100,
+      "mandiblor": false,
+      "energy_per_mandiblor": 5,
+      "ability": "mandiblor"
+    }
+  },
+  "gears": {
+    "viledriver": {
+      "fire": 5
+    },
+    "aqua_shield": {
+      "energy": 5,
+      "heal": 15
+    },
+    "cyclance": {
+      "grant": "air"
+    },
+    "diamond_of_vlaric": {
+      "grant": "earth"
+    },
+    "dragon_pulse": {
+      "courage": 25
+    },
+    "elixir_of_tenacity": {
+      "courage": 10,
+      "speed": 10,
+      "energy": 10,
+      "power_min": 50
+    },
+    "whepcrack": {
+      "power": 15,
+      "fire": 5,
+      "fire_tribe": "underworld"
+    },
+    "gauntlets_of_might": {
+      "power": 25
+    },
+    "liquilizer": {
+      "grant": "water"
+    },
+    "mipedian_cactus": {
+      "wisdom": 15,
+      "board_move_mugic": 1
+    },
+    "mowercycle": {
+      "speed": 25
+    },
+    "mugicians_lyre": {
+      "mugic": 1
+    },
+    "vlaric_shard": {
+      "earth": 5
+    },
+    "torwegg": {
+      "air": 5
+    },
+    "nexus_fuse": {
+      "energy": 5,
+      "damage": 15
+    },
+    "phobia_mask": {
+      "intimidate": {
+        "courage": 10,
+        "power": 10
+      }
+    },
+    "riverland_star": {
+      "courage": 15,
+      "water_heal": 5
+    },
+    "prism_of_vacuity": {
+      "energy": 5,
+      "reduce_power": 20
+    },
+    "pyroblaster": {
+      "grant": "fire"
+    },
+    "ring_of_naarin": {
+      "power": 10,
+      "wisdom": 10,
+      "energy": 10,
+      "courage_min": 50
+    },
+    "staff_of_wisdom": {
+      "wisdom": 25
+    },
+    "stone_mail": {
+      "energy": 50,
+      "immobile": true,
+      "no_abilities": true,
+      "incoming": 5
+    },
+    "talisman_of_the_mandiblor": {
+      "speed": 15
+    },
+    "torrent_krinth": {
+      "water": 5
+    },
+    "orb_of_foresight": {
+      "opening_choice_count": 3
+    }
+  },
+  "attacks": {
+    "MAXXOR": [
+      {
+        "name": "Rock Wave",
+        "base": 5,
+        "elements": {
+          "earth": 5
+        },
+        "check": [
+          "wisdom",
+          75,
+          10
+        ],
+        "parts": 5
+      },
+      {
+        "name": "Shadow Strike",
+        "base": 0,
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      {
+        "name": "Lavalanche",
+        "base": 10,
+        "elements": {
+          "fire": 5,
+          "earth": 5
+        }
+      }
+    ],
+    "FRAFDO": [
+      {
+        "name": "Ektoplasm",
+        "base": 0,
+        "check": [
+          "power",
+          50,
+          5
+        ]
+      },
+      {
+        "name": "Skeletal Strike",
+        "base": 10,
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      {
+        "name": "Power Pulse",
+        "base": 10,
+        "challenge": [
+          "power",
+          15,
+          10
+        ],
+        "parts": 7
+      }
+    ]
+  },
+  "basic": 10,
+  "locations": {
+    "cordac_falls": {
+      "initiative_tribe": "overworld",
+      "energy_bonus": 5,
+      "required_tribe": "overworld"
+    }
+  }
+}
