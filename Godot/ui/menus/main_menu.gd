@@ -65,8 +65,8 @@ func _build_ui() -> void:
     root.add_child(options)
 
     _add_option(options, "MODO BATALHA 1 V 1", "LUTA RÁPIDA E CAÓTICA", "⚔", Color(0.95, 0.22, 0.10), true, _open_pvp)
-    _add_option(options, "TESTE DE VOO", "TESTE DE SISTEMA DE VOO", "✦", Color(0.05, 0.72, 0.91), false, _show_unavailable)
-    _add_option(options, "TESTE DE PERSONAGEM SOLO", "VALORIZAÇÃO DE HERÓI", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
+    _add_option(options, "DECK BUILDER", "MONTE SEU DECK", "✦", Color(0.05, 0.72, 0.91), true, _open_deck)
+    _add_option(options, "TREINAMENTO COM DECKS", "TESTE SUAS CARTAS CONTRA O DUMMY", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
 
     status_label = Label.new()
     status_label.text = "A/ENTER  SELECIONAR     B/ESC  VOLTAR"
@@ -131,7 +131,7 @@ func _add_option(parent: VBoxContainer, title_text: String, subtitle_text: Strin
     parent.add_child(button)
 
 func _open_solo() -> void:
-    get_tree().change_scene_to_file("res://ui/menus/solo_selection.tscn")
+    get_tree().change_scene_to_file("res://ui/menus/deck_training_selection.tscn")
 
 func _open_pvp() -> void:
     get_tree().change_scene_to_file(PVP_SCENE)
@@ -162,3 +162,6 @@ func _option_style(bg: Color, border: Color, border_size: int) -> StyleBoxFlat:
     style.content_margin_top = 12
     style.content_margin_bottom = 12
     return style
+
+func _open_deck() -> void:
+    get_tree().change_scene_to_file("res://ui/menus/deck_builder.tscn")

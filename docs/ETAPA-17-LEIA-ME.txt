@@ -1,0 +1,10 @@
+ETAPA 17.1–17.7 — consolidação incremental
+Base: chaotic-idle-main(20261202-234944).zip. Extraia sobre o projeto. Atualize cliente e servidor juntos (assinatura de catálogo mudou). Nenhuma exclusão necessária.
+Auditoria: catálogos existentes reaproveitados; referências legadas em solo_battle_base e tcg_rules.attacks mantidas por compatibilidade; arquivos combat/maxxor e combat/frafdo não removidos.
+Criaturas: metadados de scripts/retratos centralizados; instanciação PvP/treino compartilhado e HUD usam catálogo. Equipamento padrão removido do perfil; testes antigos equipam explicitamente Vile Driver.
+Ataques: catálogo existente e sete executores preservados; API de dano aceita attack_ids, fallback legado mantido.
+Mugics: execução de efeitos comum; cura reativa e custos preservados. Novos efeitos exigem testes de regras e interface.
+Battlegears: regras existentes preservadas, redução de disciplina usa executor comum.
+Localizações: registro compartilhado de mapa, máscara, dimensões, spawns, arte e minimapa. Cordac é único mapa cadastrado; treino continua Cordac. Novos mapas precisam de recursos e regras TCG.
+Efeitos: executor comum para cura, dano, disciplinas e estados temporários; não substitui todas as regras específicas (reações, equipamentos, geometria).
+Validação: 56 testes Python aprovados; geração de catálogos --check aprovada. Godot não disponível: compilação, exportação Web e partida real pendentes.

@@ -1,4 +1,4 @@
-extends Siado
+extends CombatCreature
 
 const FRAF_DIR := [2, 2, 0, 3, 3, 3, 1, 2]
 const FRAF_ANIMS := {
