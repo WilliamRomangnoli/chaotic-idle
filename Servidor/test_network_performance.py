@@ -16,7 +16,7 @@ async def main():
         url='ws://127.0.0.1:'+str(listener.sockets[0].getsockname()[1])
         async with connect(url) as a,connect(url) as b:
             for i,w in enumerate((a,b)):
-                await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,name=str(i),deck=sample(11+i))))
+                await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,map_revision='cordac-187',name=str(i),deck=sample(11+i))))
                 if i == 0: await until(w,lambda m:m['type']=='waiting')
             for w in (a,b): await until(w,lambda m:m['type']=='match')
             await until(a,lambda m:m['type']=='state' and not m['countdown'])

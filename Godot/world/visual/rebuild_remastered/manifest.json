@@ -1,0 +1,411 @@
+{
+  "source": "lib/perim/cordac_world.dart",
+  "scale": 0.5,
+  "tile": 32,
+  "size": [
+    4096,
+    4096
+  ],
+  "spawn": [
+    2048,
+    3955
+  ],
+  "routes_original": [
+    [
+      [
+        4096,
+        8100
+      ],
+      [
+        4096,
+        7910
+      ],
+      [
+        3490,
+        7740
+      ],
+      [
+        2810,
+        7360
+      ],
+      [
+        2280,
+        6770
+      ],
+      [
+        2100,
+        6150
+      ],
+      [
+        1530,
+        5580
+      ],
+      [
+        1710,
+        5110
+      ],
+      [
+        1960,
+        4580
+      ],
+      [
+        1810,
+        4170
+      ],
+      [
+        2220,
+        3770
+      ],
+      [
+        2920,
+        3160
+      ]
+    ],
+    [
+      [
+        4096,
+        8100
+      ],
+      [
+        4096,
+        7910
+      ],
+      [
+        4760,
+        7750
+      ],
+      [
+        5420,
+        7350
+      ],
+      [
+        6000,
+        6690
+      ],
+      [
+        6460,
+        6160
+      ],
+      [
+        6790,
+        5650
+      ],
+      [
+        6500,
+        5150
+      ],
+      [
+        6120,
+        4680
+      ],
+      [
+        6380,
+        4200
+      ],
+      [
+        5750,
+        3710
+      ],
+      [
+        5272,
+        3160
+      ]
+    ]
+  ],
+  "assets": [
+    {
+      "path": "agua/neblina.png",
+      "sha256": "6e26e5a66554d9745f7716a947b6adb6970922ebddbb5d4e0c349319e8d64bd5",
+      "size": [
+        182,
+        88
+      ]
+    },
+    {
+      "path": "agua/queda-corpo.png",
+      "sha256": "b37b8a343c0083cd5dcfb64be09508c47f068a4d05fe2c38513b123a4fce964a",
+      "size": [
+        67,
+        177
+      ]
+    },
+    {
+      "path": "agua/queda-estreita.png",
+      "sha256": "bb843a33c4c7ef26c64971492f2dc4c11d6a56cfc8c6026fd6b48eb38f07a5a3",
+      "size": [
+        22,
+        174
+      ]
+    },
+    {
+      "path": "agua/queda-lateral.png",
+      "sha256": "368b4954a2297624d9db94d9d355be97ad904e3e06b8bacc05b2a3e685ddcbd9",
+      "size": [
+        91,
+        156
+      ]
+    },
+    {
+      "path": "agua/queda-nascente.png",
+      "sha256": "c74a165c5a5f68207552382385f70697e3ddafd89af4cb5d0e073c1f18836d3b",
+      "size": [
+        123,
+        179
+      ]
+    },
+    {
+      "path": "agua/queda-profundidade.png",
+      "sha256": "55fab835ae1552272d44d599373288d7c4b75d19e460dc98db70ef51eae30eca",
+      "size": [
+        98,
+        176
+      ]
+    },
+    {
+      "path": "bordas/borda-leste.png",
+      "sha256": "c99d985916b56b291b675792a669384fa5f9b753e307698ce90bb886c9725d20",
+      "size": [
+        149,
+        193
+      ]
+    },
+    {
+      "path": "bordas/borda-norte.png",
+      "sha256": "44ef439993718b50a1707878e8aac1f8f670a9df6ab948e1ac1ed515ab77b46e",
+      "size": [
+        176,
+        119
+      ]
+    },
+    {
+      "path": "bordas/borda-oeste.png",
+      "sha256": "3c4242a6778626dceb6922e3a20ff67ee2271644a3ba71d771a7e5cc93e68d23",
+      "size": [
+        149,
+        193
+      ]
+    },
+    {
+      "path": "bordas/borda-sudeste.png",
+      "sha256": "fe31f1a5ca1fc9ae2023839e9eb3c1be4672bfeecb1fc2f736cf4ebf36a56ea9",
+      "size": [
+        166,
+        192
+      ]
+    },
+    {
+      "path": "bordas/borda-sudoeste.png",
+      "sha256": "060a3e2e507d1223f50a9d5259f4c3e4ff7f7821e05d8c54d0248bd6d9421f60",
+      "size": [
+        166,
+        192
+      ]
+    },
+    {
+      "path": "bordas/borda-sul.png",
+      "sha256": "b7adb6b1835f390cba5a6a2214a3d941c75bd0c15be7a0737e75144d515e19b7",
+      "size": [
+        177,
+        116
+      ]
+    },
+    {
+      "path": "paredoes/canto-direito.png",
+      "sha256": "a01b404ac454a375d1668a3f15e87a16cff348c9452212c025111a2424e79a7c",
+      "size": [
+        146,
+        197
+      ]
+    },
+    {
+      "path": "paredoes/canto-esquerdo.png",
+      "sha256": "4cab75cb92a1f601d525207ffa3ee4d1168839e3bc6d8784dd323b1b88cd2560",
+      "size": [
+        142,
+        196
+      ]
+    },
+    {
+      "path": "paredoes/coluna-estreita.png",
+      "sha256": "d89a2bf67817352f04a61717fcabc3fe59e8ceba08bdbdea908e272baade9a66",
+      "size": [
+        74,
+        194
+      ]
+    },
+    {
+      "path": "paredoes/coluna-larga.png",
+      "sha256": "3263f40bbd25d9834ed8b0b29083b4b9522d6362642ab0def88bb495b2ff50f3",
+      "size": [
+        153,
+        198
+      ]
+    },
+    {
+      "path": "paredoes/parede-cipos.png",
+      "sha256": "3459f9c63333f7c39a25502af5fef3761a23609a25fcc3d2face41dd795f42dc",
+      "size": [
+        150,
+        197
+      ]
+    },
+    {
+      "path": "paredoes/parede-reta.png",
+      "sha256": "2ced8c21cbde6bea6ad23834f21c0349ef9926dcfb46c2ef253b88359cddba96",
+      "size": [
+        142,
+        197
+      ]
+    },
+    {
+      "path": "plataformas/degrau-quebrado.png",
+      "sha256": "96e5bd1cae2327b7261d5ab05e23f403f27669ed76c86066622b7d4b695a83e9",
+      "size": [
+        164,
+        106
+      ]
+    },
+    {
+      "path": "plataformas/pedras-pequenas.png",
+      "sha256": "c0157e9f25cc249d522c39ba9cc0240114463e1d34662e446672eb638ece7018",
+      "size": [
+        93,
+        57
+      ]
+    },
+    {
+      "path": "plataformas/plataforma-musgo.png",
+      "sha256": "b8e62525b490938bcdb4835c4ce87c3759971d215f929a177be4adc6e6e6b7a4",
+      "size": [
+        178,
+        154
+      ]
+    },
+    {
+      "path": "plataformas/plataforma-niveis.png",
+      "sha256": "618ecef4bbfb1cde6b3cfb0b5b15cf7647a8e4f1e04893a233f5eb3e43ab2db4",
+      "size": [
+        162,
+        166
+      ]
+    },
+    {
+      "path": "plataformas/plataforma-pequena.png",
+      "sha256": "b6b843e8b15dc12e9815b6ab28c2fc7875d211dc2c32ce87853313c377156ae8",
+      "size": [
+        110,
+        127
+      ]
+    },
+    {
+      "path": "plataformas/rocha-angular.png",
+      "sha256": "984b33b33357a39b682c69d26016a435f95c112c824f824793268c69a3b63322",
+      "size": [
+        113,
+        90
+      ]
+    },
+    {
+      "path": "terreno/abismo.png",
+      "sha256": "b526f626bfc3c665b314587064b0b3b6776bf4c98dcfec2632758922e26fc226",
+      "size": [
+        171,
+        162
+      ]
+    },
+    {
+      "path": "terreno/solo-grama-rala.png",
+      "sha256": "bc1e0b61c04601cd0c529ddd7dc884fcda1279a3d1e981d53d4858aa2ed64e51",
+      "size": [
+        169,
+        162
+      ]
+    },
+    {
+      "path": "terreno/solo-musgo.png",
+      "sha256": "669110d1c37d375b3430ec5b2365ddaa29769d89959dfd0d87d680cfa391ba40",
+      "size": [
+        169,
+        162
+      ]
+    },
+    {
+      "path": "terreno/solo-pedregoso.png",
+      "sha256": "e37b9bce01e349b30bb2fb03ad11bd75c06b9ce26d9935f9eb6a0360a1cf39fc",
+      "size": [
+        169,
+        162
+      ]
+    },
+    {
+      "path": "terreno/solo-rachado.png",
+      "sha256": "b2954696a4eff72a7dbcfcf915d61b611f52b77c09eedbf239d9d4572cb57550",
+      "size": [
+        165,
+        162
+      ]
+    },
+    {
+      "path": "terreno/solo-rochoso-gramado.png",
+      "sha256": "2cdca5ae0fe0c46b0365bb9a2088ce64c57e66ccea1ed0c03812a6e143f0e301",
+      "size": [
+        169,
+        162
+      ]
+    },
+    {
+      "path": "vegetacao/arvore-a.png",
+      "sha256": "88999513846bf77b11aac40e3e5d13220f1f1c9354184d08af9db4339ec5c6c1",
+      "size": [
+        166,
+        175
+      ]
+    },
+    {
+      "path": "vegetacao/arvore-b.png",
+      "sha256": "4fbd05a071fb9090314c1576a2f1e177a6479c756d73187347cd1d049f0e9a7e",
+      "size": [
+        129,
+        138
+      ]
+    },
+    {
+      "path": "vegetacao/cipo-pendente.png",
+      "sha256": "664e8ce4a0636f557691e3af0eef484c044e246c8a98b3d74f1f9ea22eb1e6d2",
+      "size": [
+        111,
+        174
+      ]
+    },
+    {
+      "path": "vegetacao/musgo.png",
+      "sha256": "1b824e24e84889c6f0e31d4c72e7d10b7605197d2ece1f2a3b98a9386d992944",
+      "size": [
+        146,
+        77
+      ]
+    },
+    {
+      "path": "vegetacao/samambaias.png",
+      "sha256": "1fe2eaec138bdd795cee64739de6d3fad2e468d2f765a669fa6c46a897fd06e1",
+      "size": [
+        167,
+        121
+      ]
+    },
+    {
+      "path": "vegetacao/tufo-grama.png",
+      "sha256": "7bb547d7edb86927fd45e9dd1aed94bb08f68bfe3d41a37bc62d5307e48f1d16",
+      "size": [
+        127,
+        87
+      ]
+    }
+  ],
+  "pit_original": [
+    3318.4,
+    2240.4,
+    1555.2,
+    1339.2
+  ]
+}

@@ -4,7 +4,7 @@ from websockets.asyncio.server import serve
 from websockets.exceptions import ConnectionClosed
 from attack_deck import AttackDeck
 from location_maps import select_location
-from combat_geometry import blocked, vine_contains, projectile_position, rock_contains, ROCK_FIRST, ROCK_INTERVAL, ROCK_COUNT
+from combat_geometry import wall_blocks, blocked, vine_contains, projectile_position, rock_contains, ROCK_FIRST, ROCK_INTERVAL, ROCK_COUNT
 from attack_execution import execution, kind
 import combat_status as status
 import hive
@@ -43,7 +43,7 @@ def snapshot(r):
 async def finish(r,winner,reason):
     if r['done']: return
     r['done']=True
-    for key in ('hits','patterns','effects','zone_state'):
+    for key in ('hits','patterns','effects','zone_state','rock_walls'):
         r.get(key,[]).clear()
     r['votes']=set()
     r['eligible']=reason!='desconexão'
@@ -97,9 +97,10 @@ async def tick(r):
             moves=[]
             for p in r['p']:
                 moves.append(movement_step(p,now,TICK_DT))
-            move_pair(r['p'],moves,now,r.get('location'))
+            move_pair(r['p'],moves,now,r.get('location'),r.get('rock_walls',[]))
+            r['rock_walls']=[w for w in r.get('rock_walls',[]) if now-w[4]<15+ROCK_FIRST+(ROCK_COUNT-1)*ROCK_INTERVAL]
             # Resolve interceptions before either attack can deal damage.
-            intercepted=[a for a in r['hits'] if kind(a[1]) in ("homing","projectile") and blocked(a,r['hits'],r['patterns'],r['p'],now,TICK_DT)]
+            intercepted=[a for a in r['hits'] if kind(a[1]) in ("homing","projectile") and (blocked(a,r['hits'],r['patterns'],r['p'],now,TICK_DT) or (now-a[6]>=.25 and wall_blocks(r['rock_walls'],now,projectile_position(a,now-a[6]-TICK_DT,r['p'][1-a[0]]),projectile_position(a,now-a[6],r['p'][1-a[0]]))))]
             for a in intercepted:
                 r['hits'].remove(a)
                 px,py=projectile_position(a,now-a[6],r['p'][1-a[0]])
@@ -181,7 +182,7 @@ async def tick(r):
                     hit = math.hypot(target['x']-x, target['y']-y) <= 120
                     if not gear_flag(r['p'][i],'immobile'):
                         moves=[(0,0),(0,0)]; moves[i]=(-fx*90,-fy*90)
-                        move_pair(r['p'],moves,now,r.get('location'))
+                        move_pair(r['p'],moves,now,r.get('location'),r.get('rock_walls',[]))
                 elif kind(k)=="cone":
                     if age < .4: continue
                     dx, dy = target['x']-x, target['y']-y
@@ -364,6 +365,8 @@ async def handler(ws):
                     if not isinstance(name,str): raise ValueError('Nome de jogador invalido.')
                     if m.get('catalog_version') != CATALOG_VERSION:
                         raise ValueError('Catalogo desatualizado. Atualize o jogo.')
+                    if m.get('map_revision') != 'cordac-187':
+                        raise ValueError('Mapa desatualizado. Atualize o jogo.')
                     deck=validate_deck(m.get('deck'))
                     c=CREATURES[deck['categories']['creature'][0]]
                 except ValueError as exc:
@@ -482,6 +485,8 @@ async def handler(ws):
                     if bonus:
                         p['strike_ready'] = False
                         await broadcast(r,dict(type='passive_cast',who=i))
+                    if card == 1:
+                        r.setdefault("rock_walls",[]).append((p["x"],p["y"],p["fx"],p["fy"],now))
                     if kind(card) in ("wave","fan"):
                         r['patterns'].append((i,card,p['x'],p['y'],p['fx'],p['fy'],now,set(range(ROCK_COUNT if kind(card)=="wave" else 7)),bonus))
                     elif kind(card)=="heal":
@@ -518,7 +523,7 @@ async def handler(ws):
                         moves=[(0,0),(0,0)]
                         advance = attack_effect_rule(card).get('advance', 0)
                         moves[i]=(advance*p['fx'],advance*p['fy'])
-                        move_pair(r['p'],moves,now,r.get('location'))
+                        move_pair(r['p'],moves,now,r.get('location'),r.get('rock_walls',[]))
     except ConnectionClosed: pass
     finally:
         for code,entry in list(private_rooms.items()):

@@ -97,7 +97,7 @@ def hit_card(p, card, target, bonus=0, fraction=1):
     events = target.setdefault('feedback', [])
     seq = target.get('feedback_seq',0)+1
     target['feedback_seq'] = seq
-    events.append({'seq':seq,'labels':labels,'zero':amount==0})
+    events.append({'seq':seq,'labels':labels,'zero':amount==0,'card':card,'x':target.get('x'), 'y':target.get('y')})
     del events[:-16]
     if amount>0 and card>=0 and gear_flag(p,'water_heal') and RULES['creatures'][p['creature']]['tribe']=='overworld' and 'water' in p.get('elements', RULES['creatures'][p['creature']]['elements']) and rule.get('elements',{}).get('water',0)>0:
         from effect_executor import execute

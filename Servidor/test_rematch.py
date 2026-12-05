@@ -10,7 +10,7 @@ async def until(w,t):
         if m['type']==t:return m
 
 async def send(w,t,**kw):
-    if t=='join': kw['catalog_version']=server.CATALOG_VERSION; kw['deck']=sample(11 if kw.pop('creature')=='MAXXOR' else 12)
+    if t=='join': kw['catalog_version']=server.CATALOG_VERSION; kw['map_revision']='cordac-187'; kw['deck']=sample(11 if kw.pop('creature')=='MAXXOR' else 12)
     await w.send(json.dumps(dict(type=t,**kw)))
 
 async def main():

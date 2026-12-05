@@ -1,4 +1,5 @@
 extends Node2D
+const PROJECTION = preload("res://combat/vfx/perspective.gd")
 const ATTACK_PARAMS = preload("res://combat/rules/attack_parameters.gd")
 var training_mechanics: bool = false
 var card: int = 6
@@ -101,8 +102,8 @@ func _process(delta: float) -> void:
 		var side := direction.orthogonal()*minf(ATTACK_PARAMS.RIP_CURVE,ground_distance*ATTACK_PARAMS.RIP_CURVE/ATTACK_PARAMS.RIP_REFERENCE_RANGE)*sin(PI*u)
 		wave_a.visible = age >= 0.15 and age < 0.80
 		wave_b.visible = wave_a.visible
-		wave_a.position = center+side+Vector2(0,-25)
-		wave_b.position = center-side+Vector2(0,-25)
+		wave_a.position = center+side+PROJECTION.lift(25.0)
+		wave_b.position = center-side+PROJECTION.lift(25.0)
 		sprite.visible = age >= 0.65
 		sprite.frame = clampi(5+int((age-0.65)/0.065),5,14)
 		queue_redraw()

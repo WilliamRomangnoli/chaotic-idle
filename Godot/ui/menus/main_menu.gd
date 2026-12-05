@@ -69,7 +69,7 @@ func _build_ui() -> void:
     _add_option(options, "TREINAMENTO COM DECKS", "TESTE SUAS CARTAS CONTRA O DUMMY", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
 
     status_label = Label.new()
-    status_label.text = "A/ENTER  SELECIONAR     B/ESC  VOLTAR"
+    status_label.text = "A/ENTER SELECIONAR | B/ESC VOLTAR | F6 LAB TIBIA"
     status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status_label.add_theme_font_size_override("font_size", 12)
     status_label.add_theme_color_override("font_color", Color(0.65, 0.79, 0.85))
@@ -165,3 +165,7 @@ func _option_style(bg: Color, border: Color, border_size: int) -> StyleBoxFlat:
 
 func _open_deck() -> void:
     get_tree().change_scene_to_file("res://ui/menus/deck_builder.tscn")
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
+        get_tree().change_scene_to_file("res://world/visual/tibia_lab.tscn")

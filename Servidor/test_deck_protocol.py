@@ -12,14 +12,14 @@ async def main():
     async with serve(server.handler,'127.0.0.1',0) as listener:
         url='ws://127.0.0.1:'+str(listener.sockets[0].getsockname()[1])
         async with connect(url) as a,connect(url) as b:
-            await a.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,name='A',deck=dict(sample(),attacks=[0]*10))))
+            await a.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,map_revision='cordac-187',name='A',deck=dict(sample(),attacks=[0]*10))))
             await recv(a,'deck_error'); assert not server.queue
             for version in (None, 'old'):
                 msg = dict(type='join',name='A',deck=sample())
                 if version is not None: msg['catalog_version'] = version
                 await a.send(json.dumps(msg)); await recv(a,'deck_error'); assert not server.queue
             for w,c in [(a,11),(b,12)]:
-                await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,name='Test',creature='INVALID',deck=sample(c))))
+                await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,map_revision='cordac-187',name='Test',creature='INVALID',deck=sample(c))))
                 if c == 11: await recv(w,'waiting')
             m=await recv(a,'match'); await recv(b,'match')
             assert m['location']=='cordac_falls' and m['initiative'] in (0,1)

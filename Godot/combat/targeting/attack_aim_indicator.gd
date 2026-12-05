@@ -122,10 +122,10 @@ func _draw() -> void:
 		return
 	if rock:
 		var tip := origin + d * ATTACK_PARAMS.ROCK_RANGE
-		var side := d.orthogonal() * ATTACK_PARAMS.ROCK_RANGE * tan(deg_to_rad(ATTACK_PARAMS.ROCK_HALF_ANGLE))
-		var outline := PackedVector2Array([origin, tip-side, tip+side, origin])
-		draw_colored_polygon(outline, Color(0.3,1.0,0.65,0.15))
-		draw_polyline(outline, Color(0.3,1.0,0.65,0.8), 2.0, true)
+		var edge := d.orthogonal() * ATTACK_PARAMS.ROCK_LINE_HALF_WIDTH
+		var poly := PackedVector2Array([origin-edge,tip-edge,tip+edge,origin+edge,origin-edge])
+		draw_colored_polygon(poly, Color(0.3,1.0,0.65,0.15))
+		draw_polyline(poly, Color(0.3,1.0,0.65,0.8), 2.0, true)
 		return
 	var end := origin + d * float(lengths[k])
 	var c := Color(0.3,1.0,0.65,0.8)

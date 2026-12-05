@@ -4,6 +4,7 @@ const LOCATIONS = preload("res://world/locations/location_catalog.gd")
 var location_key := "cordac_falls"
 var _map_cache: Dictionary = {}
 var world_size := Vector2(8192, 8192)
+var map_override: Texture2D
 var arena_mode := false
 var is_pvp := false
 const MAP_RECT := Rect2(8, 26, 148, 148)
@@ -43,7 +44,7 @@ func _draw() -> void:
 	else:
 		if not _map_cache.has(location_key):
 			_map_cache[location_key] = load(str(LOCATIONS.spec(location_key).get("minimap", "")))
-		var texture: Texture2D = _map_cache[location_key]
+		var texture: Texture2D = map_override if map_override != null else _map_cache[location_key]
 		if texture != null: draw_texture_rect(texture, MAP_RECT, false)
 	var start := map_point(camera_area.position)
 	var end := map_point(camera_area.end)

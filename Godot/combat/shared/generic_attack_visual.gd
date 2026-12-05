@@ -1,17 +1,53 @@
 extends Node2D
 const PARAMS = preload("res://combat/rules/attack_parameters.gd")
+const FIRE_ORB = preload("res://combat/vfx/elements/fire/orb.png")
+var fire_pilot := false
+const FIRE_TRAIL = preload("res://combat/vfx/elements/fire/fire_trail.gd")
+var premium_trail: Node2D
 var card: int
 var direction := Vector2.RIGHT
 var ground_distance := 0.0
 var caster: Node2D
 var target: Node2D
 var age := 0.0
+var launch_fx_done := false
+var impact_done := false
+var projectile_light: PointLight2D
+var fire_shadow: Node2D
+const FIRE_SHADOW = preload("res://combat/vfx/elements/fire/fire_shadow.gd")
+const DEPTH = preload("res://combat/vfx/perspective.gd")
+const IMPACT = preload("res://combat/vfx/projectile_impact.gd")
+func _projectile_ground() -> Vector2:
+	var d := minf(PARAMS.projectile_range(card), maxf(0.0, age-0.25)*PARAMS.projectile_speed(card))
+	var heading := direction
+	if PARAMS.kind(card) == "homing" and is_instance_valid(target):
+		var turn := clampf(direction.angle_to(target.position-position),-PI/3.0,PI/3.0)
+		heading = direction.rotated(turn*minf(1.0,d/160.0))
+	return heading*(30+d)
+func _projectile_height() -> float:
+	if fire_pilot:
+		return 20.0 + DEPTH.arc_height((age-0.25)*PARAMS.projectile_speed(card)/maxf(1.0,PARAMS.projectile_range(card)), 9.0) + sin(age*12.0)*1.5
+	return 12.0 + DEPTH.arc_height((age-0.25)*PARAMS.projectile_speed(card)/maxf(1.0,PARAMS.projectile_range(card)), 12.0)
+
+const UNIVERSAL_VFX = preload("res://combat/vfx/vfx_manager.gd")
+var elemental_trail: Node2D
+var visual_element := "neutral"
 var sludge_fx: Node2D
 var fear_fx: Node2D
 const FEAR_VFX = preload("res://combat/effects/fearocity_vfx.gd")
 const SLUDGE_VFX = preload("res://combat/effects/sludge_gush_vfx.gd")
 func _ready() -> void:
 	z_index = 50
+	fire_pilot = str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "flame_orb"
+	if fire_pilot:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		fire_shadow = FIRE_SHADOW.new()
+		add_child(fire_shadow)
+		fire_shadow.z_as_relative = false
+		fire_shadow.z_index = 0
+	visual_element = UNIVERSAL_VFX.element_for_card(PARAMS.DB.CARDS.get(card, {}))
+	if not fire_pilot and PARAMS.kind(card) in ["homing", "projectile"] and str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) not in ["fearocity", "sludge_gush"]:
+		elemental_trail = UNIVERSAL_VFX.trail(self, visual_element)
 	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "fearocity":
 		fear_fx = FEAR_VFX.new()
 		fear_fx.direction = direction.normalized()
@@ -26,6 +62,13 @@ func _ready() -> void:
 		sludge_fx.speed = PARAMS.projectile_speed(card)
 		sludge_fx.target = target
 		add_child(sludge_fx)
+# Visual-only termination on authoritative hit feedback.
+func finish_confirmed_hit() -> void:
+	impact_done = true
+	hide()
+	set_process(false)
+	queue_free()
+
 func _process(delta: float) -> void:
 	if is_instance_valid(fear_fx):
 		if fear_fx.complete: queue_free()
@@ -35,10 +78,33 @@ func _process(delta: float) -> void:
 		return
 	age += delta
 	var kind := PARAMS.kind(card)
+	if not launch_fx_done and kind in ["homing", "projectile"] and age >= 0.25:
+		launch_fx_done = true
+		if fire_pilot and get_parent() is Node2D:
+			premium_trail = FIRE_TRAIL.new()
+			get_parent().add_child(premium_trail)
+			premium_trail.follow(self)
+		UNIVERSAL_VFX.elemental_burst(self, direction * 30.0, direction, visual_element, 8.0, 10)
 	var duration := 0.65
 	if kind == "area": duration = float(PARAMS.execution(card).get("delay",0.65))+0.25
 	elif kind in ["homing","projectile"]: duration = 0.25+PARAMS.projectile_range(card)/PARAMS.projectile_speed(card)
-	if age >= duration: queue_free()
+	if kind in ["homing", "projectile"] and age >= 0.25:
+		if is_instance_valid(fire_shadow):
+			fire_shadow.position = _projectile_ground()
+			fire_shadow.update_shadow(_projectile_height(), age)
+		if is_instance_valid(elemental_trail):
+			elemental_trail.sample(_projectile_ground() + DEPTH.lift(_projectile_height()))
+		if not is_instance_valid(projectile_light) and not OS.has_feature("web") and not OS.has_feature("mobile"):
+			projectile_light = UNIVERSAL_VFX.light(self, Color(1.0,0.48,0.12) if fire_pilot else Color(0.35,0.75,1.0), 0.65 if fire_pilot else 0.55)
+		if is_instance_valid(projectile_light):
+			projectile_light.position = _projectile_ground() + DEPTH.lift(_projectile_height())
+			projectile_light.energy = (0.39 + 0.072 * sin(age * 19.0)) if fire_pilot else 0.35
+	if age >= duration:
+		if kind in ["homing", "projectile"] and not impact_done and is_instance_valid(get_parent()):
+			impact_done = true
+			if get_parent() is Node2D:
+				UNIVERSAL_VFX.dissipate(get_parent(), get_parent().to_local(to_global(_projectile_ground() + DEPTH.lift(_projectile_height()))), ("flame_orb" if fire_pilot else visual_element), "range", direction)
+		queue_free()
 	queue_redraw()
 func _draw() -> void:
 	if is_instance_valid(sludge_fx) or is_instance_valid(fear_fx): return
@@ -52,12 +118,28 @@ func _draw() -> void:
 		draw_arc(center,radius,0,TAU,48,tint,3.0,true)
 	elif kind in ["homing","projectile"]:
 		if age < 0.25: return
-		var d := minf(PARAMS.projectile_range(card),(age-0.25)*PARAMS.projectile_speed(card))
-		var heading := direction
-		if kind == "homing" and is_instance_valid(target):
-			var turn := clampf(direction.angle_to(target.position-position),-PI/3.0,PI/3.0)
-			heading = direction.rotated(turn*minf(1.0,d/160.0))
-		draw_circle(heading*(30+d),14.0,tint)
+		var ground := _projectile_ground()
+		var h := _projectile_height()
+		var shadow := PackedVector2Array()
+		var radii := DEPTH.shadow_scale(h)*12.0
+		for i in range(24):
+			var angle := TAU*float(i)/24.0
+			shadow.append(ground+Vector2(cos(angle)*radii.x,sin(angle)*radii.y))
+		if not fire_pilot: draw_colored_polygon(shadow,Color(0.05,0.04,0.03,0.26))
+		var center := ground+DEPTH.lift(h)
+		if fire_pilot:
+			var frame := int(age * 24.0) % 24
+			var source := Rect2((frame % 6) * 60, floori(float(frame) / 6.0) * 48, 60, 48)
+			var heading := ground
+			if heading.length_squared() < 0.001: heading = direction
+			var pulse := 1.0 + 0.025 * sin(age * 19.0)
+			draw_set_transform(center, heading.angle(), Vector2(pulse,pulse))
+			draw_texture_rect_region(FIRE_ORB, Rect2(-74.88,-49.92,124.8,99.84), source)
+			draw_set_transform(Vector2.ZERO)
+			return
+		draw_circle(center,19.0,Color(0.25,0.65,1.0,0.12))
+		draw_circle(center,14.0,tint)
+		draw_circle(center+Vector2(-3,-4),6.0,Color(0.75,0.95,1.0,0.8))
 	elif kind == "cone":
 		if age < 0.4: return
 		var points := PackedVector2Array([Vector2.ZERO])

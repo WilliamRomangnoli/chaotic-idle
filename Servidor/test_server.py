@@ -9,7 +9,7 @@ async def until(w,t):
 async def main():
     async with connect('ws://127.0.0.1:8765') as a, connect('ws://127.0.0.1:8765') as b, connect('ws://127.0.0.1:8765') as c, connect('ws://127.0.0.1:8765') as d:
         for i,w in enumerate([a,b,c,d]):
-            await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,name=str(i),deck=sample(11+i%2))))
+            await w.send(json.dumps(dict(type='join',catalog_version=server.CATALOG_VERSION,map_revision='cordac-187',name=str(i),deck=sample(11+i%2))))
             if i%2 == 0: await until(w,'waiting')
         for i,w in enumerate([a,b,c,d]):
             m=await until(w,'match'); assert m['you']==i%2; assert [p['name'] for p in m['players']]==[str(i//2*2),str(i//2*2+1)]

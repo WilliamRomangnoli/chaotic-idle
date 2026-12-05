@@ -1,4 +1,6 @@
 extends CanvasLayer
+const QUALITY = preload("res://combat/vfx/quality.gd")
+
 
 const DB = preload("res://combat/rules/attack_database.gd")
 var battle
@@ -75,7 +77,14 @@ func _execute(raw: String) -> void:
 	var words := raw.strip_edges().split(" ", false)
 	if words.is_empty(): return
 	var command := words[0].to_lower()
+	if command == "-vfx":
+		_log("FPS: %d | Memória estática: %.1f MiB | Draw calls: %d | Nós: %d | Qualidade: %s" % [Engine.get_frames_per_second(), Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), QUALITY.mode])
+		return
+	if command == "-quality" and words.size() == 2:
+		_log("Qualidade salva." if QUALITY.set_quality(words[1]) else "Modo inválido ou falha ao salvar.")
+		return
 	if command == "-help":
+		_log("-vfx | -quality auto/low/medium/high")
 		_log("-slot <1-3> <nome> | -clear <1-3> | -list [filtro]")
 		return
 	if command == "-list":

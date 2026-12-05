@@ -11,20 +11,20 @@ ROCK_COUNT = 5
 ROCK_FIRST = .20
 ROCK_INTERVAL = .1125
 ROCK_SPACING = 70.0
-ROCK_SLOPE = math.tan(math.radians(32.5))
+ROCK_LINE_HALF_WIDTH = 18.0
 
 def rock_contains(x,y,fx,fy,pulse,tx,ty):
     dx,dy=tx-x,ty-y
     forward=dx*fx+dy*fy
     lateral=abs(-dx*fy+dy*fx)
-    return pulse*ROCK_SPACING <= forward <= (pulse+1)*ROCK_SPACING and lateral <= forward*ROCK_SLOPE
+    return pulse*ROCK_SPACING <= forward <= (pulse+1)*ROCK_SPACING and lateral <= ROCK_LINE_HALF_WIDTH
 
 def rock_segment(x,y,fx,fy,pulse,a,b):
     # Clip the swept segment against the four half planes of the band.
     def margins(p):
         dx,dy=p[0]-x,p[1]-y
         f,l=dx*fx+dy*fy,-dx*fy+dy*fx
-        return (f-pulse*ROCK_SPACING,(pulse+1)*ROCK_SPACING-f,f*ROCK_SLOPE-l,f*ROCK_SLOPE+l)
+        return (f-pulse*ROCK_SPACING,(pulse+1)*ROCK_SPACING-f,ROCK_LINE_HALF_WIDTH-l,ROCK_LINE_HALF_WIDTH+l)
     lo,hi=0.,1.
     for m,n in zip(margins(a),margins(b)):
         if m<0 and n<0: return False
@@ -85,4 +85,14 @@ def blocked(a, hits, patterns, players, now, dt):
                         return x+math.cos(angle)*d,y+math.sin(angle)*d
                     p0,p1=pos(age-dt),pos(age)
                 if segment_distance((p0[0]-prev[0],p0[1]-prev[1]),(p1[0]-cur[0],p1[1]-cur[1]))<=50: return True
+    return False
+
+
+def wall_blocks(walls, now, a, b, escape=False):
+    for x,y,fx,fy,start in walls:
+        for j in range(ROCK_COUNT):
+            age=now-start-ROCK_FIRST-j*ROCK_INTERVAL
+            if not 0 <= age < 15: continue
+            if escape and rock_contains(x,y,fx,fy,j,*a): continue
+            if rock_segment(x,y,fx,fy,j,a,b): return True
     return False

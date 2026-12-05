@@ -6,7 +6,9 @@ from tcg_damage import gear_flag
 BODY_DISTANCE = 48.0
 CONTACT_RECOIL = 35.0
 
-def move_pair(players, moves, now, location=None):
+from combat_geometry import wall_blocks
+
+def move_pair(players, moves, now, location=None, walls=()):
     # Sweep relative motion, including dash and Flash Kick, in small steps.
     a,b=players
     def move(p,dx,dy):
@@ -18,6 +20,9 @@ def move_pair(players, moves, now, location=None):
     for _ in range(steps):
         old=[(p['x'],p['y']) for p in players]
         for p,(dx,dy) in zip(players,moves): move(p,dx/steps,dy/steps)
+        for p,prev in zip(players,old):
+            if wall_blocks(walls,now,prev,(p['x'],p['y']),True):
+                p['x'],p['y']=prev; p['dash_left']=0
         dx,dy=b['x']-a['x'],b['y']-a['y']
         d=math.hypot(dx,dy)
         if d>=BODY_DISTANCE: continue

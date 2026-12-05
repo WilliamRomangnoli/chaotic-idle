@@ -35,7 +35,7 @@ var debug_slots: Dictionary = {}
 var pile: Array = []
 var discard: Array = []
 var revision := 0
-var clock := -8.0
+var clock := 0.0
 var squeeze_slot := -1
 var orb_pending := false
 var orb_opened := false
@@ -43,6 +43,7 @@ var orb_left := 10.8
 var cooldowns := [0.0,0.0,0.0,0.0]
 var hits: Array = []
 var dummy_next_attack: float = 5.0
+var rock_walls: Array[Dictionary] = []
 var dummy_projectiles: Array[Dictionary] = []
 const DUMMY_ATTACK_INTERVAL: float = 30.0
 const DUMMY_ATTACK_DAMAGE: float = 5.0
@@ -74,15 +75,16 @@ func setup(deck: Dictionary, callback: Callable) -> void:
 	bot_difficulty = clampi(PlayerSession.training_bot_difficulty, 0, 2)
 	dummy_next_attack = 5.0
 	dummy_projectiles.clear()
+	rock_walls.clear()
 	var creature: String = CREATURES.CARD_IDS[deck.categories.creature[0]]
 	var profile: Dictionary = TCG.profile(creature)
 	var map_spec: Dictionary = LOCATIONS.MAPS[int(deck.locations[0])]
 	var location_key: String = map_spec.key
-	LOCATION_MAP = LOCATIONS.map_script(location_key)
+	LOCATION_MAP = preload("res://world/visual/rebuild_remastered/training_map.gd") if location_key == "cordac_falls" else LOCATIONS.map_script(location_key)
 	var location: Dictionary = TCG.RULES.locations[location_key]
 	var max_energy: float = float(profile.energy) + mandiblor_energy_bonus(creature, [{"creature":creature}]) + (float(location.energy_bonus) if profile.tribe == location.required_tribe else 0.0)
 	for i in 2:
-		players.append({"name":PlayerSession.player_name if i == 0 else "Dummy", "creature":creature if i == 0 else "FRAFDO", "x":4096.0 if i == 0 else 4357.12,"y":7910.0 if i == 0 else 7910.4,"dx":0.0,"dy":0.0,"fx":1.0-2*i,"fy":0.0,"run":false,"height":0.0,"vz":0.0,"energy":max_energy if i == 0 else 1000.0,"max_energy":max_energy if i == 0 else 1000.0,"mugic":MUGICS.initial_count(creature) if i == 0 else 0,"mugic_slots":[MUGIC_DB.from_card_id(int(deck.categories.mugic[0])),null,null] if i == 0 else [null,null,null],"mugic_spent":[false,false,false],"battlegear":GEAR.CARDS.get(deck.categories.battlegear[0], "") if i == 0 else "","dash_cd":0.0,"dash_left":0.0,"dash_x":0.0,"dash_y":0.0})
+		players.append({"name":PlayerSession.player_name if i == 0 else "Dummy", "creature":creature if i == 0 else "FRAFDO", "x":2048.0 if location_key == "cordac_falls" else (4096.0 if i == 0 else 4357.12),"y":(3955.0 if i == 0 else 3827.0) if location_key == "cordac_falls" else (7910.0 if i == 0 else 7910.4),"dx":0.0,"dy":0.0,"fx":1.0-2*i,"fy":0.0,"run":false,"height":0.0,"vz":0.0,"energy":max_energy if i == 0 else 1000.0,"max_energy":max_energy if i == 0 else 1000.0,"mugic":MUGICS.initial_count(creature) if i == 0 else 0,"mugic_slots":[MUGIC_DB.from_card_id(int(deck.categories.mugic[0])),null,null] if i == 0 else [null,null,null],"mugic_spent":[false,false,false],"battlegear":GEAR.CARDS.get(deck.categories.battlegear[0], "") if i == 0 else "","dash_cd":0.0,"dash_left":0.0,"dash_x":0.0,"dash_y":0.0})
 	for actor in players:
 		STATUS.reset(actor)
 	players[0]["strike_ready"] = PASSIVES.kind(players[0]) == "first_strike"
@@ -113,7 +115,7 @@ func setup(deck: Dictionary, callback: Callable) -> void:
 		pile.shuffle()
 	orb_pending = GEAR_MANAGER.opening_choice_count(players[0]) > 0
 	for i in 3: hand.append(pile.pop_back())
-	emit_message.call({"type":"match","you":0,"players":players,"countdown":8,"initiative":0 if profile.tribe == location.initiative_tribe else -1,"location":location_key,"attack_deck":deck_state()})
+	emit_message.call({"type":"match","you":0,"players":players,"countdown":0,"initiative":0 if profile.tribe == location.initiative_tribe else -1,"location":location_key,"attack_deck":deck_state()})
 func deck_state() -> Dictionary:
 	var visible_hand := hand.duplicate()
 	for slot in debug_slots:
@@ -141,7 +143,7 @@ func record_feedback(card: int, p: Dictionary, t: Dictionary, amount: float) -> 
 	var seq: int = int(t.get("feedback_seq", 0))+1
 	t["feedback_seq"] = seq
 	var events: Array = t.get("feedback", [])
-	events.append({"seq":seq,"labels":labels,"zero":amount==0.0})
+	events.append({"seq":seq,"labels":labels,"zero":amount==0.0,"card":card,"x":t.x,"y":t.y})
 	if events.size()>16: events.pop_front()
 	t["feedback"] = events
 func pause_cast(p: Dictionary, duration: float) -> void:
@@ -207,6 +209,7 @@ func receive(m: Dictionary) -> void:
 			var bonus := PASSIVES.attack_bonus(p, not EFFECTS.rule(card).get("utility_only",false))
 			if bonus > 0:
 				emit_message.call({"type":"passive_cast","who":0})
+			if card == 1: rock_walls.append({"origin":Vector2(p.x,p.y),"dir":direction,"start":clock})
 			if not EFFECTS.cast(p,card,players[1],m.get("hive_consent",false) == true):
 				hits.append({"card":card,"origin":Vector2(p.x,p.y),"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":bonus,"zone_hit":false})
 			if k < 3 and EFFECTS.rule(card).get("squeeze_play", false):
@@ -268,6 +271,12 @@ func move_pair(move: Vector2, dummy_move: Vector2) -> void:
 		var b := Vector2(t.x,t.y)
 		var next_a: Vector2 = LOCATION_MAP.step(a, move/steps)
 		var next_b: Vector2 = LOCATION_MAP.step(b, dummy_move/steps)
+		if COLLISIONS.wall_blocks(rock_walls,clock,a,next_a,true):
+			next_a = a
+			p.dash_left = 0.0
+		if COLLISIONS.wall_blocks(rock_walls,clock,b,next_b,true):
+			next_b = b
+			t.dash_left = 0.0
 		if next_a.distance_to(next_b) < CONTACT_RADIUS:
 			p.dash_left = 0.0
 			if not bot_mode and contact_cd <= 0.0:
@@ -314,7 +323,7 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 		var current: Vector2 = Vector2(projectile.origin) + direction * (30.0 + distance)
 		var previous: Vector2 = projectile.get("previous", current)
 		projectile["previous"] = current
-		if COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, true):
+		if COLLISIONS.wall_blocks(rock_walls,clock,previous,current) or COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, true):
 			dummy_projectiles.erase(projectile)
 			emit_message.call({"type":"training_intercept","x":current.x,"y":current.y})
 			continue
@@ -378,6 +387,7 @@ func tick_bot(p: Dictionary, t: Dictionary) -> void:
 			var distance := minf(offset.length(),ATTACK_PARAMS.ground_range(card,true))
 			bot_cooldowns[k] = clock+ATTACK_PARAMS.cooldown_for_card(card)
 			pause_cast(t,0.25)
+			if card == 1: rock_walls.append({"origin":origin,"dir":direction,"start":clock})
 			if not EFFECTS.cast(t,card,p,true):
 				bot_hits.append({"card":card,"origin":origin,"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":PASSIVES.attack_bonus(t,true),"zone_hit":false})
 			if k < 3:
@@ -402,6 +412,8 @@ func tick_bot(p: Dictionary, t: Dictionary) -> void:
 		if outcome.done or (outcome.hit and not EFFECTS.rule(card).get("persistent",false)): bot_hits.erase(a)
 
 func tick(delta: float) -> void:
+	for wall in rock_walls.duplicate():
+		if clock-float(wall.start)>15.7: rock_walls.erase(wall)
 	if finished: return
 	if orb_pending and clock + delta >= 0:
 		if squeeze_slot < 0: clock = 0.0

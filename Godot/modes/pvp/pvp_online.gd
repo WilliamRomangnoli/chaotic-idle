@@ -1,4 +1,5 @@
 extends Node2D
+const TIBIA_DIM = preload("res://world/visual/tibia_dimensions.gd")
 const ATTACK_PARAMS = preload("res://combat/rules/attack_parameters.gd")
 
 const FLOATING_DAMAGE = preload("res://combat/shared/floating_damage.gd")
@@ -81,7 +82,7 @@ const HIT_DURATION := 0.30
 func _ready() -> void:
 	CombatCreature._ensure_actions()
 	# Transformacao exclusivamente visual: coordenadas de rede intactas.
-	var zoom := 1.12 if training else 0.72
+	var zoom := preload("res://combat/vfx/perspective.gd").WORLD_ZOOM if training else preload("res://combat/vfx/perspective.gd").ARENA_ZOOM
 	scale = Vector2.ONE * zoom
 	position = Vector2.ZERO
 	layer = CanvasLayer.new()
@@ -106,10 +107,11 @@ func _ready() -> void:
 	if training:
 		var map_spec: Dictionary = LOCATIONS.MAPS[int(PlayerSession.selected_deck.locations[0])]
 		location_key = str(map_spec.key)
-		EXPLORE = LOCATIONS.map_script(location_key)
+		EXPLORE = preload("res://world/visual/rebuild_remastered/training_map.gd") if location_key == "cordac_falls" else LOCATIONS.map_script(location_key)
+		if location_key == "cordac_falls": scale = Vector2.ONE * TIBIA_DIM.WORLD_ZOOM
 		y_sort_enabled = true
 		world_tileset = EXPLORE.make_tileset()
-		EXPLORE.update_chunks(self, world_chunks, Vector2(800,900), world_tileset)
+		EXPLORE.update_chunks(self, world_chunks, (Vector2(2048,3955) if location_key == "cordac_falls" else Vector2(800,900)), world_tileset)
 		ping_label.text = "PING 0 ms | LOCAL"
 		ping_label.modulate = Color("75df91")
 		ping_label.tooltip_text = "Modo Solo: simulacao local, sem conexao com o servidor."
@@ -126,6 +128,7 @@ func _ready() -> void:
 		training_minimap = preload("res://ui/hud/training_minimap.gd").new()
 		training_minimap.set("location_key", location_key)
 		training_minimap.set("world_size", EXPLORE.SIZE)
+		if location_key == "cordac_falls": training_minimap.set("map_override", preload("res://world/visual/rebuild_remastered/minimap.png"))
 		map_layer.add_child(training_minimap)
 		_follow_training_camera(1.0)
 		return
@@ -143,7 +146,7 @@ func _process(delta: float) -> void:
 		if state == WebSocketPeer.STATE_OPEN:
 			if not joined:
 				joined = true
-				_send({"type":"join", "catalog_version":preload("res://core/catalog_version.gd").VERSION, "name":PlayerSession.player_name, "deck":PlayerSession.selected_deck, "mode":PlayerSession.matchmaking_mode, "code":PlayerSession.private_code})
+				_send({"type":"join", "map_revision":"cordac-187", "catalog_version":preload("res://core/catalog_version.gd").VERSION, "name":PlayerSession.player_name, "deck":PlayerSession.selected_deck, "mode":PlayerSession.matchmaking_mode, "code":PlayerSession.private_code})
 			while socket.get_available_packet_count() > 0:
 				var msg = JSON.parse_string(socket.get_packet().get_string_from_utf8())
 				if msg is Dictionary:
@@ -300,12 +303,12 @@ func _message(msg: Dictionary) -> void:
 			if not training:
 				location_key = str(msg.get("location", "cordac_falls"))
 				location_active = LOCATIONS.has_map(location_key) and bool(msg.get("world_map", false))
-				scale = Vector2.ONE * 0.72
+				scale = Vector2.ONE * preload("res://combat/vfx/perspective.gd").ARENA_ZOOM
 				position = Vector2.ZERO
 				y_sort_enabled = true
 				if location_active:
 					EXPLORE = LOCATIONS.map_script(location_key)
-					scale = Vector2.ONE * 1.12
+					scale = Vector2.ONE * TIBIA_DIM.WORLD_ZOOM
 					y_sort_enabled = true
 					world_tileset = EXPLORE.make_tileset()
 				queue_redraw()
@@ -317,14 +320,14 @@ func _message(msg: Dictionary) -> void:
 				f.position = Vector2(p.x,p.y)
 				add_child(f)
 				f.set_physics_process(false)
-				f._sprite.scale *= 1.30
+				f._sprite.scale = Vector2.ONE * CombatCreature.SPRITE_SCALE
 				f._sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 				if training and not PlayerSession.training_bot and i == 1:
 					f._sprite.hide()
 					var dummy_sprite := Sprite2D.new()
 					dummy_sprite.name = "TrainingDummySprite"
 					dummy_sprite.texture = preload("res://creatures/shared/dummy.png")
-					dummy_sprite.scale = Vector2.ONE * 5.2
+					dummy_sprite.scale = Vector2.ONE * (TIBIA_DIM.DUMMY_HEIGHT / 23.0)
 					dummy_sprite.offset = Vector2(0,-11.5)
 					f.add_child(dummy_sprite)
 				fighters.append(f)
@@ -332,7 +335,7 @@ func _message(msg: Dictionary) -> void:
 				var bar = HEALTH_BAR.new()
 				f.add_child(bar)
 				bar.z_index = 20
-				bar.offset = Vector2(0, -143)
+				bar.offset = TIBIA_DIM.health_offset(f._sprite)
 				bar.configure(str(p.name), i == you)
 				health_bars.append(bar)
 			hud = BattleHud.new()
@@ -490,6 +493,7 @@ func _message(msg: Dictionary) -> void:
 					if child.is_in_group("training_dummy_projectile"):
 						child.hide()
 						child.queue_free()
+				preload("res://combat/vfx/vfx_manager.gd").dissipate(self, Vector2(float(msg.x), float(msg.y)), "neutral", "intercepted")
 				var explosion: Sprite2D = Sprite2D.new()
 				explosion.texture = preload("res://combat/shared/deck_sprites/intercept_explosion.png")
 				explosion.hframes = 8
@@ -584,6 +588,7 @@ func _play_defeat(index: int) -> void:
 	f.add_child(fx)
 
 func _reset_round() -> void:
+	preload("res://combat/vfx/ground_effects.gd").clear(self)
 	round_generation += 1
 	result_pending_unavailable = false
 	result_pending_requested = false
@@ -729,24 +734,50 @@ func _update_players(players: Array) -> void:
 		if f.energy < previous_energy:
 			_play_hit_reaction(f)
 			if f.visible:
-				FLOATING_DAMAGE.show_damage(f, previous_energy - f.energy, Vector2(0, -161 - f.height))
+				FLOATING_DAMAGE.show_damage(f, previous_energy - f.energy, health_bars[i].offset + Vector2(0, -18))
 		elif f.energy > previous_energy and combat_started and f.visible:
-			FLOATING_DAMAGE.show_heal(f, f.energy - previous_energy, Vector2(0, -161 - f.height))
+			FLOATING_DAMAGE.show_heal(f, f.energy - previous_energy, health_bars[i].offset + Vector2(0, -18))
 		for event in p.get("feedback", []):
 			var seq: int = int(event.get("seq", 0))
 			if seq <= int(feedback_seen.get(i, 0)): continue
 			feedback_seen[i] = seq
 			if not combat_started or not f.visible: continue
-			var offset := Vector2(0, -187 - f.height)
+			var hit_card_id := int(event.get("card", -1))
+			if hit_card_id >= 52 and ATTACK_PARAMS.kind(hit_card_id) in ["homing", "projectile"]:
+				var data: Dictionary = ATTACK_DB.CARDS.get(hit_card_id, {})
+				if str(data.get("key", "")) not in ["fearocity", "sludge_gush"]:
+					var at := Vector2(p.x, p.y)
+					if event.get("x") != null and event.get("y") != null:
+						at = Vector2(float(event.x), float(event.y))
+					var manager = preload("res://combat/vfx/vfx_manager.gd")
+					if str(data.get("key", "")) == "flame_orb":
+						var closest: Node2D = null
+						var best_distance := INF
+						for child in get_children():
+							if not child.has_method("finish_confirmed_hit") or child.is_queued_for_deletion(): continue
+							if child.card != hit_card_id or child.target != f: continue
+							var distance: float = child.to_global(child._projectile_ground()).distance_squared_to(to_global(at))
+							if distance < best_distance:
+								best_distance = distance
+								closest = child
+						if is_instance_valid(closest): closest.finish_confirmed_hit()
+						manager.dissipate(self, at, "flame_orb", "hit")
+					else:
+						manager.dissipate(self, at, manager.element_for_card(data), "hit")
+					var surface := preload("res://world/visual/ground_surface.gd").classify(at, (training or location_active) and EXPLORE == preload("res://world/visual/rebuild_remastered/training_map.gd"))
+					preload("res://combat/vfx/ground_effects.gd").spawn(self, at, manager.element_for_card(data), Vector2.ZERO, surface)
+			var offset: Vector2 = health_bars[i].offset + Vector2(0, -35)
 			if bool(event.get("zero", false)):
-				FLOATING_DAMAGE.show_text(f, "0", Color.LIGHT_GRAY, Vector2(0, -161 - f.height), 22)
+				FLOATING_DAMAGE.show_text(f, "0", Color.LIGHT_GRAY, health_bars[i].offset + Vector2(0, -18), 22)
 			for label in event.get("labels", []):
 				var value: String = str(label)
 				var tint := Color(0.78, 0.48, 1.0) if value.ends_with("-25") else Color(1.0, 0.78, 0.30)
 				FLOATING_DAMAGE.show_text(f, value, tint, offset)
 				offset.y -= 19.0
 		f._dead = f.energy <= 0
-		health_bars[i].offset = Vector2(0, -143 - f.height)
+		var visual_sprite: Sprite2D = f.get_node_or_null("TrainingDummySprite") as Sprite2D
+		if visual_sprite == null: visual_sprite = f._sprite
+		health_bars[i].offset = TIBIA_DIM.health_offset(visual_sprite)
 		health_bars[i].update_energy(f.energy, float(p.get("max_energy", 100)))
 		if i == you and is_instance_valid(new_hud):
 			new_hud.update_energy(f.energy, float(p.get("max_energy", 100)))
@@ -810,6 +841,7 @@ func _effect(m: Dictionary) -> void:
 			if child.has_meta("cast_time") and int(child.get_meta("cast_who", -1)) == int(m.who) and absf(float(child.get_meta("cast_time")) - float(m.cast_time)) < 0.000001:
 				child.hide()
 				child.queue_free()
+		preload("res://combat/vfx/vfx_manager.gd").dissipate(self, Vector2(float(m.x), float(m.y)), "neutral", "intercepted")
 		var explosion := Sprite2D.new()
 		explosion.texture = preload("res://combat/shared/deck_sprites/intercept_explosion.png")
 		explosion.hframes = 8
@@ -893,6 +925,7 @@ func _effect(m: Dictionary) -> void:
 		return
 	if visual_key == "rock_wave":
 		fx = RockWave.new()
+
 		fx.set("direction",direction)
 		fx.position = origin + direction*40
 	elif visual_key == "shadow_strike":

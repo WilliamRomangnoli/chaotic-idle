@@ -58,18 +58,17 @@ const ROCK_PULSE_INTERVAL: float = 0.1125
 const ROCK_PULSE_SPACING: float = 70.0
 const ROCK_HIT_RADIUS: float = 32.5 # legacy compatibility
 const ROCK_RANGE: float = 350.0
-const ROCK_HALF_ANGLE: float = 32.5
+const ROCK_LINE_HALF_WIDTH := 18.0
 
 static func rock_contains(offset: Vector2, heading: Vector2, pulse: int) -> bool:
 	var forward := offset.dot(heading)
-	var lateral := absf(offset.dot(heading.orthogonal()))
-	return forward >= pulse * ROCK_PULSE_SPACING and forward <= (pulse + 1) * ROCK_PULSE_SPACING and lateral <= forward * tan(deg_to_rad(ROCK_HALF_ANGLE))
+	return forward >= pulse * ROCK_PULSE_SPACING and forward <= (pulse + 1) * ROCK_PULSE_SPACING and absf(offset.dot(heading.orthogonal())) <= ROCK_LINE_HALF_WIDTH
 
 static func rock_band(heading: Vector2, pulse: int) -> PackedVector2Array:
-	var a := pulse * ROCK_PULSE_SPACING
-	var b := (pulse + 1) * ROCK_PULSE_SPACING
-	var side := heading.orthogonal() * tan(deg_to_rad(ROCK_HALF_ANGLE))
-	return PackedVector2Array([heading*a-side*a, heading*b-side*b, heading*b+side*b, heading*a+side*a])
+	var a := heading * (pulse * ROCK_PULSE_SPACING)
+	var b := a + heading * ROCK_PULSE_SPACING
+	var side := heading.orthogonal() * ROCK_LINE_HALF_WIDTH
+	return PackedVector2Array([a-side,b-side,b+side,a+side])
 const POWER_PULSE_RANGE: float = 240.0
 const POWER_PULSE_SPEED: float = 330.0
 const POWER_PULSE_RAYS: int = 7

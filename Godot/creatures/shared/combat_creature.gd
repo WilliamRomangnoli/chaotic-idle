@@ -401,7 +401,7 @@ func _show_maxxor_frame(key: String, index: int, left: bool) -> void:
 	_sprite.vframes = 1
 	_sprite.texture = frames[clampi(index, 0, frames.size()-1)]
 	# Stable foot baseline per animation; no frame-to-frame jitter.
-	_sprite.offset = Vector2(0, -float(TIBIA_FEET.get(key, 54.0)))
+	_sprite.offset = Vector2(0, -54.0)
 	_sprite.flip_h = left
 	_sprite.position.y = -height
 
