@@ -38,16 +38,15 @@ func _draw() -> void:
 			draw_arc(center,ATTACK_PARAMS.ALLMAGEDDON_RADIUS,0,TAU,64,Color(0.3,1.0,0.65,0.8),2.0,true)
 			return
 		if card == 50:
-			for sign_value in [-1.0,1.0]:
-				var points := PackedVector2Array()
-				for j in range(25):
-					var u := float(j)/24.0
-					points.append(origin+d*hud.aim_distance*u+d.orthogonal()*minf(ATTACK_PARAMS.RIP_CURVE,hud.aim_distance*ATTACK_PARAMS.RIP_CURVE/ATTACK_PARAMS.RIP_REFERENCE_RANGE)*sin(PI*u)*sign_value)
-				draw_polyline(points,Color(0.3,1.0,0.65,0.65),3.0,true)
+			var tip := origin+d*hud.aim_distance
+			var edge := d.orthogonal()*32.0
+			var band := PackedVector2Array([origin-edge,tip-edge,tip+edge,origin+edge,origin-edge])
+			draw_colored_polygon(band,Color(0.3,1.0,0.65,0.15))
+			draw_polyline(band,Color(0.3,1.0,0.65,0.8),2.0,true)
 			draw_circle(origin+d*hud.aim_distance,55.0,Color(0.3,1.0,0.65,0.15))
 			draw_arc(origin+d*hud.aim_distance,55.0,0,TAU,64,Color(0.3,1.0,0.65,0.8),2.0,true)
 			return
-		if card in [5,47,49] or (card >= 52 and ATTACK_PARAMS.kind(card) == "area"):
+		if card in [47,49] or (card >= 52 and ATTACK_PARAMS.kind(card) == "area"):
 			var center := origin+d*hud.aim_distance
 			var radius := ATTACK_PARAMS.area_radius(card)
 			draw_circle(center,radius,Color(0.3,1.0,0.65,0.15))
@@ -74,19 +73,9 @@ func _draw() -> void:
 			draw_arc(origin,ATTACK_PARAMS.MELEE_RADIUS,0,TAU,64,Color(0.3,1.0,0.65,0.8),2.0,true)
 			return
 		if card == 44:
-			if hud.training_mechanics:
-				var center: Vector2 = origin + d * hud.aim_distance
-				var side: Vector2 = d.orthogonal() * ATTACK_PARAMS.VINE_HALF_LENGTH
-				var edge: Vector2 = d * ATTACK_PARAMS.VINE_HALF_WIDTH
-				var wall := PackedVector2Array([center+side+edge,center-side+edge,center-side-edge,center+side-edge,center+side+edge])
-				draw_colored_polygon(wall, Color(0.3,1.0,0.65,0.15))
-				draw_polyline(wall, Color(0.3,1.0,0.65,0.8),2.0,true)
-				return
-			var tip := origin + d * (100.0 if card == 45 else 180.0)
-			var edge := d.orthogonal() * (30.0 if card == 45 else 22.5)
-			var poly := PackedVector2Array([origin+edge,tip+edge,tip-edge,origin-edge,origin+edge])
-			draw_colored_polygon(poly,Color(0.3,1.0,0.65,0.15))
-			draw_polyline(poly,Color(0.3,1.0,0.65,0.8),2.0,true)
+			var center := origin + d * hud.aim_distance
+			draw_circle(center, ATTACK_PARAMS.VINE_RADIUS, Color(0.3,1.0,0.65,0.15))
+			draw_arc(center, ATTACK_PARAMS.VINE_RADIUS, 0, TAU, 64, Color(0.3,1.0,0.65,0.8), 2.0, true)
 			return
 		rock = card == 1
 		pulse = card == 4
@@ -104,8 +93,15 @@ func _draw() -> void:
 			cone.append(origin)
 			draw_polyline(cone, Color(0.3,1.0,0.65,0.8), 2.0, true)
 			return
-		if card == 9 or (card >= 52 and ATTACK_PARAMS.kind(card) == "projectile"):
-			draw_line(origin,origin+d*380.0,Color(0.3,1.0,0.65,0.8),3.0,true)
+		if ATTACK_PARAMS.kind(card) == "projectile":
+			if card == 5:
+				var side := d.orthogonal()*24.0
+				var tip := origin+d*450.0
+				var band := PackedVector2Array([origin-side,tip-side,tip+side,origin+side,origin-side])
+				draw_colored_polygon(band,Color(0.3,1.0,0.65,0.15))
+				draw_polyline(band,Color(0.3,1.0,0.65,0.8),2.0,true)
+				return
+			draw_line(origin,origin+d*(ATTACK_PARAMS.projectile_range(card)+ATTACK_PARAMS.PROJECTILE_OFFSET),Color(0.3,1.0,0.65,0.8),3.0,true)
 			return
 		if card == 10:
 			draw_circle(origin, 35.0, Color(0.3,1.0,0.65,0.2))

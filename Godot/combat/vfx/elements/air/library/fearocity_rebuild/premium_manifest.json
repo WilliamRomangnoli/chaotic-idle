@@ -1,0 +1,42 @@
+{
+  "cell": [
+    256,
+    256
+  ],
+  "columns": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 24,
+  "anchor": [
+    128,
+    210
+  ],
+  "phases": {
+    "formation": {
+      "start": 0,
+      "count": 8,
+      "loop": false
+    },
+    "growth": {
+      "start": 8,
+      "count": 8,
+      "loop": false
+    },
+    "active": {
+      "start": 16,
+      "count": 32,
+      "loop": true
+    },
+    "collapse": {
+      "start": 48,
+      "count": 8,
+      "loop": false
+    },
+    "dissipation": {
+      "start": 56,
+      "count": 8,
+      "loop": false
+    }
+  },
+  "source": "Entrega 01; reamostragem temporal e transformacoes de 16 recortes; ar e fogo combinados"
+}

@@ -6,7 +6,7 @@
       "key": "ektoplasm",
       "asset_key": "ectoplasma",
       "name": "Ektoplasm",
-      "category": "homing",
+      "category": "directional",
       "cost": 0,
       "max_copies": 2,
       "damage": {
@@ -19,7 +19,9 @@
         ]
       },
       "execution": {
-        "kind": "homing"
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
       }
     },
     {
@@ -116,7 +118,7 @@
       "key": "lavalanche",
       "asset_key": "lavalanche",
       "name": "Lavalanche",
-      "category": "area",
+      "category": "directional",
       "cost": 3,
       "max_copies": 2,
       "damage": {
@@ -128,10 +130,10 @@
         }
       },
       "execution": {
-        "kind": "area",
-        "delay": 0.65,
-        "reach": 250,
-        "radius": 90
+        "kind": "projectile",
+        "projectile_range": 420,
+        "speed": 420,
+        "hit_radius": 24
       }
     },
     {
@@ -179,7 +181,7 @@
       "key": "spirit_gust",
       "asset_key": "sprit_gust",
       "name": "Spirit Gust",
-      "category": "homing",
+      "category": "directional",
       "cost": 0,
       "max_copies": 2,
       "damage": {
@@ -191,7 +193,9 @@
         ]
       },
       "execution": {
-        "kind": "homing"
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
       }
     },
     {
@@ -465,7 +469,7 @@
       "key": "unsanity",
       "asset_key": "unsanity",
       "name": "Unsanity",
-      "category": "homing",
+      "category": "directional",
       "cost": 1,
       "max_copies": 2,
       "damage": {
@@ -482,7 +486,9 @@
         ]
       },
       "execution": {
-        "kind": "homing"
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
       }
     },
     {
@@ -517,7 +523,7 @@
       "key": "delerium",
       "asset_key": "delerium",
       "name": "Delerium",
-      "category": "homing",
+      "category": "directional",
       "cost": 0,
       "max_copies": 2,
       "damage": {
@@ -530,7 +536,9 @@
         ]
       },
       "execution": {
-        "kind": "homing"
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
       }
     },
     {
@@ -642,7 +650,7 @@
       "key": "paral_eyes",
       "asset_key": "paral_eyes",
       "name": "Paral-Eyes",
-      "category": "homing",
+      "category": "directional",
       "cost": 2,
       "max_copies": 2,
       "damage": {
@@ -655,7 +663,9 @@
         ]
       },
       "execution": {
-        "kind": "homing"
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
       }
     },
     {

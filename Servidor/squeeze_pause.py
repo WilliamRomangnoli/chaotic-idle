@@ -11,4 +11,5 @@ def resume(room, now):
     room['patterns'] = [shift(a) for a in room['patterns']]
     room['zone_state'] = {shift(a):v for a,v in room.get('zone_state',{}).items()}
     for effect in room.get('effects',[]): effect['deadline'] += elapsed
+    room['blind_zones'] = [(i,x,y,t+elapsed) for i,x,y,t in room.get('blind_zones',[])]
     room.pop('squeeze_slot',None)

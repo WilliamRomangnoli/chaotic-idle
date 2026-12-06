@@ -1,0 +1,23 @@
+{
+  "version": "19",
+  "frames": 16,
+  "cell": [
+    96,
+    112
+  ],
+  "columns": 4,
+  "visual_only": true,
+  "depth_lanes": 3,
+  "art_source": "V18 atlas unchanged",
+  "flow": "overlapping flame atlas and tapered layered wind ribbons",
+  "wind_strands": 2,
+  "heat_shader": true,
+  "terminal_flare": true,
+  "frame_overlay": true,
+  "ground_glow": true,
+  "hit_confirmed": false,
+  "wind_phase_coupled": true,
+  "low_cost_optional": true,
+  "progressive_release": true,
+  "core_strip_rendering": true
+}

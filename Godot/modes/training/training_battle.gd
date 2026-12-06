@@ -25,6 +25,8 @@ var bot_evade := false
 var bot_hand: Array = []
 var bot_pile: Array = []
 var bot_discard: Array = []
+const BLIND = preload("res://combat/status_effects/blind_zones.gd")
+var blind_zones: Array = []
 var bot_hits: Array = []
 var bot_cooldowns := [0.0,0.0,0.0,0.0]
 var bot_next := 0.0
@@ -70,6 +72,7 @@ func mandiblor_energy_bonus(creature: String, controlled: Array) -> float:
 			bonus += float(TCG.profile(creature).get("energy_per_mandiblor", 0))
 	return bonus
 func setup(deck: Dictionary, callback: Callable) -> void:
+	blind_zones.clear()
 	emit_message = callback
 	bot_mode = PlayerSession.training_bot
 	bot_difficulty = clampi(PlayerSession.training_bot_difficulty, 0, 2)
@@ -191,26 +194,30 @@ func receive(m: Dictionary) -> void:
 		"input":
 			var v := Vector2.ZERO if not GEAR_MANAGER.allows_movement(p) else Vector2(m.x,m.y).limit_length()
 			p.dx=v.x; p.dy=v.y; p.run=m.run
-			if v.length() > 0.1:
+			if v.length() > 0.1 and clock >= float(p.get("channel_until",0.0)):
 				p.fx=v.normalized().x; p.fy=v.normalized().y
 			if INTERACTIONS.can_dash(p) and m.jump and p.dash_cd <= 0 and clock >= float(p.get("cast_until",0.0)) and int(m.attack) == -1:
 				p.dash_cd=10.0; p.dash_left=0.18; p.dash_x=p.fx; p.dash_y=p.fy
 			var k := int(m.attack)
-			if k < 0 or k > 3 or clock < cooldowns[k]: return
+			if k < 0 or k > 3 or clock < cooldowns[k] or clock < float(p.get("channel_until",0.0)): return
 			var card := int(debug_slots.get(k, hand[k])) if k < 3 else -1
 			if not INTERACTIONS.can_attack(p, players[1], card): return
 			var direction := Vector2(m.aim_x,m.aim_y).normalized()
 			if direction == Vector2.ZERO: return
 			p.fx=direction.x; p.fy=direction.y
 			cooldowns[k]=clock+ATTACK_PARAMS.cooldown_for_card(card)
-			pause_cast(p,float({-1:0.15,45:0.20,10:0.20,51:0.40}.get(card,0.25)))
+			pause_cast(p,float({-1:0.15,45:0.20,10:0.20,51:0.40,5:1.75}.get(card,0.25)))
+			if card == 5: p["channel_until"] = clock+1.75
 			var reach: float = ATTACK_PARAMS.ground_range(card, true)
 			var distance := clampf(float(m.get("aim_distance",reach)),0.0,reach)
 			var bonus := PASSIVES.attack_bonus(p, not EFFECTS.rule(card).get("utility_only",false))
 			if bonus > 0:
 				emit_message.call({"type":"passive_cast","who":0})
-			if card == 1: rock_walls.append({"origin":Vector2(p.x,p.y),"dir":direction,"start":clock})
-			if not EFFECTS.cast(p,card,players[1],m.get("hive_consent",false) == true):
+			BLIND.refresh(blind_zones, players, clock)
+			var miss := bool(p.get("blind",false)) and ATTACK_PARAMS.kind(card) != "heal"
+			if card == 48 and not miss: BLIND.add(blind_zones,0,Vector2(p.x,p.y),direction,clock)
+			if card == 1 and not miss: rock_walls.append({"origin":Vector2(p.x,p.y),"dir":direction,"start":clock})
+			if not miss and not EFFECTS.cast(p,card,players[1],m.get("hive_consent",false) == true):
 				hits.append({"card":card,"origin":Vector2(p.x,p.y),"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":bonus,"zone_hit":false})
 			if k < 3 and EFFECTS.rule(card).get("squeeze_play", false):
 				if pile.size() < 2:
@@ -223,7 +230,7 @@ func receive(m: Dictionary) -> void:
 				orb_pending = true
 				orb_opened = true
 				orb_left = 10.0
-				emit_message.call({"type":"attack","who":0,"k":k,"card":card,"x":p.x,"y":p.y,"fx":p.fx,"fy":p.fy,"aim_distance":distance})
+				emit_message.call({"type":"attack","server_time":clock,"who":0,"k":k,"card":card,"x":p.x,"y":p.y,"fx":p.fx,"fy":p.fy,"aim_distance":distance,"miss":miss})
 				emit_message.call({"type":"orb_open","mode":"squeeze","cards":[pile[-1],pile[-2]],"seconds":10.0})
 				return
 			if k < 3 and not debug_slots.has(k):
@@ -234,8 +241,8 @@ func receive(m: Dictionary) -> void:
 				elif pile.size() <= 2:
 					pile.append_array(discard); discard.clear(); pile.shuffle()
 				emit_message.call(deck_state())
-			emit_message.call({"type":"attack","who":0,"k":k,"card":card,"x":p.x,"y":p.y,"fx":p.fx,"fy":p.fy,"aim_distance":distance})
-			if EFFECTS.rule(card).has("advance") and GEAR_MANAGER.allows_movement(p) and STATUS.can_move(p):
+			emit_message.call({"type":"attack","server_time":clock,"who":0,"k":k,"card":card,"x":p.x,"y":p.y,"fx":p.fx,"fy":p.fy,"aim_distance":distance,"miss":miss})
+			if not miss and EFFECTS.rule(card).has("advance") and GEAR_MANAGER.allows_movement(p) and STATUS.can_move(p):
 				move_pair(float(EFFECTS.rule(card).advance)*direction, Vector2.ZERO)
 func _recycle_test() -> void:
 	var used: Array = discard.duplicate()
@@ -297,7 +304,7 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 	if p.energy <= 0.0 or t.energy <= 0.0:
 		return
 	var target_position: Vector2 = Vector2(p.x, p.y)
-	if clock >= dummy_next_attack and INTERACTIONS.can_attack(t, p, 8):
+	if clock >= dummy_next_attack and STATUS.can_act(t) and INTERACTIONS.can_attack(t, p, 8):
 		dummy_next_attack += DUMMY_ATTACK_INTERVAL
 		var origin: Vector2 = Vector2(t.x, t.y)
 		var heading: Vector2 = (target_position - origin).normalized()
@@ -305,9 +312,11 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 			heading = Vector2.LEFT
 		t.fx = heading.x
 		t.fy = heading.y
-		dummy_projectiles.append({"origin":origin,"dir":heading,"start":clock})
-		emit_message.call({"type":"attack","who":1,"k":0,"card":8,"x":origin.x,"y":origin.y,"fx":heading.x,"fy":heading.y,"aim_distance":0.0})
-	# Match the existing Spirit Gust trajectory and lifetime.
+		var miss := bool(t.get("blind",false))
+		if not miss: dummy_projectiles.append({"card":8,"origin":origin,"dir":heading,"start":clock})
+		emit_message.call({"type":"attack","server_time":clock,"who":1,"k":0,"card":8,"x":origin.x,"y":origin.y,"fx":heading.x,"fy":heading.y,"aim_distance":0.0,"miss":miss})
+	_resolve_projectile_clashes(dummy_projectiles, delta)
+	# Fixed Spirit Gust trajectory and lifetime.
 	for projectile in dummy_projectiles.duplicate():
 		if not INTERACTIONS.can_track(p, 8):
 			dummy_projectiles.erase(projectile)
@@ -318,12 +327,10 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 		var distance: float = minf(ATTACK_PARAMS.HOMING_RANGE, (age - ATTACK_PARAMS.PROJECTILE_DELAY) * ATTACK_PARAMS.HOMING_SPEED)
 		var direction: Vector2 = projectile.dir
 		var offset: Vector2 = target_position - Vector2(projectile.origin)
-		var turn: float = clampf(direction.angle_to(offset), -PI / 3.0, PI / 3.0)
-		direction = direction.rotated(turn * minf(1.0, distance / 160.0))
 		var current: Vector2 = Vector2(projectile.origin) + direction * (30.0 + distance)
 		var previous: Vector2 = projectile.get("previous", current)
 		projectile["previous"] = current
-		if COLLISIONS.wall_blocks(rock_walls,clock,previous,current) or COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, true):
+		if COLLISIONS.wall_blocks(rock_walls,clock,previous,current) or COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, false):
 			dummy_projectiles.erase(projectile)
 			emit_message.call({"type":"training_intercept","x":current.x,"y":current.y})
 			continue
@@ -334,6 +341,9 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 			dummy_projectiles.erase(projectile)
 
 func bot_motion(p: Dictionary, t: Dictionary, delta: float) -> Vector2:
+	if not STATUS.can_move(t):
+		t.dash_left = 0.0
+		return Vector2.ZERO
 	var origin := Vector2(t.x,t.y)
 	var offset := Vector2(p.x,p.y)-origin
 	var direction := offset.normalized()
@@ -370,9 +380,9 @@ func bot_motion(p: Dictionary, t: Dictionary, delta: float) -> Vector2:
 	t.dash_left = maxf(0.0,float(t.dash_left)-step)
 	return (Vector2(t.dash_x,t.dash_y)*(120.0/0.18)*step + move*140.0*(delta-step))*STATUS.movement_multiplier(t)
 
-func tick_bot(p: Dictionary, t: Dictionary) -> void:
+func tick_bot(p: Dictionary, t: Dictionary, delta: float) -> void:
 	if p.energy <= 0.0 or t.energy <= 0.0: return
-	if clock >= bot_next and clock >= float(t.get("cast_until",0.0)):
+	if STATUS.can_act(t) and clock >= bot_next and clock >= float(t.get("cast_until",0.0)):
 		bot_next = clock + float([1.2, 0.6, 0.25][bot_difficulty])
 		var origin := Vector2(t.x,t.y)
 		var offset := Vector2(p.x,p.y)-origin
@@ -386,9 +396,11 @@ func tick_bot(p: Dictionary, t: Dictionary) -> void:
 				direction = direction.rotated(randf_range(-spread, spread))
 			var distance := minf(offset.length(),ATTACK_PARAMS.ground_range(card,true))
 			bot_cooldowns[k] = clock+ATTACK_PARAMS.cooldown_for_card(card)
-			pause_cast(t,0.25)
-			if card == 1: rock_walls.append({"origin":origin,"dir":direction,"start":clock})
-			if not EFFECTS.cast(t,card,p,true):
+			pause_cast(t,1.75 if card == 5 else 0.25)
+			var miss := bool(t.get("blind",false)) and ATTACK_PARAMS.kind(card) != "heal"
+			if card == 48 and not miss: BLIND.add(blind_zones,1,origin,direction,clock)
+			if card == 1 and not miss: rock_walls.append({"origin":origin,"dir":direction,"start":clock})
+			if not miss and not EFFECTS.cast(t,card,p,true):
 				bot_hits.append({"card":card,"origin":origin,"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":PASSIVES.attack_bonus(t,true),"zone_hit":false})
 			if k < 3:
 				bot_discard.append(card)
@@ -397,7 +409,8 @@ func tick_bot(p: Dictionary, t: Dictionary) -> void:
 					bot_discard.clear()
 					bot_pile.shuffle()
 				bot_hand[k] = bot_pile.pop_back()
-			emit_message.call({"type":"attack","who":1,"k":k,"card":card,"x":origin.x,"y":origin.y,"fx":direction.x,"fy":direction.y,"aim_distance":distance})
+			emit_message.call({"type":"attack","server_time":clock,"who":1,"k":k,"card":card,"x":origin.x,"y":origin.y,"fx":direction.x,"fy":direction.y,"aim_distance":distance,"miss":miss})
+	_resolve_projectile_clashes(bot_hits, delta)
 	for a in bot_hits.duplicate():
 		if p.energy <= 0.0 or t.energy <= 0.0: break
 		var card: int = a.card
@@ -452,8 +465,9 @@ func tick(delta: float) -> void:
 		if not STATUS.can_move(p): move = Vector2.ZERO
 		if not STATUS.can_move(t): dummy_move = Vector2.ZERO
 		if p.energy > 0.0 and t.energy > 0.0: move_pair(move,dummy_move)
+		BLIND.refresh(blind_zones, players, clock)
 		if bot_mode:
-			tick_bot(p,t)
+			tick_bot(p,t,delta)
 		else:
 			tick_dummy_attack(p,t,delta)
 		for a in hits.duplicate():
@@ -510,3 +524,32 @@ func debug_set_slot(slot: int, card: int) -> bool:
 	revision += 1
 	emit_message.call(deck_state())
 	return true
+
+
+func _shot_position(a: Dictionary, time: float) -> Vector2:
+	var card: int = int(a.card)
+	var distance := clampf((time-float(a.start)-ATTACK_PARAMS.PROJECTILE_DELAY)*ATTACK_PARAMS.projectile_speed(card),0.0,ATTACK_PARAMS.projectile_range(card))
+	return Vector2(a.origin)+Vector2(a.dir)*(ATTACK_PARAMS.PROJECTILE_OFFSET+distance)
+
+func _resolve_projectile_clashes(opposing: Array, delta: float) -> void:
+	for a in hits.duplicate():
+		if ATTACK_PARAMS.kind(int(a.card)) != "projectile": continue
+		for b in opposing.duplicate():
+			if ATTACK_PARAMS.kind(int(b.card)) != "projectile": continue
+			var lo := maxf(clock-delta,maxf(float(a.start),float(b.start))+ATTACK_PARAMS.PROJECTILE_DELAY)
+			var hi := minf(clock,minf(float(a.start)+ATTACK_PARAMS.PROJECTILE_DELAY+ATTACK_PARAMS.projectile_range(int(a.card))/ATTACK_PARAMS.projectile_speed(int(a.card)),float(b.start)+ATTACK_PARAMS.PROJECTILE_DELAY+ATTACK_PARAMS.projectile_range(int(b.card))/ATTACK_PARAMS.projectile_speed(int(b.card))))
+			if hi < lo: continue
+			var a0 := _shot_position(a,lo)
+			var b0 := _shot_position(b,lo)
+			var a1 := _shot_position(a,hi)
+			var b1 := _shot_position(b,hi)
+			var r := a0-b0
+			var motion := a1-b1-r
+			var u := clampf(-r.dot(motion)/motion.length_squared(),0.0,1.0) if motion.length_squared()>0.0001 else 0.0
+			if (r+motion*u).length()>ATTACK_PARAMS.INTERCEPT_RADIUS: continue
+			var point := (a0.lerp(a1,u)+b0.lerp(b1,u))*0.5
+			hits.erase(a)
+			opposing.erase(b)
+			emit_message.call({"type":"projectile_intercept","who":0,"card":a.card,"cast_time":a.start,"x":point.x,"y":point.y})
+			emit_message.call({"type":"projectile_intercept","who":1,"card":b.card,"cast_time":b.start,"x":point.x,"y":point.y,"silent":true})
+			break

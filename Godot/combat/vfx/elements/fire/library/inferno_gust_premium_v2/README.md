@@ -1,0 +1,1 @@
+V19 Final Polish. Extract at repository root over V18. Atlas and shader unchanged. Visual-only: overlapping flames, progressive release, helix-coupled embers, optional low_cost export (default false), segmented core. Hit confirmation and automatic platform selection not implemented. Godot runtime and FPS not tested. Roll back by reapplying V18.

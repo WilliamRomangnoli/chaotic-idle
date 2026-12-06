@@ -32,6 +32,9 @@ static func on_hit(actor: Dictionary, target: Dictionary, card: int) -> Array:
 		var lost := int(before - TCG.discipline(target,key))
 		if lost > 0: labels.append(key.to_upper()+" -"+str(lost))
 	labels.append_array(preload("res://combat/rules/special_attack_effects.gd").resolve(actor,target,effect.get("special",[])))
+	if card == 44 and float(target.get("energy", 0.0)) > 0.0 and STATUS.apply(target, "root", 2.0):
+		target["dash_left"] = 0.0
+		labels.append("ROOT")
 	return labels
 static func hit_amount(card: int, base: float, bonus: float, already_hit: bool) -> float:
 	if rule(card).get("periodic",false): return base*PARAMS.TORRENT_DAMAGE_FRACTION + (0.0 if already_hit else bonus)

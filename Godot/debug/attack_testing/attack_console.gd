@@ -90,6 +90,7 @@ func _execute(raw: String) -> void:
 	if command == "-list":
 		var filter := " ".join(words.slice(1)).to_lower()
 		var names: Array[String] = []
+		if filter.is_empty() or "rock wave v2".contains(filter): names.append("Rock Wave V2")
 		for id in DB.CARDS:
 			var name_text := DB.card_name(id)
 			if filter.is_empty() or name_text.to_lower().contains(filter): names.append(name_text)
@@ -104,6 +105,9 @@ func _execute(raw: String) -> void:
 		_log("Slot restaurado." if battle.debug_console_slot(slot, -1) else "Não foi possível restaurar o slot.")
 		return
 	var wanted := " ".join(words.slice(2)).to_lower().replace("_", " ")
+	if wanted == "rock wave v2":
+		_log("OK: Slot %d = Rock Wave V2 (visual experimental)" % (slot + 1) if battle.debug_console_slot(slot, 1, true) else "Não foi possível alterar o slot agora.")
+		return
 	for id in DB.CARDS:
 		if DB.card_name(id).to_lower() == wanted or str(DB.CARDS[id].key).replace("_", " ") == wanted:
 			if battle.debug_console_slot(slot, id):

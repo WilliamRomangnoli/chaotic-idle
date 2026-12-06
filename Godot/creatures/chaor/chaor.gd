@@ -1,51 +1,72 @@
 extends CombatCreature
-const CHAOR_DASH_SHEET := preload("res://creatures/chaor/chaor_dash_sheet.png")
+const CHAOR_FX = preload("res://creatures/chaor/chaor_vfx.gd")
+var chaor_frames: Dictionary = {}
+var chaor_fx: Node2D
 var mugic_timer := 0.0
+var passive_timer := 0.0
 func _ready() -> void:
  super._ready()
- _sprite.texture = preload("res://creatures/chaor/chaor_sheet.png")
- _sprite.hframes = 6
- _sprite.vframes = 4
- _sprite.frame = 0
+ for key in ["idle","walk","walk_up","walk_down","run","dash","punch","hurt","dead","passive","mugic"]:
+  var textures: Array[Texture2D] = []
+  for i in range(36 if key == "mugic" else 8):
+   textures.append(load("res://creatures/chaor/animation_v2/%s/%02d.png" % [key,i]) as Texture2D)
+  chaor_frames[key] = textures
+ chaor_fx = CHAOR_FX.new()
+ add_child(chaor_fx)
+ _show_chaor("idle",0,false)
+func play_hurt_visual(age: float) -> void:
+ _show_chaor("hurt", mini(int(age * 18.0), 7), _face_left)
 func play_mugic() -> void:
- mugic_timer = 0.85
-func _update_animation(delta: float, running: bool) -> void:
- mugic_timer = maxf(0.0, mugic_timer-delta)
- _dash_visual_timer = maxf(0.0, _dash_visual_timer-delta)
- if not _dead and _dash_visual_timer > 0.0:
-  _show_dash(CHAOR_DASH_SHEET)
-  return
- var state := "idle"
- var frames: Array = [0,1]
- var fps := 2.0
- if _dead:
-  state = "dead"; frames = [20,21,22,23]; fps = 6.0
- elif mugic_timer > 0.0:
-  state = "mugic"; frames = [0,1,2,3,4]; fps = 6.0
- elif _punch_timer > 0.0 or _cast_timer > 0.0:
-  state = "attack"; frames = [12,13,14]; fps = 12.0
- elif velocity.length() > 10.0:
-  state = "run" if running else "walk"
-  frames = [9,10,11] if running else [5,6,7,8]; fps = 12.0 if running else 8.0
- else:
-  if facing.y < -0.5: frames = [3]
-  elif absf(facing.x) > 0.5: frames = [2]
- if state != _state:
-  _state = state; _anim_time = 0.0
- _anim_time += delta
- var index := int(_anim_time*fps)
+ mugic_timer = 3.0
+ _state = "mugic"
+ _anim_time = 0.0
+func play_passive() -> void:
+ passive_timer = 0.8
+ _state = "passive"
+ _anim_time = 0.0
+func _show_chaor(key: String, index: int, left: bool) -> void:
+ var textures: Array = chaor_frames[key]
  _sprite.frame = 0
- if state == "mugic":
-  _sprite.texture = preload("res://creatures/chaor/chaor_mugic_sheet.png")
-  _sprite.hframes = 5
-  _sprite.vframes = 1
-  _sprite.offset.y = -76.0
- else:
-  _sprite.texture = preload("res://creatures/chaor/chaor_sheet.png")
-  _sprite.hframes = 6
-  _sprite.vframes = 4
-  _sprite.offset.y = -60.0
- _sprite.frame = frames[mini(index,frames.size()-1) if state in ["dead","attack","mugic"] else index%frames.size()]
- _sprite.flip_h = _face_left
+ _sprite.hframes = 1
+ _sprite.vframes = 1
+ _sprite.texture = textures[clampi(index,0,textures.size()-1)]
+ _sprite.scale = Vector2.ONE * SPRITE_SCALE
+ _sprite.offset = Vector2(0,-54)
+ # V2 lateral artwork faces left; vertical/front poses retain their original orientation.
+ _sprite.flip_h = not left if key in ["idle","walk","run","dash","punch","hurt","dead"] else (false if key in ["walk_up","walk_down"] else left)
  _sprite.position.y = -height
+func _update_animation(delta: float, running: bool) -> void:
+ mugic_timer = maxf(0.0,mugic_timer-delta)
+ passive_timer = maxf(0.0,passive_timer-delta)
+ _dash_visual_timer = maxf(0.0,_dash_visual_timer-delta)
+ var state := "idle"
+ if _dead:
+  state = "dead"
+ elif mugic_timer > 0.0:
+  state = "mugic"
+ elif _dash_visual_timer > 0.0:
+  state = "dash"
+ elif passive_timer > 0.0:
+  state = "passive"
+ elif _punch_timer > 0.0 or _cast_timer > 0.0:
+  state = "punch"
+ elif _invuln > 0.30:
+  state = "hurt"
+ elif velocity.length() > 10.0:
+  state = "walk_up" if velocity.y < 0.0 else "walk_down"
+  if absf(velocity.x) >= absf(velocity.y):
+   state = "run" if running else "walk"
+ if state != _state:
+  _state = state
+  _anim_time = 0.0
+ _anim_time += delta
+ var fps := float({"idle":8,"walk":10,"walk_up":14 if running else 10,"walk_down":14 if running else 10,"run":14,"dash":22,"punch":26,"hurt":18,"dead":10,"passive":10,"mugic":12}[state])
+ var index := int(_anim_time*fps)
+ if state in ["idle","walk","walk_up","walk_down","run"]:
+  index %= 8
+ if state == "dash":
+  index = int((1.0-_dash_visual_timer/DASH_VISUAL_TIME)*8.0)
+ _show_chaor(state,index,false if state in ["walk_up","walk_down"] else (_dash_visual_left if state == "dash" else _face_left))
+ if is_instance_valid(chaor_fx):
+  chaor_fx.call("update_effects",delta,state,velocity)
  queue_redraw()

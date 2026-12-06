@@ -1,0 +1,1 @@
+Entrega 01: arte procedural original. Camadas independentes. Ancora (128,210). Sem integracao de combate. Extraia na raiz que contem Godot/.

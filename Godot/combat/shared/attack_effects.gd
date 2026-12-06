@@ -15,6 +15,13 @@ var wave_a: Sprite2D
 var wave_b: Sprite2D
 const ELEMENTAL_VFX = preload("res://combat/effects/elemental_vfx.gd")
 const VFX_MANAGER = preload("res://combat/vfx/vfx_manager.gd")
+const WATER_RIP = preload("res://combat/vfx/elements/water/water_rip_tide.gd")
+const INFERNO_PREMIUM = preload("res://combat/vfx/elements/fire/library/inferno_gust_premium_v2/inferno_gust_visual.gd")
+const VINE_PREMIUM = preload("res://combat/vfx/elements/earth/vine_snare_premium.gd")
+const RUST_PREMIUM = preload("res://combat/vfx/elements/earth/rustoxic/rustoxic_visual.gd")
+var rust_premium: Node2D
+var inferno_premium: Node2D
+var water_rip: Node2D
 var torrent_tick := -1
 var torrent_light: PointLight2D
 var torrent_layers: Array[Sprite2D] = []
@@ -22,6 +29,26 @@ func _ready() -> void:
 	visual_key = str(ATTACK_PARAMS.DB.CARDS.get(card, {}).get("key", ""))
 	z_index = 50
 	start = position
+	if visual_key == "vine_snare":
+		var vine = VINE_PREMIUM.new()
+		vine.heading = direction.normalized()
+		vine.reach = ground_distance
+		vine.caster = caster
+		add_child(vine)
+		return
+	if visual_key == "rustoxic":
+		rust_premium = RUST_PREMIUM.new()
+		rust_premium.heading = direction.normalized()
+		rust_premium.reach = ATTACK_PARAMS.cone_range(card)
+		rust_premium.travel = float(ATTACK_PARAMS.execution(card).get("duration", 0.75))
+		add_child(rust_premium)
+		return
+	if visual_key == "inferno_gust":
+		inferno_premium = INFERNO_PREMIUM.new()
+		inferno_premium.heading = direction.normalized()
+		inferno_premium.reach = ATTACK_PARAMS.cone_range(card)
+		add_child(inferno_premium)
+		return
 	sprite = Sprite2D.new()
 	sprite.texture = load("res://combat/shared/deck_sprites/" + visual_key + ".png")
 	sprite.hframes = 7 if visual_key == "allmageddon" else 8 if visual_key == "rip_tide" else {"inferno_gust":6,"lightning_burst":7,"rustoxic":7,"torrent_of_flame":8}[visual_key] if visual_key in ["inferno_gust","lightning_burst","rustoxic","torrent_of_flame"] else 7 if visual_key in ["vine_snare","flash_kick"] else (5 if visual_key == "flash_mend" else 4)
@@ -33,18 +60,12 @@ func _ready() -> void:
 			sprite.scale = Vector2(0.56,0.56)
 			sprite.position = Vector2(0,-65)
 		"rip_tide":
-			sprite.scale = Vector2(0.40,0.40)
-			sprite.position = direction*ground_distance+Vector2(0,-48)
 			sprite.hide()
-			wave_a = Sprite2D.new()
-			wave_a.texture = preload("res://combat/shared/deck_sprites/rip_wave.png")
-			wave_a.scale = Vector2(0.35,0.35)
-			add_child(wave_a)
-			wave_b = wave_a.duplicate() as Sprite2D
-			wave_b.flip_h = true
-			add_child(wave_b)
-			wave_a.hide()
-			wave_b.hide()
+			water_rip = WATER_RIP.new()
+			water_rip.heading = direction
+			water_rip.distance = ground_distance
+			water_rip.caster = caster
+			add_child(water_rip)
 		"inferno_gust","rustoxic":
 			rotation = direction.angle()
 			sprite.scale = Vector2(0.32,0.32)
@@ -87,6 +108,17 @@ func _ready() -> void:
 			sprite.position.y = 0
 func _process(delta: float) -> void:
 	age += delta
+	if visual_key == "rustoxic":
+		rust_premium.update_effect(age)
+		if age >= 0.15 + rust_premium.travel + 10.0: queue_free()
+		return
+	if visual_key == "vine_snare":
+		if age >= ATTACK_PARAMS.VINE_END: queue_free()
+		return
+	if visual_key == "inferno_gust":
+		inferno_premium.update_effect(age)
+		if age >= 0.95: queue_free()
+		return
 	if visual_key == "torrent_of_flame":
 		_process_torrent()
 		return
@@ -97,15 +129,7 @@ func _process(delta: float) -> void:
 		if age >= 1.60: queue_free()
 		return
 	if visual_key == "rip_tide":
-		var u := clampf((age-0.15)/0.65,0.0,1.0)
-		var center := direction*ground_distance*u
-		var side := direction.orthogonal()*minf(ATTACK_PARAMS.RIP_CURVE,ground_distance*ATTACK_PARAMS.RIP_CURVE/ATTACK_PARAMS.RIP_REFERENCE_RANGE)*sin(PI*u)
-		wave_a.visible = age >= 0.15 and age < 0.80
-		wave_b.visible = wave_a.visible
-		wave_a.position = center+side+PROJECTION.lift(25.0)
-		wave_b.position = center-side+PROJECTION.lift(25.0)
-		sprite.visible = age >= 0.65
-		sprite.frame = clampi(5+int((age-0.65)/0.065),5,14)
+		water_rip.update_effect(age, delta)
 		queue_redraw()
 		if age >= 1.30: queue_free()
 		return
@@ -122,7 +146,7 @@ func _process(delta: float) -> void:
 		duration = 0.25 + limit/speed
 		var distance := minf(limit,maxf(0.0,age-0.25)*speed)
 		var heading := direction
-		if visual_key == "spirit_gust" and is_instance_valid(target):
+		if ATTACK_PARAMS.is_homing(card) and is_instance_valid(target):
 			var turn := clampf(direction.angle_to(target.position-start+direction*30.0),-PI/3.0,PI/3.0)
 			heading=direction.rotated(turn*minf(1.0,distance/160.0))
 		position=start-direction*30.0+heading*(30.0+distance)
@@ -152,12 +176,6 @@ func _process_torrent() -> void:
 		queue_free()
 
 func _draw() -> void:
-	if visual_key == "vine_snare" and age >= 0.35:
-		if training_mechanics:
-			draw_rect(Rect2(-90,-22.5,180,45),Color(0.25,0.65,0.15,0.35))
-			draw_rect(Rect2(-90,-22.5,180,45),Color(0.55,0.85,0.25,0.9),false,2.0)
-		else:
-			draw_rect(Rect2(0,-22.5,180,45),Color(0.25,0.65,0.15,0.22))
 	if visual_key == "torrent_of_flame" and age >= ATTACK_PARAMS.TORRENT_START:
 		var radius := ATTACK_PARAMS.area_radius(card)
 		var elapsed := age - ATTACK_PARAMS.TORRENT_START

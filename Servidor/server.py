@@ -4,9 +4,10 @@ from websockets.asyncio.server import serve
 from websockets.exceptions import ConnectionClosed
 from attack_deck import AttackDeck
 from location_maps import select_location
-from combat_geometry import wall_blocks, blocked, vine_contains, projectile_position, rock_contains, ROCK_FIRST, ROCK_INTERVAL, ROCK_COUNT
+from combat_geometry import projectile_clashes, wall_blocks, blocked, vine_contains, projectile_position, rock_contains, ROCK_FIRST, ROCK_INTERVAL, ROCK_COUNT
 from attack_execution import execution, kind
 import combat_status as status
+import blind_zones
 import hive
 from effect_executor import execute as execute_effect
 from attack_database import CARDS, cooldown_for_card
@@ -35,7 +36,7 @@ def pause_cast(p, now, duration):
     p["dash_left"] = 0.0
 
 def attack_pause(card):
-    return execution(card).get("pause", .25)
+    return 1.75 if card == 5 else execution(card).get("pause", .25)
 
 def snapshot(r):
     now=time.monotonic()
@@ -43,7 +44,7 @@ def snapshot(r):
 async def finish(r,winner,reason):
     if r['done']: return
     r['done']=True
-    for key in ('hits','patterns','effects','zone_state','rock_walls'):
+    for key in ('hits','patterns','effects','zone_state','rock_walls','blind_zones'):
         r.get(key,[]).clear()
     r['votes']=set()
     r['eligible']=reason!='desconexão'
@@ -98,8 +99,13 @@ async def tick(r):
             for p in r['p']:
                 moves.append(movement_step(p,now,TICK_DT))
             move_pair(r['p'],moves,now,r.get('location'),r.get('rock_walls',[]))
+            blind_zones.refresh(r, now)
             r['rock_walls']=[w for w in r.get('rock_walls',[]) if now-w[4]<15+ROCK_FIRST+(ROCK_COUNT-1)*ROCK_INTERVAL]
             # Resolve interceptions before either attack can deal damage.
+            for a,b,pos in projectile_clashes(r['hits'],r['p'],now,TICK_DT):
+                for index, shot in enumerate((a,b)):
+                    r['hits'].remove(shot)
+                    await broadcast(r,dict(type="projectile_intercept",who=shot[0],card=shot[1],cast_time=shot[6],server_time=now,x=pos[0],y=pos[1],silent=index==1))
             intercepted=[a for a in r['hits'] if kind(a[1]) in ("homing","projectile") and (blocked(a,r['hits'],r['patterns'],r['p'],now,TICK_DT) or (now-a[6]>=.25 and wall_blocks(r['rock_walls'],now,projectile_position(a,now-a[6]-TICK_DT,r['p'][1-a[0]]),projectile_position(a,now-a[6],r['p'][1-a[0]]))))]
             for a in intercepted:
                 r['hits'].remove(a)
@@ -188,10 +194,16 @@ async def tick(r):
                     dx, dy = target['x']-x, target['y']-y
                     distance = math.hypot(dx, dy)
                     hit = distance <= 260 and dx*fx+dy*fy >= distance*math.cos(math.radians(30))
+                elif k == 5:
+                    if age < .25: continue
+                    length=min(450.,(age-.25)*420.)
+                    dx=target['x']-r['p'][i]['x']; dy=target['y']-r['p'][i]['y']
+                    hit=age<1.75 and 0<=dx*fx+dy*fy<=length and abs(dx*fy-dy*fx)<=24
+                    if not hit and age<1.75: continue
                 elif kind(k) in ("homing","projectile"):
                     if age<.25: continue
-                    speed=525 if kind(k)=="projectile" else 240
-                    limit=350 if kind(k)=="projectile" else 420
+                    speed=execution(k).get("speed",525 if kind(k)=="projectile" else 240)
+                    limit=execution(k).get("projectile_range",350 if kind(k)=="projectile" else 420)
                     distance=min(limit,(age-.25)*speed)
                     if kind(k)!="projectile":
                         # Limited homing: aim bends toward target, never beyond 60 degrees.
@@ -201,7 +213,7 @@ async def tick(r):
                         angle+=turn*min(1,distance/160)
                         fx,fy=math.cos(angle),math.sin(angle)
                     cx=x+fx*(30+distance); cy=y+fy*(30+distance)
-                    hit=math.hypot(target['x']-cx,target['y']-cy)<=35
+                    hit=math.hypot(target['x']-cx,target['y']-cy)<=execution(k).get('hit_radius',35)
                     if not hit and distance<limit: continue
                 else:
                     delay, distance, radius = .1,52,71.5
@@ -429,6 +441,7 @@ async def handler(ws):
             elif r and t=='gear':
                 if not r['done'] and not r['orb_pending'] and not r['orb_deadline'] and r['start'] <= time.monotonic() < r['end'] and all(q['energy'] > 0 for q in r['p']):
                     i=r['ws'].index(ws)
+                    if not status.can_act(r['p'][i]): continue
                     sacrifice(r['p'][i],r['p'][1-i])
                     sync_intimidate(r['p'])
             elif r and t=='mugic':
@@ -452,13 +465,13 @@ async def handler(ws):
                     if type(seq) is not int or not p.get('ack',0)<seq<=2147483647: continue
                     p['ack']=seq
                 norm=max(1,math.hypot(x,y)); p['dx']=x/norm; p['dy']=y/norm; p['run']=m.get('run') is True; p['last']=now
-                if math.hypot(x,y)>.1: p['fx']=x/math.hypot(x,y); p['fy']=y/math.hypot(x,y)
+                if math.hypot(x,y)>.1 and now >= p.get("channel_until",0): p['fx']=x/math.hypot(x,y); p['fy']=y/math.hypot(x,y)
                 if not gear_flag(p,'immobile') and m.get('jump') is True and status.movement_multiplier(p)>0 and p['dash_cd']<=0 and now >= p.get('cast_until',0) and m.get('attack',-1)==-1:
                     p['dash_x'],p['dash_y']=p['fx'],p['fy']
                     p['dash_left']=.18
                     p['dash_cd']=10.0
                 k=m.get('attack',-1)
-                if type(k) is int and 0<=k<4 and now>=p['cd'][k] and status.can_act(p,k<3):
+                if type(k) is int and 0<=k<4 and now>=p['cd'][k] and status.can_act(p,k<3) and now >= p.get("channel_until",0):
                     try:
                         ax=float(m.get('aim_x',p['fx'])); ay=float(m.get('aim_y',p['fy']))
                     except (ValueError,TypeError,OverflowError): continue
@@ -480,14 +493,20 @@ async def handler(ws):
                         if target.get('strike_ready') or not status.can_target(target) or d>420: continue
                         if d>0: p['fx'],p['fy']=dx/d,dy/d
                     pause_cast(p, now, attack_pause(card))
+                    if card == 5: p["channel_until"] = now + 1.75
                     p['cd'][k]=now+cooldown_for_card(card); p['attack']=k; p['pose']=now
                     bonus = 20 if p['strike_ready'] and kind(card)!="heal" else 0
                     if bonus:
                         p['strike_ready'] = False
                         await broadcast(r,dict(type='passive_cast',who=i))
-                    if card == 1:
+                    blind_zones.refresh(r, now)
+                    miss = p.get('blind', False) and kind(card) != 'heal'
+                    if card == 48 and not miss: blind_zones.add(r,i,p,now)
+                    if card == 1 and not miss:
                         r.setdefault("rock_walls",[]).append((p["x"],p["y"],p["fx"],p["fy"],now))
-                    if kind(card) in ("wave","fan"):
+                    if miss:
+                        pass
+                    elif kind(card) in ("wave","fan"):
                         r['patterns'].append((i,card,p['x'],p['y'],p['fx'],p['fy'],now,set(range(ROCK_COUNT if kind(card)=="wave" else 7)),bonus))
                     elif kind(card)=="heal":
                         effect = attack_effect_rule(card)
@@ -511,15 +530,15 @@ async def handler(ws):
                         r['squeeze_slot']=k
                         r['orb_pending']={i}
                         r['orb_deadline']=now+10.0
-                        await broadcast(r,dict(type='attack',server_time=now,who=i,k=k,card=card,x=p['x'],y=p['y'],fx=p['fx'],fy=p['fy'],aim_distance=distance))
+                        await broadcast(r,dict(type='attack',server_time=now,who=i,k=k,card=card,x=p['x'],y=p['y'],fx=p['fx'],fy=p['fy'],aim_distance=distance,miss=miss))
                         for j,w in enumerate(r['ws']):
                             await send(w,dict(type='orb_open',mode='squeeze',cards=r['attack_decks'][i].squeeze_options() if j==i else [],seconds=10.0))
                         continue
                     if k < 3:
                         used = r['attack_decks'][i].use(k)
                         await send(ws,dict(type='attack_deck',used=used,**r['attack_decks'][i].state()))
-                    await broadcast(r,dict(type='attack',server_time=now,who=i,k=k,card=card,x=p['x'],y=p['y'],fx=p['fx'],fy=p['fy'],aim_distance=distance))
-                    if kind(card)=="lunge" and not gear_flag(p,'immobile'):
+                    await broadcast(r,dict(type='attack',server_time=now,who=i,k=k,card=card,x=p['x'],y=p['y'],fx=p['fx'],fy=p['fy'],aim_distance=distance,miss=miss))
+                    if not miss and kind(card)=="lunge" and not gear_flag(p,'immobile'):
                         moves=[(0,0),(0,0)]
                         advance = attack_effect_rule(card).get('advance', 0)
                         moves[i]=(advance*p['fx'],advance*p['fy'])

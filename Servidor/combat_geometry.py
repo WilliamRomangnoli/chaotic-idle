@@ -1,6 +1,6 @@
 """Server-side projectile and zone geometry, matching training parameters."""
 import math
-from attack_execution import kind
+from attack_execution import kind, execution
 
 def clamp(x,lo,hi): return max(lo,min(hi,x))
 def segment_distance(a,b):
@@ -38,7 +38,7 @@ def vine_contains(x,y,fx,fy,d,tx,ty):
 
 def projectile_position(a,age,target):
     i,k,x,y,fx,fy,start,bonus,distance=a
-    d=clamp((age-.25)*(525 if kind(k)=="projectile" else 240),0,350 if kind(k)=="projectile" else 420)
+    d=clamp((age-.25)*execution(k).get("speed",525 if kind(k)=="projectile" else 240),0,execution(k).get("projectile_range",350 if kind(k)=="projectile" else 420))
     if kind(k)!="projectile":
         angle=math.atan2(fy,fx); desired=math.atan2(target['y']-y,target['x']-x)
         angle+=clamp(math.atan2(math.sin(desired-angle),math.cos(desired-angle)),-math.pi/3,math.pi/3)*min(1,d/160)
@@ -96,3 +96,26 @@ def wall_blocks(walls, now, a, b, escape=False):
             if escape and rock_contains(x,y,fx,fy,j,*a): continue
             if rock_segment(x,y,fx,fy,j,a,b): return True
     return False
+
+
+def projectile_clashes(hits, players, now, dt):
+    """One opposing pair per projectile; swept relative motion during common flight."""
+    pairs=[]; used=set()
+    for i,a in enumerate(hits):
+        if i in used or kind(a[1]) != 'projectile': continue
+        for j in range(i+1,len(hits)):
+            b=hits[j]
+            if j in used or a[0]==b[0] or kind(b[1])!='projectile': continue
+            def end(v):
+                e=execution(v[1]); return v[6]+.25+e.get('projectile_range',350)/e.get('speed',525)
+            lo=max(now-dt,a[6]+.25,b[6]+.25); hi=min(now,end(a),end(b))
+            if hi<lo: continue
+            a0,a1=[projectile_position(a,t-a[6],players[1-a[0]]) for t in (lo,hi)]
+            b0,b1=[projectile_position(b,t-b[6],players[1-b[0]]) for t in (lo,hi)]
+            r0=(a0[0]-b0[0],a0[1]-b0[1]); r1=(a1[0]-b1[0],a1[1]-b1[1])
+            if segment_distance(r0,r1)>50: continue
+            dx,dy=r1[0]-r0[0],r1[1]-r0[1]; den=dx*dx+dy*dy
+            u=clamp(-(r0[0]*dx+r0[1]*dy)/den,0,1) if den else 0
+            pos=tuple((a0[k]+b0[k]+u*(a1[k]+b1[k]-a0[k]-b0[k]))/2 for k in (0,1))
+            pairs.append((a,b,pos)); used.update((i,j)); break
+    return pairs

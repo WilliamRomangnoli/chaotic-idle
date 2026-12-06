@@ -1,0 +1,1 @@
+V1.12.0 Entrega 01 — biblioteca visual. PNG RGBA, filtro Nearest, 128x128 por célula. Recortes da referência HAIL STORM EFFECT SPRITES com remoção de fundo e variações de escala/alpha; não são desenhos inéditos. Nenhum script de combate alterado. Gelo é categoria visual; carta 67 usa ar e água. Importar na raiz do projeto. Próxima etapa: animação e conjuração.

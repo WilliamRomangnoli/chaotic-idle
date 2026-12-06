@@ -3,7 +3,8 @@ const TILE := 32
 const WORLD_ZOOM := 1.0
 const ARENA_ZOOM := 0.72
 const CREATURE_SCALE := 0.40
-const DUMMY_HEIGHT := 32.0
+## Training target: match Maxxor V2 visible idle height (~106 px * 0.8).
+const DUMMY_HEIGHT := 85.0
 const HEALTH_WIDTH := 48.0
 const SHADOW_RADIUS := 11.0
 const GROUND_LAYER := -20

@@ -80,6 +80,7 @@ const TIBIA_POSE_SCALE := {"mugic": 1.24, "passive": 1.18}
 const TIBIA_FEET := {"dash": 53.0, "dead": 54.5, "hurt": 54.0, "idle": 54.0, "mugic": 55.5, "passive": 52.0, "punch": 53.0, "run": 53.0, "walk": 53.5, "walk_down": 54.5, "walk_up": 54.0}
 
 var _maxxor_frames: Dictionary = {}
+var _maxxor_fx: Node2D
 var _sprite: Sprite2D
 var _state := "idle"
 var _anim_time := 0.0
@@ -118,6 +119,8 @@ func _ready() -> void:
 	if _is_maxxor_v2():
 		_load_maxxor_frames()
 		_show_maxxor_frame("idle", 0, false)
+		_maxxor_fx = preload("res://creatures/maxxor/maxxor_vfx.gd").new()
+		add_child(_maxxor_fx)
 
 
 func _physics_process(delta: float) -> void:
@@ -266,6 +269,8 @@ func _draw() -> void:
 	for i in range(8):
 		var radius := lerpf(34.0, 19.0, float(i) / 7.0) * s
 		draw_circle(Vector2.ZERO, radius, Color(0.035, 0.025, 0.018, 0.065))
+	if _is_maxxor_v2():
+		draw_circle(Vector2.ZERO, 15.0 * s, Color(0.035, 0.025, 0.018, 0.16))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -345,9 +350,9 @@ func play_mugic() -> void:
 	if not _is_maxxor_v2() and _sprite.texture.resource_path != SHEET_PATH and _sprite.texture != MUGIC_SHEET:
 		_cast_timer = 0.65
 		return
-	_maxxor_mugic_timer = 0.85
-	if _is_maxxor_v2():
-		_spawn_mugic_particles()
+	_maxxor_mugic_timer = 3.0 if _is_maxxor_v2() else 0.85
+	if _is_maxxor_v2() and is_instance_valid(_maxxor_fx):
+		_maxxor_fx.call("begin_mugic")
 	_state = "mugic"
 	_anim_time = 0.0
 
@@ -385,7 +390,7 @@ func _is_maxxor_v2() -> bool:
 	return get_script().resource_path == "res://creatures/shared/combat_creature.gd"
 
 func _load_maxxor_frames() -> void:
-	var counts := {"idle":8, "walk":8, "walk_up":8, "walk_down":8, "run":8, "punch":8, "dash":6, "hurt":4, "dead":6, "passive":8, "mugic":12}
+	var counts := {"idle":8, "walk":8, "walk_up":8, "walk_down":8, "run":8, "punch":8, "dash":6, "hurt":4, "dead":6, "passive":8, "mugic":36}
 	for key in counts:
 		var frames: Array[Texture2D] = []
 		for i in range(int(counts[key])):
@@ -418,10 +423,10 @@ func _update_maxxor_v2(delta: float, running: bool) -> void:
 	var state := "idle"
 	if _dead:
 		state = "dead"
-	elif _dash_visual_timer > 0.0:
-		state = "dash"
 	elif _maxxor_mugic_timer > 0.0:
 		state = "mugic"
+	elif _dash_visual_timer > 0.0:
+		state = "dash"
 	elif _maxxor_passive_timer > 0.0:
 		state = "passive"
 	elif _punch_timer > 0.0:
@@ -442,7 +447,7 @@ func _update_maxxor_v2(delta: float, running: bool) -> void:
 	if state == "idle" and absf(facing.y) > absf(facing.x):
 		_show_maxxor_frame("walk_up" if facing.y < 0.0 else "walk_down", 0, false)
 	elif state == "mugic":
-		_show_maxxor_frame("mugic", mini(int(_anim_time * 14.2), 11), _face_left)
+		_show_maxxor_frame("mugic", mini(int(_anim_time * 12.0), 35), _face_left)
 	elif state == "passive":
 		_show_maxxor_frame("passive", mini(int(_anim_time * 10.0), 7), _face_left)
 	elif state == "cast":
@@ -458,7 +463,10 @@ func _update_maxxor_v2(delta: float, running: bool) -> void:
 			index = int((1.0 - _dash_visual_timer / DASH_VISUAL_TIME) * 6.0)
 		_show_maxxor_frame(state, index, false if state in ["walk_up", "walk_down"] else (_dash_visual_left if state == "dash" else _face_left))
 	_sprite.position.y = -height
-	_sprite.modulate = Color(1.0, 0.75, 0.75, 0.8) if (_invuln > 0.0 and int(_invuln * 20.0) % 2 == 0) else Color.WHITE
+	if is_instance_valid(_maxxor_fx):
+		_maxxor_fx.set("mugic_height", height)
+		_maxxor_fx.call("update_effects", delta, state, velocity)
+	_sprite.modulate = Color(1.0, 0.75, 0.75, 1.0) if (_invuln > 0.0 and int(_invuln * 20.0) % 2 == 0) else Color.WHITE
 	queue_redraw()
 
 

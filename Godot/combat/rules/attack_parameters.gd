@@ -16,8 +16,7 @@ const FLASHWARP_SPEED: float = 525.0
 const PROJECTILE_DELAY: float = 0.25
 const MELEE_RADIUS: float = 100.0
 const VINE_RANGE: float = 250.0
-const VINE_HALF_LENGTH: float = 90.0
-const VINE_HALF_WIDTH: float = 22.5
+const VINE_RADIUS: float = 50.0
 const VINE_START: float = 0.35
 const VINE_END: float = 2.35
 const RIP_CURVE: float = 65.0
@@ -35,7 +34,7 @@ static func kind(card: int) -> String:
 	return str(execution(card).get("kind", ""))
 
 static func ground_range(card: int, training: bool = false) -> float:
-	if kind(card) == "barrier": return VINE_RANGE if training else 0.0
+	if kind(card) == "barrier": return VINE_RANGE
 	if kind(card) == "sweep": return 0.0
 	return float(execution(card).get("reach", 0.0))
 
@@ -46,10 +45,10 @@ static func cone_range(card: int) -> float:
 	return float(execution(card).get("reach", 0.0))
 
 static func projectile_range(card: int) -> float:
-	return FLASHWARP_RANGE if kind(card) == "projectile" else HOMING_RANGE
+	return float(execution(card).get("projectile_range", FLASHWARP_RANGE)) if kind(card) == "projectile" else HOMING_RANGE
 
 static func projectile_speed(card: int) -> float:
-	return FLASHWARP_SPEED if kind(card) == "projectile" else HOMING_SPEED
+	return float(execution(card).get("speed", FLASHWARP_SPEED)) if kind(card) == "projectile" else HOMING_SPEED
 
 # Shared geometry for deck attacks (legacy fixed-slot solo remains independent).
 const ROCK_PULSE_COUNT: int = 5
@@ -88,7 +87,7 @@ const TORRENT_END: float = 2.60
 const TORRENT_TICK_INTERVAL: float = 0.50
 const TORRENT_TICK_COUNT: int = 4
 const TORRENT_DAMAGE_FRACTION: float = 0.25
-const HOMING_CARDS = [0, 8]
+const HOMING_CARDS = []
 
 static func is_homing(card: int) -> bool:
 	return kind(card) == "homing"

@@ -36,8 +36,26 @@ var sludge_fx: Node2D
 var fear_fx: Node2D
 const FEAR_VFX = preload("res://combat/effects/fearocity_vfx.gd")
 const SLUDGE_VFX = preload("res://combat/effects/sludge_gush_vfx.gd")
+const HAIL_VFX = preload("res://combat/vfx/elements/ice/hail_storm_visual.gd")
+var hail_fx: Node2D
+const ASH_VFX = preload("res://combat/vfx/elements/earth/ash_torrent/ash_visual.gd")
+var ash_fx: Node2D
 func _ready() -> void:
 	z_index = 50
+	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "ash_torrent":
+		ash_fx = ASH_VFX.new()
+		ash_fx.heading = direction.normalized()
+		add_child(ash_fx)
+		return
+	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "hail_storm":
+		z_index = 0
+		hail_fx = HAIL_VFX.new()
+		add_child(hail_fx)
+		var cast_origin: Vector2 = global_position
+		var storm_center: Vector2 = to_global(direction * ground_distance)
+		global_position = storm_center
+		hail_fx.begin(cast_origin, storm_center, PARAMS.area_radius(card), float(PARAMS.execution(card).get("delay", 0.65)))
+		return
 	fire_pilot = str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "flame_orb"
 	if fire_pilot:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -54,6 +72,9 @@ func _ready() -> void:
 		fear_fx.travel_range = PARAMS.projectile_range(card)
 		fear_fx.speed = PARAMS.projectile_speed(card)
 		fear_fx.target = target
+		fear_fx.authoritative = has_meta("cast_time")
+		if get_parent() is Node2D and get_parent().y_sort_enabled:
+			z_index = 0
 		add_child(fear_fx)
 	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "sludge_gush":
 		sludge_fx = SLUDGE_VFX.new()
@@ -63,6 +84,15 @@ func _ready() -> void:
 		sludge_fx.target = target
 		add_child(sludge_fx)
 # Visual-only termination on authoritative hit feedback.
+func fearocity_hit_position() -> Vector2:
+	if is_instance_valid(fear_fx) and is_instance_valid(fear_fx.head):
+		return fear_fx.head.global_position
+	return global_position
+
+func confirm_fearocity_hit(at: Vector2) -> void:
+	if is_instance_valid(fear_fx):
+		fear_fx.confirm_hit(at)
+
 func finish_confirmed_hit() -> void:
 	impact_done = true
 	hide()
@@ -70,6 +100,13 @@ func finish_confirmed_hit() -> void:
 	queue_free()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(ash_fx):
+		ash_fx.update_effect(delta)
+		if ash_fx.age >= 1.55: queue_free()
+		return
+	if is_instance_valid(hail_fx):
+		if hail_fx.complete: queue_free()
+		return
 	if is_instance_valid(fear_fx):
 		if fear_fx.complete: queue_free()
 		return
@@ -107,7 +144,8 @@ func _process(delta: float) -> void:
 		queue_free()
 	queue_redraw()
 func _draw() -> void:
-	if is_instance_valid(sludge_fx) or is_instance_valid(fear_fx): return
+	if is_instance_valid(ash_fx): return
+	if is_instance_valid(hail_fx) or is_instance_valid(sludge_fx) or is_instance_valid(fear_fx): return
 	var kind := PARAMS.kind(card)
 	var tint := Color(0.3,0.8,1.0,0.75)
 	if kind == "area":

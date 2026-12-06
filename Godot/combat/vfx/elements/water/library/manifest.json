@@ -1,0 +1,110 @@
+{
+  "orb": {
+    "path": "projectiles/water_orb.png",
+    "frames": 24,
+    "frame_width": 96,
+    "frame_height": 96,
+    "columns": 8,
+    "fps": 16,
+    "loop": true
+  },
+  "stream": {
+    "path": "waves/water_stream.png",
+    "frames": 24,
+    "frame_width": 124,
+    "frame_height": 80,
+    "columns": 8,
+    "fps": 16,
+    "loop": true
+  },
+  "splash": {
+    "path": "impacts/water_splash.png",
+    "frames": 24,
+    "frame_width": 124,
+    "frame_height": 100,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "droplets": {
+    "path": "particles/water_droplets.png",
+    "frames": 8,
+    "frame_width": 24,
+    "frame_height": 24,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "foam": {
+    "path": "particles/water_foam.png",
+    "frames": 16,
+    "frame_width": 64,
+    "frame_height": 32,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "mist": {
+    "path": "particles/water_mist.png",
+    "frames": 16,
+    "frame_width": 64,
+    "frame_height": 48,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "bubbles": {
+    "path": "particles/water_bubbles.png",
+    "frames": 8,
+    "frame_width": 24,
+    "frame_height": 24,
+    "columns": 8,
+    "fps": 16,
+    "loop": true
+  },
+  "ripple": {
+    "path": "ground/water_ripple.png",
+    "frames": 16,
+    "frame_width": 96,
+    "frame_height": 48,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "trail": {
+    "path": "particles/water_trail.png",
+    "frames": 24,
+    "frame_width": 96,
+    "frame_height": 48,
+    "columns": 8,
+    "fps": 16,
+    "loop": true
+  },
+  "puddle": {
+    "path": "ground/water_puddle.png",
+    "frames": 16,
+    "frame_width": 96,
+    "frame_height": 48,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  },
+  "vortex": {
+    "path": "waves/water_vortex.png",
+    "frames": 24,
+    "frame_width": 96,
+    "frame_height": 96,
+    "columns": 8,
+    "fps": 16,
+    "loop": true
+  },
+  "wave": {
+    "path": "waves/water_wave.png",
+    "frames": 24,
+    "frame_width": 124,
+    "frame_height": 100,
+    "columns": 8,
+    "fps": 16,
+    "loop": false
+  }
+}

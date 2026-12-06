@@ -122,11 +122,14 @@ func _on_skill_used(index: int) -> void:
 		strike.direction = fighter.facing
 		strike.position = fighter.position + fighter.facing.normalized() * 30.0
 		add_child(strike)
-	if index == 2:  # Lavalanche: bola de lava cai à frente e explode em área
+	if index == 2:  # Lavalanche: rajada direcional
 		fighter.cast()
 		var lava := Lavalanche.new()
 		lava.damage = damage
-		lava.position = fighter.position + fighter.facing.normalized() * 170.0
+		lava.position = fighter.position
+		lava.heading = fighter.facing.normalized()
+		lava.caster = fighter
+		lava.local_damage = true
 		add_child(lava)
 
 

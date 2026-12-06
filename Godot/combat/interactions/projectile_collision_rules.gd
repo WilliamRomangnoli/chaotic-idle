@@ -23,7 +23,7 @@ static func directional_intercept(hits: Array, clock: float, previous: Vector2, 
 			var u0: float = clampf((age-delta-ATTACK_PARAMS.RIP_START)/ATTACK_PARAMS.RIP_TRAVEL,0.0,1.0)
 			var u1: float = clampf((age-ATTACK_PARAMS.RIP_START)/ATTACK_PARAMS.RIP_TRAVEL,0.0,1.0)
 			var reach: float = float(attack.distance)
-			for sign_value in [-1.0,1.0]:
+			for sign_value in [0.0]:
 				var lateral: Vector2 = heading.orthogonal()*minf(ATTACK_PARAMS.RIP_CURVE,reach*ATTACK_PARAMS.RIP_CURVE/ATTACK_PARAMS.RIP_REFERENCE_RANGE)*float(sign_value)
 				var r0: Vector2 = origin+heading*reach*u0+lateral*sin(PI*u0)-previous
 				var r1: Vector2 = origin+heading*reach*u1+lateral*sin(PI*u1)-current
@@ -54,10 +54,10 @@ static func vine_blocks(hits: Array, clock: float, previous: Vector2, current: V
 		if age < ATTACK_PARAMS.VINE_START or age >= ATTACK_PARAMS.VINE_END: continue
 		var heading: Vector2 = attack.dir
 		var center: Vector2 = Vector2(attack.origin)+heading*float(attack.distance)
-		var a: Vector2 = (previous-center).rotated(-heading.angle())
-		var b: Vector2 = (current-center).rotated(-heading.angle())
-		var rect := Rect2(-ATTACK_PARAMS.VINE_HALF_WIDTH,-ATTACK_PARAMS.VINE_HALF_LENGTH,ATTACK_PARAMS.VINE_HALF_WIDTH*2.0,ATTACK_PARAMS.VINE_HALF_LENGTH*2.0)
-		if segment_hits_rect(a, b, rect): return true
+		var a := previous - center
+		var motion := current - previous
+		var u := clampf(-a.dot(motion) / motion.length_squared(), 0.0, 1.0) if motion.length_squared() > 0.0 else 0.0
+		if (a + motion * u).length_squared() <= ATTACK_PARAMS.VINE_RADIUS * ATTACK_PARAMS.VINE_RADIUS: return true
 	return false
 
 static func segment_hits_rect(a: Vector2, b: Vector2, rect: Rect2) -> bool:

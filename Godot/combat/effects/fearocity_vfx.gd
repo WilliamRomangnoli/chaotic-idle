@@ -1,5 +1,6 @@
 extends Node2D
 const PARAMS = preload("res://combat/rules/attack_parameters.gd")
+const TORNADO = preload("res://combat/vfx/elements/air/library/fearocity_rebuild/fearocity_premium_visual.gd")
 const VFX = preload("res://combat/effects/elemental_vfx.gd")
 var direction := Vector2.RIGHT
 var travel_range := 350.0
@@ -8,64 +9,73 @@ var target: Node2D
 var complete := false
 var age := 0.0
 var ending := -1.0
-var timer := 0.0
+var end_time := 0.0
 var head: Node2D
-var sprite: Sprite2D
+var authoritative: bool = false
+var confirmed: bool = false
+var launch_origin: Vector2
+var tornado: Node2D
+var rush: AudioStreamPlayer2D
 func _ready() -> void:
+	launch_origin = global_position
 	head = Node2D.new()
 	head.position = direction * PARAMS.PROJECTILE_OFFSET
 	add_child(head)
-	sprite = Sprite2D.new()
-	sprite.texture = preload("res://assets/attacks/fearocity_vfx.png")
-	sprite.hframes = 8
-	sprite.vframes = 2
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.position.y = -25.0
-	head.add_child(sprite)
-	VFX.burst(head, Vector2.UP, 12, 0.3, Color(1,0.55,0.12,0.9), Vector2(20,65), Vector2(1,3), 150, Vector2(0,-30), true)
+	tornado = TORNADO.new()
+	tornado.externally_driven = true
+	tornado.formation_time = PARAMS.PROJECTILE_DELAY
+	tornado.duration = PARAMS.PROJECTILE_DELAY + travel_range / maxf(speed, 1.0)
+	tornado.visual_scale = 1.02
+	head.add_child(tornado)
+	rush = AudioStreamPlayer2D.new()
+	rush.stream = preload("res://combat/vfx/elements/air/audio/fearocity_wind.wav")
+	rush.volume_db = -19.0
+	head.add_child(rush)
+	rush.play()
+func confirm_hit(at: Vector2) -> void:
+	if confirmed or complete: return
+	confirmed = true
+	head.global_position = at
+	if get_parent() is Node2D and get_parent().get_parent() is Node2D and get_parent().get_parent().y_sort_enabled:
+		get_parent().global_position = at
+		global_position = launch_origin
+		head.global_position = at
+	if ending < 0.0:
+		finish_visual()
+	else:
+		ending = 0.0
+
+func finish_visual() -> void:
+	if ending >= 0.0: return
+	ending = 0.0
+	end_time = age
+	if is_instance_valid(rush): rush.stop()
+	VFX.burst(head,Vector2.UP,8 if OS.has_feature("web") or OS.has_feature("mobile") else 16,0.45,Color(1,0.45,0.08,0.8),Vector2(45,135),Vector2(1,3),180,Vector2(0,-35),true)
+	VFX.burst(head,Vector2.UP,7 if OS.has_feature("web") or OS.has_feature("mobile") else 14,0.65,Color(0.5,0.4,0.32,0.6),Vector2(25,95),Vector2(2,6),180,Vector2.ZERO)
+	var impact := AudioStreamPlayer2D.new()
+	impact.stream = preload("res://combat/vfx/elements/air/audio/fearocity_impact.wav")
+	impact.volume_db = -17.0
+	head.add_child(impact)
+	impact.play()
 func _process(delta: float) -> void:
 	age += delta
 	if ending >= 0.0:
 		ending += delta
-		sprite.frame = mini(15, 10 + int(ending * 24.0))
-		sprite.modulate.a = clampf(1.0-ending/0.36,0.0,1.0)
-		if ending >= 0.75: complete = true
-	elif age < PARAMS.PROJECTILE_DELAY:
-		sprite.frame = mini(5,int(age*24.0))
-	else:
+		tornado.set_combat_time(end_time + ending, end_time)
+		if ending >= 1.34:
+			complete = true
+			set_process(false)
+		return
+	if age >= PARAMS.PROJECTILE_DELAY:
 		var d := minf(travel_range,(age-PARAMS.PROJECTILE_DELAY)*speed)
 		var previous := head.global_position
 		head.position = direction*(PARAMS.PROJECTILE_OFFSET+d)
-		sprite.frame = 6 + int(age*24.0)%4
-		timer += delta
-		if timer >= 0.065:
-			timer = 0.0
-			var dust := VFX.burst(self,-direction,6,0.38,Color(0.48,0.35,0.25,0.55),Vector2(15,70),Vector2(2,5),100,Vector2.ZERO)
-			dust.position = head.position
-			var sparks := VFX.burst(self,-direction,5,0.30,Color(1,0.55,0.12,0.9),Vector2(25,90),Vector2(1,2),75,Vector2(0,-65),true)
-			sparks.position = head.position + Vector2(0,-20)
-		if d >= travel_range or (is_instance_valid(target) and Geometry2D.get_closest_point_to_segment(target.global_position,previous,head.global_position).distance_to(target.global_position) <= PARAMS.PROJECTILE_HIT_RADIUS):
-			ending = 0.0
-			VFX.burst(head,Vector2.UP,24,0.45,Color(1,0.45,0.08,0.9),Vector2(45,135),Vector2(1,3),180,Vector2(0,-35),true)
-			VFX.burst(head,Vector2.UP,20,0.65,Color(0.5,0.4,0.32,0.65),Vector2(25,95),Vector2(2,6),180,Vector2.ZERO)
-	queue_redraw()
-func _draw() -> void:
-	if not is_instance_valid(head): return
-	if ending >= 0.0:
-		var u := clampf(ending/0.45,0.0,1.0)
-		draw_set_transform(head.position,0.0,Vector2(1,0.55))
-		draw_arc(Vector2.ZERO,12+48*u,0,TAU,40,Color(1,0.55,0.15,0.85*(1-u)),2.5,true)
-		return
-	var strength := clampf(age/PARAMS.PROJECTILE_DELAY,0.0,1.0)
-	for i in range(3):
-		var phase := age*13.0+float(i)*TAU/3.0
-		var center := head.position+Vector2(0,-10.0-float(i)*15.0)
-		var radius := (13.0+float(i)*7.0)*strength
-		if radius < 1.0: continue
-		var points := PackedVector2Array()
-		for j in range(15):
-			var a := phase+float(j)*0.12
-			points.append(center+Vector2(cos(a)*radius,sin(a)*radius*0.45))
-		draw_polyline(points,Color(0.68,0.83,1.0,0.65*strength),1.5,true)
-		var rock := center+Vector2(cos(phase+2.0)*radius,sin(phase+2.0)*radius*0.45)
-		draw_circle(rock,2.2,Color(0.43,0.32,0.25,0.9))
+		if get_parent() is Node2D and get_parent().get_parent() is Node2D and get_parent().get_parent().y_sort_enabled:
+			var wrapper: Node2D = get_parent()
+			var ground: Vector2 = head.global_position
+			wrapper.global_position = ground
+			global_position = launch_origin
+			head.global_position = ground
+		if d >= travel_range or (not authoritative and is_instance_valid(target) and Geometry2D.get_closest_point_to_segment(target.global_position,previous,head.global_position).distance_to(target.global_position) <= PARAMS.PROJECTILE_HIT_RADIUS):
+			finish_visual()
+	tornado.set_combat_time(age, end_time if ending >= 0.0 else PARAMS.PROJECTILE_DELAY + travel_range/maxf(speed,1.0))

@@ -718,9 +718,46 @@ func _update_players(players: Array) -> void:
 			for effect in p.get("status_effects", []):
 				if effect.kind == "invisibility": status_hidden = true
 			f.visible = (not status_hidden and (not bool(p.get("strike_ready", false)) or not f.has_method("set_invisible_strike"))) or i == you
+		var blind_label := f.get_node_or_null("RustBlind") as Label
+		if blind_label == null:
+			blind_label = Label.new()
+			blind_label.name = "RustBlind"
+			blind_label.text = "BLIND"
+			blind_label.position = Vector2(-35,-115)
+			blind_label.z_index = 80
+			blind_label.add_theme_color_override("font_color",Color(1.0,0.73,0.40))
+			blind_label.add_theme_constant_override("outline_size",4)
+			f.add_child(blind_label)
+		blind_label.visible = bool(p.get("blind",false))
+		var stunned := false
+		var rooted := false
+		for effect in p.get("status_effects", []):
+			if effect.kind == "stun": stunned = true
+			if effect.kind == "root": rooted = true
+		var stun_label := f.get_node_or_null("VineStun") as Label
+		if stun_label == null:
+			stun_label = Label.new()
+			stun_label.name = "VineStun"
+			stun_label.text = "STUN"
+			stun_label.add_theme_font_size_override("font_size", 18)
+			stun_label.add_theme_color_override("font_outline_color", Color(0.10,0.08,0.03,1.0))
+			stun_label.position = Vector2(-35,-115)
+			stun_label.z_index = 80
+			stun_label.add_theme_color_override("font_color",Color(1.0,0.88,0.35))
+			stun_label.add_theme_constant_override("outline_size",4)
+			f.add_child(stun_label)
+		stun_label.position = Vector2(-35, -137 if blind_label.visible else -115)
+		stun_label.text = "STUN / ROOT" if stunned and rooted else ("STUN" if stunned else "ROOT")
+		stun_label.visible = (stunned or rooted) and f.visible
+		if i == you and is_instance_valid(hud):
+			hud.combat_enabled = combat_started and not finished and not orb_block and not stunned
+			if stunned:
+				pending_attacks.clear()
+			if stunned or rooted:
+				pending_jump = false
 		f.facing = Vector2(p.fx,p.fy)
 		f._face_left = f.facing.x < 0
-		f.velocity = Vector2.ZERO if bool(p.get("cast_locked",false)) else Vector2(p.dx,p.dy)*(260 if p.run else 140)*float(p.get("movement_multiplier",1.0))
+		f.velocity = Vector2.ZERO if stunned or rooted or bool(p.get("cast_locked",false)) else Vector2(p.dx,p.dy)*(260 if p.run else 140)*float(p.get("movement_multiplier",1.0))
 		var next_dash_cd := float(p.get("dash_cd", 0.0))
 		if next_dash_cd > f.dash_cooldown + 0.5 and f.has_method("play_dash_visual") and (f.get_script().resource_path.ends_with("combat_creature.gd") or f.get_script().resource_path.ends_with("chaor.gd") or f.get_script().resource_path.ends_with("mudeenu.gd") or f.get_script().resource_path.ends_with("odu_bathax.gd")):
 			f.play_dash_visual(Vector2(p.get("dash_x", 0.0), p.get("dash_y", 0.0)))
@@ -743,9 +780,46 @@ func _update_players(players: Array) -> void:
 			feedback_seen[i] = seq
 			if not combat_started or not f.visible: continue
 			var hit_card_id := int(event.get("card", -1))
+			if hit_card_id == 44:
+				for rear_layer in [true, false]:
+					var wrap = preload("res://combat/vfx/elements/earth/vine_snare_premium.gd").new()
+					wrap.capture = true
+					wrap.hold_time = 2.0 if rooted else 0.95
+					wrap.rear = rear_layer
+					wrap.victim = f
+					wrap.position = f.position
+					add_child(wrap)
+			if hit_card_id == 5:
+				var lava_nearest: Node2D = null
+				var lava_best := INF
+				var lava_at := to_global(Vector2(float(event.get("x",p.x)),float(event.get("y",p.y))))
+				for child in get_children():
+					if not child is Lavalanche or child.is_queued_for_deletion(): continue
+					if child.target != f or child.landed: continue
+					var dist: float = child.to_global(child.tip()).distance_squared_to(lava_at)
+					if dist < lava_best:
+						lava_best = dist
+						lava_nearest = child
+				if is_instance_valid(lava_nearest): lava_nearest.confirm_hit(lava_at)
 			if hit_card_id >= 52 and ATTACK_PARAMS.kind(hit_card_id) in ["homing", "projectile"]:
 				var data: Dictionary = ATTACK_DB.CARDS.get(hit_card_id, {})
-				if str(data.get("key", "")) not in ["fearocity", "sludge_gush"]:
+				if str(data.get("key", "")) == "fearocity":
+					var hit_at: Vector2 = Vector2(p.x, p.y)
+					if event.get("x") != null and event.get("y") != null:
+						hit_at = Vector2(float(event.x), float(event.y))
+					var hit_global: Vector2 = to_global(hit_at)
+					var nearest: Node2D = null
+					var nearest_distance: float = INF
+					for child in get_children():
+						if not child.has_method("confirm_fearocity_hit") or child.is_queued_for_deletion(): continue
+						if child.card != hit_card_id or child.target != f: continue
+						if not is_instance_valid(child.fear_fx) or child.fear_fx.confirmed: continue
+						var distance: float = child.fearocity_hit_position().distance_squared_to(hit_global)
+						if distance < nearest_distance:
+							nearest_distance = distance
+							nearest = child
+					if is_instance_valid(nearest): nearest.confirm_fearocity_hit(hit_global)
+				elif str(data.get("key", "")) != "sludge_gush":
 					var at := Vector2(p.x, p.y)
 					if event.get("x") != null and event.get("y") != null:
 						at = Vector2(float(event.x), float(event.y))
@@ -866,6 +940,11 @@ func _effect(m: Dictionary) -> void:
 	var origin := Vector2(m.x,m.y)
 	f.facing = direction
 	f._face_left = direction.x < 0.0
+	if bool(m.get("miss",false)):
+		FLOATING_DAMAGE.show_text(f,"MISS",Color(1.0,0.75,0.45),Vector2(0,-85))
+		if k == 3: f._punch_timer = 0.3
+		else: f._cast_timer = 0.3
+		return
 	if k == 3:
 		f._punch_timer = 0.3
 		return
@@ -924,7 +1003,10 @@ func _effect(m: Dictionary) -> void:
 			add_child(stone)
 		return
 	if visual_key == "rock_wave":
-		fx = RockWave.new()
+		if training and int(m.who) == you and _debug_rock_v2_slots.has(k):
+			fx = preload("res://combat/effects/rock_wave_v2.gd").new()
+		else:
+			fx = RockWave.new()
 
 		fx.set("direction",direction)
 		fx.position = origin + direction*40
@@ -933,8 +1015,12 @@ func _effect(m: Dictionary) -> void:
 		fx.set("direction",direction)
 		fx.position = origin + direction*30
 	elif visual_key == "lavalanche":
+		f._cast_timer = 1.75
 		fx = Lavalanche.new()
-		fx.position = origin + direction*float(m.get("aim_distance",170.0))
+		fx.position = origin
+		fx.heading = direction.normalized()
+		fx.caster = f
+		fx.target = fighters[1-int(m.who)]
 	else:
 		fx = preload("res://combat/effects/legacy_attack_effect.gd").new()
 		fx.set("kind",1 if visual_key == "skeletal_strike" else 0)
@@ -1123,7 +1209,7 @@ func _confirm_orb() -> void:
 
 # Network presentation only. Energy, effects and collisions remain server-authoritative.
 func _network_pause(card: int) -> float:
-	return float({-1:0.15,45:0.20,10:0.20,51:0.40}.get(card,0.25))
+	return float({-1:0.15,45:0.20,10:0.20,51:0.40,5:1.75}.get(card,0.25))
 
 func _network_snapshot(msg: Dictionary) -> void:
 	if not msg.has("server_time") or fighters.size() != 2: return
@@ -1246,9 +1332,15 @@ func debug_console_opened() -> void:
 	local_battle.players[0].dx = 0.0
 	local_battle.players[0].dy = 0.0
 
-func debug_console_slot(slot: int, card: int) -> bool:
+var _debug_rock_v2_slots: Dictionary = {}
+
+func debug_console_slot(slot: int, card: int, rock_v2: bool = false) -> bool:
 	if not debug_console_available(): return false
 	if not local_battle.debug_set_slot(slot, card): return false
+	if rock_v2 and card == 1:
+		_debug_rock_v2_slots[slot] = true
+	else:
+		_debug_rock_v2_slots.erase(slot)
 	hud._cd_left[slot] = 0.0
 	hud.cooldown_for_card(slot, int(hud.attack_hand[slot]))
 	return true

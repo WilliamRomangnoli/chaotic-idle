@@ -92,6 +92,9 @@ def hit_card(p, card, target, bonus=0, fraction=1):
         execute(target, {"effect":"discipline", "stat":key, "amount":effect['delta']}, allow_defeated=True)
         lost = before - discipline(target, key)
         if lost > 0: labels.append(key.upper()+' -'+str(lost))
+    if card == 44 and target["energy"] > 0 and status.apply(target, "root", 2.0):
+        target["dash_left"] = 0.0
+        labels.append("ROOT")
     from special_attack_effects import resolve
     labels.extend(resolve(p,target,effect.get('special',[]),discipline,RULES['creatures']))
     events = target.setdefault('feedback', [])

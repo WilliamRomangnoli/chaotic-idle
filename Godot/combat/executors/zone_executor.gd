@@ -13,7 +13,7 @@ static func evaluate(a: Dictionary, age: float, _caster_position: Vector2, targe
 		"barrier":
 			if age < ATTACK_PARAMS.VINE_START: return {"hit":false,"done":false,"retreat":false}
 			var relative: Vector2 = offset-direction*float(a.distance)
-			hit=not bool(a.zone_hit) and age<ATTACK_PARAMS.VINE_END and absf(relative.dot(direction))<=ATTACK_PARAMS.VINE_HALF_WIDTH and absf(relative.cross(direction))<=ATTACK_PARAMS.VINE_HALF_LENGTH
+			hit=not bool(a.zone_hit) and age<ATTACK_PARAMS.VINE_END and relative.length_squared() <= ATTACK_PARAMS.VINE_RADIUS * ATTACK_PARAMS.VINE_RADIUS
 			done=age>=ATTACK_PARAMS.VINE_END
 		"periodic":
 			if age < ATTACK_PARAMS.TORRENT_START: return {"hit":false,"done":false,"retreat":false}
