@@ -18,6 +18,7 @@ var decks: Dictionary = {}
 var format_size: int = 1
 var slots: GridContainer
 var reserved: VBoxContainer
+const LOCATION_DB = preload("res://world/locations/location_catalog.gd")
 const VALIDATOR = preload("res://core/deck_validator.gd")
 const RULES = VALIDATOR.RULES
 var status: Label
@@ -140,6 +141,8 @@ func _ready() -> void:
     catalog.columns = 6
     root.add_child(catalog)
     var ids: Array = range(IDS.size())
+    for location_id in VALIDATOR.LOCATIONS:
+        if not ids.has(location_id): ids.append(location_id)
     for id in ATTACK_DB.CARDS:
         if id not in ids: ids.append(id)
     for i in ids:
@@ -195,10 +198,12 @@ func _card(index: int, slot: int) -> CardSlot:
     b.custom_minimum_size = Vector2(110, 148)
     b.expand_icon = true
     if index >= 0 and not _category(index).is_empty():
-        var asset: String = ATTACK_DB.CARDS[index].asset_key if COSTS.has(index) else IDS[index]
+        var asset: String = ATTACK_DB.CARDS[index].asset_key if COSTS.has(index) else (str(LOCATION_DB.card_spec(index).key) if index in VALIDATOR.LOCATIONS else IDS[index])
         var path := "res://ui/menus/deck_cards/%s.png" % asset
         if ResourceLoader.exists(path): b.icon = load(path)
-        b.tooltip_text = ATTACK_DB.card_name(index) if COSTS.has(index) else NAMES[index]
+        b.tooltip_text = ATTACK_DB.card_name(index) if COSTS.has(index) else (str(LOCATION_DB.card_spec(index).name) if index in VALIDATOR.LOCATIONS else NAMES[index])
+        if index == 82:
+            b.tooltip_text += " | Iniciativa: Sabedoria | +5 Energia para maior Poder (empate: sem efeito)"
         if COSTS.has(index):
             b.tooltip_text += " | BP %d" % COSTS[index]
     else:
@@ -236,7 +241,7 @@ func _ensure_extra(n: int) -> void:
         if old is Array:
             for i in range(mini(count, old.size())):
                 var idx: int = int(old[i])
-                if idx >= ATTACK_COUNT and idx < IDS.size() and _category(idx) == category and clean.count(idx) < VALIDATOR.copy_limit(idx):
+                if idx >= ATTACK_COUNT and (idx < IDS.size() or idx in VALIDATOR.LOCATIONS) and _category(idx) == category and clean.count(idx) < VALIDATOR.copy_limit(idx):
                     clean[i] = idx
         extra[n][category] = clean
 
@@ -286,7 +291,7 @@ func _refresh() -> void:
 
 func _select(i: int) -> void:
     selected = i
-    status.text = "%s selecionado — toque em um slot da categoria correta" % (ATTACK_DB.card_name(i) if COSTS.has(i) else NAMES[i])
+    status.text = "%s selecionado — toque em um slot da categoria correta" % (ATTACK_DB.card_name(i) if COSTS.has(i) else (str(LOCATION_DB.card_spec(i).name) if i in VALIDATOR.LOCATIONS else NAMES[i]))
 
 func _slot_pressed(i: int) -> void:
     if selected >= 0:

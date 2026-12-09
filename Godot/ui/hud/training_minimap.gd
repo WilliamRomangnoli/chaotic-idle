@@ -43,9 +43,11 @@ func _draw() -> void:
 			draw_line(MAP_RECT.position + Vector2(0, d), MAP_RECT.position + Vector2(MAP_RECT.size.x, d), Color(1,1,1,0.12))
 	else:
 		if not _map_cache.has(location_key):
-			_map_cache[location_key] = load(str(LOCATIONS.spec(location_key).get("minimap", "")))
+			var path := str(LOCATIONS.spec(location_key).get("minimap", ""))
+			_map_cache[location_key] = load(path) if not path.is_empty() else null
 		var texture: Texture2D = map_override if map_override != null else _map_cache[location_key]
 		if texture != null: draw_texture_rect(texture, MAP_RECT, false)
+		else: draw_rect(MAP_RECT, Color("354b43"))
 	var start := map_point(camera_area.position)
 	var end := map_point(camera_area.end)
 	draw_rect(Rect2(start, end-start), Color(1,1,1,0.65), false, 1.0)

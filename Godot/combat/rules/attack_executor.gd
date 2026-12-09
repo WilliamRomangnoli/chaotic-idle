@@ -18,6 +18,16 @@ static func evaluate(a: Dictionary, age: float, caster_position: Vector2, target
 			return HOMING.evaluate(a, age, caster_position, target_position)
 		"melee","lunge","basic":
 			return MELEE.evaluate(a, age, caster_position, target_position)
+		"radial":
+			var spec := PARAMS.execution(card)
+			var delay := float(spec["delay"])
+			var duration := float(spec["duration"])
+			if age < delay: return {"hit":false,"done":false,"retreat":false}
+			var radius := float(spec["radius"])
+			var front := radius * clampf((age-delay)/duration,0.0,1.0)
+			var distance := target_position.distance_to(Vector2(a.origin))
+			var hit := distance <= radius and absf(distance-front) <= 24.0
+			return {"hit":hit,"done":age >= delay+duration,"retreat":false}
 		"area":
 			return AREA.evaluate(a, age, caster_position, target_position)
 		"sweep","fan","cone":

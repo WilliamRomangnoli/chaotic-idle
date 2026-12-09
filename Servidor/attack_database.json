@@ -442,7 +442,7 @@
       "key": "frost_blight",
       "asset_key": "frost_blight",
       "name": "Frost Blight",
-      "category": "area",
+      "category": "directional",
       "cost": 2,
       "max_copies": 2,
       "damage": {
@@ -458,10 +458,18 @@
         ]
       },
       "execution": {
-        "kind": "area",
-        "delay": 0.65,
-        "reach": 250,
-        "radius": 80
+        "kind": "projectile",
+        "speed": 355.5555556,
+        "projectile_range": 320,
+        "projectile_delay": 0.4,
+        "hit_radius": 42.5,
+        "cooldown": 8
+      },
+      "effects": {
+        "slow": {
+          "duration": 3.0,
+          "amount": 0.35
+        }
       }
     },
     {
@@ -508,9 +516,9 @@
       },
       "execution": {
         "kind": "area",
-        "delay": 0.65,
-        "reach": 250,
-        "radius": 80
+        "delay": 0.9,
+        "reach": 400,
+        "radius": 100
       },
       "effects": {
         "stat": "wisdom",
@@ -609,7 +617,7 @@
       "key": "viperlash",
       "asset_key": "viperlash",
       "name": "Viperlash",
-      "category": "melee",
+      "category": "directional",
       "cost": 3,
       "max_copies": 2,
       "damage": {
@@ -617,7 +625,11 @@
         "base": 15
       },
       "execution": {
-        "kind": "melee"
+        "kind": "projectile",
+        "speed": 600,
+        "projectile_range": 170,
+        "projectile_delay": 0.8,
+        "pause": 1.35
       }
     },
     {
@@ -846,7 +858,7 @@
       "key": "megaroar",
       "asset_key": "megaroar",
       "name": "Megaroar",
-      "category": "cone",
+      "category": "area",
       "cost": 4,
       "max_copies": 1,
       "damage": {
@@ -876,7 +888,12 @@
         ]
       },
       "execution": {
-        "kind": "cone"
+        "kind": "radial",
+        "radius": 280,
+        "delay": 0.45,
+        "duration": 0.65,
+        "pause": 0.45,
+        "cooldown": 20
       }
     },
     {

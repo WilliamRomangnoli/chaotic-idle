@@ -231,6 +231,67 @@
       "initiative_tribe": "overworld",
       "energy_bonus": 5,
       "required_tribe": "overworld"
+    },
+    "forest_of_life": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "wisdom",
+      "opening_energy_stat": "power",
+      "opening_energy_bonus": 5
+    },
+    "lava_pond": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "speed",
+      "element_damage": {
+        "fire": 5,
+        "air": -5
+      },
+      "grant_creature": "MAGMON",
+      "grant_element": "fire"
+    },
+    "mipedim_oasis": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "courage",
+      "first_hit_tribe": "mipedian",
+      "first_hit_bonus": 10
+    },
+    "fear_valley": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "wisdom",
+      "opening_loss_stat": "courage",
+      "opening_loss": 10
+    },
+    "glacial_plains": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "power",
+      "mugic_tribe": "underworld",
+      "mugic_extra": 1
+    },
+    "crystal_cave": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "speed",
+      "first_hit_zero_stat": "speed"
+    },
+    "storm_tunnel": {
+      "initiative_tribe": "",
+      "energy_bonus": 0,
+      "required_tribe": "",
+      "initiative_stat": "power",
+      "element_damage": {
+        "air": 5,
+        "water": -5
+      }
     }
   }
 }

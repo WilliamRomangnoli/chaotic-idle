@@ -36,9 +36,11 @@ def vine_contains(x,y,fx,fy,d,tx,ty):
     dx,dy=tx-x-fx*d,ty-y-fy*d
     return abs(dx*fx+dy*fy)<=22.5 and abs(dx*fy-dy*fx)<=90
 
+def projectile_delay(k): return execution(k).get("projectile_delay", .25)
+
 def projectile_position(a,age,target):
     i,k,x,y,fx,fy,start,bonus,distance=a
-    d=clamp((age-.25)*execution(k).get("speed",525 if kind(k)=="projectile" else 240),0,execution(k).get("projectile_range",350 if kind(k)=="projectile" else 420))
+    d=clamp((age-projectile_delay(k))*execution(k).get("speed",525 if kind(k)=="projectile" else 240),0,execution(k).get("projectile_range",350 if kind(k)=="projectile" else 420))
     if kind(k)!="projectile":
         angle=math.atan2(fy,fx); desired=math.atan2(target['y']-y,target['x']-x)
         angle+=clamp(math.atan2(math.sin(desired-angle),math.cos(desired-angle)),-math.pi/3,math.pi/3)*min(1,d/160)
@@ -47,8 +49,8 @@ def projectile_position(a,age,target):
 
 def blocked(a, hits, patterns, players, now, dt):
     i,k,*_=a
-    if now-a[6]<.25: return False
-    target=players[1-i]; prev=projectile_position(a,now-a[6]-dt,target); cur=projectile_position(a,now-a[6],target)
+    if now-a[6]<projectile_delay(k): return False
+    target=players[1-i]; prev=projectile_position(a,max(projectile_delay(k),now-a[6]-dt),target); cur=projectile_position(a,now-a[6],target)
     for b in hits:
         j,c,x,y,fx,fy,start,_,d=b; age=now-start
         if j==i: continue
@@ -58,7 +60,7 @@ def blocked(a, hits, patterns, players, now, dt):
                 u=n/8
                 if vine_contains(x,y,fx,fy,d,prev[0]+u*(cur[0]-prev[0]),prev[1]+u*(cur[1]-prev[1])): return True
         if kind(k)=="projectile": continue
-        if kind(c)=="projectile" and .25<=age<=.75+dt:
+        if kind(c)=="projectile" and projectile_delay(c)<=age<=projectile_delay(c)+execution(c).get("projectile_range",350)/execution(c).get("speed",525)+dt:
             p0=projectile_position(b,age-dt,players[i]); p1=projectile_position(b,age,players[i])
             if segment_distance((p0[0]-prev[0],p0[1]-prev[1]),(p1[0]-cur[0],p1[1]-cur[1]))<=50: return True
         if kind(c)=="split" and .15<=age<=.8+dt:
@@ -107,8 +109,8 @@ def projectile_clashes(hits, players, now, dt):
             b=hits[j]
             if j in used or a[0]==b[0] or kind(b[1])!='projectile': continue
             def end(v):
-                e=execution(v[1]); return v[6]+.25+e.get('projectile_range',350)/e.get('speed',525)
-            lo=max(now-dt,a[6]+.25,b[6]+.25); hi=min(now,end(a),end(b))
+                e=execution(v[1]); return v[6]+projectile_delay(v[1])+e.get('projectile_range',350)/e.get('speed',525)
+            lo=max(now-dt,a[6]+projectile_delay(a[1]),b[6]+projectile_delay(b[1])); hi=min(now,end(a),end(b))
             if hi<lo: continue
             a0,a1=[projectile_position(a,t-a[6],players[1-a[0]]) for t in (lo,hi)]
             b0,b1=[projectile_position(b,t-b[6],players[1-b[0]]) for t in (lo,hi)]

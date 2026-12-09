@@ -7,6 +7,7 @@ const COOLDOWN_PER_BP: float = 2.0
 
 static func cooldown_for_card(card: int) -> float:
 	if card == -1: return SLOT_COOLDOWNS[3]
+	if execution(card).has("cooldown"): return float(execution(card)["cooldown"])
 	return COOLDOWN_BASE + COOLDOWN_PER_BP * float(DB.COSTS.get(card, 0))
 
 const HOMING_RANGE: float = 420.0
@@ -91,3 +92,6 @@ const HOMING_CARDS = []
 
 static func is_homing(card: int) -> bool:
 	return kind(card) == "homing"
+
+static func projectile_delay(card: int) -> float:
+	return float(execution(card).get("projectile_delay", PROJECTILE_DELAY))

@@ -12,4 +12,4 @@ COOLDOWN_PER_BP = 2.0
 BASIC_COOLDOWN = 0.35
 
 def cooldown_for_card(card):
-    return BASIC_COOLDOWN if card == -1 else COOLDOWN_BASE + COOLDOWN_PER_BP * ATTACK_COSTS[card]
+    return BASIC_COOLDOWN if card == -1 else CARDS[card]["execution"].get("cooldown", COOLDOWN_BASE + COOLDOWN_PER_BP * ATTACK_COSTS[card])

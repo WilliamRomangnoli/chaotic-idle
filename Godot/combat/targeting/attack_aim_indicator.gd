@@ -32,6 +32,11 @@ func _draw() -> void:
 	var pulse := hud.frafdo and k == 2
 	if hud.aim_online and k < hud.attack_hand.size():
 		var card: int = hud.attack_hand[k]
+		if ATTACK_PARAMS.kind(card) == "radial":
+			var radius := ATTACK_PARAMS.area_radius(card)
+			draw_circle(origin,radius,Color(0.3,1.0,0.65,0.12))
+			draw_arc(origin,radius,0,TAU,96,Color(0.3,1.0,0.65,0.8),2.0,true)
+			return
 		if card == 51:
 			var center := origin+d*hud.aim_distance
 			draw_circle(center,ATTACK_PARAMS.ALLMAGEDDON_RADIUS,Color(0.3,1.0,0.65,0.15))

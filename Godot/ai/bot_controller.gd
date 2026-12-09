@@ -13,6 +13,7 @@ static func reach(card: int) -> float:
 		"homing": return 380.0
 		"wave": return 280.0
 		"cone", "fan": return 220.0
+		"radial": return PARAMS.area_radius(card)
 		"barrier", "area", "periodic": return 230.0
 	return 300.0
 static func choose(actor: Dictionary, target: Dictionary, hand: Array, cooldowns: Array, clock: float, distance: float, difficulty: int = 1) -> int:

@@ -108,10 +108,10 @@ func _ready() -> void:
 		var map_spec: Dictionary = LOCATIONS.MAPS[int(PlayerSession.selected_deck.locations[0])]
 		location_key = str(map_spec.key)
 		EXPLORE = preload("res://world/visual/rebuild_remastered/training_map.gd") if location_key == "cordac_falls" else LOCATIONS.map_script(location_key)
-		if location_key == "cordac_falls": scale = Vector2.ONE * TIBIA_DIM.WORLD_ZOOM
+		scale = Vector2.ONE * TIBIA_DIM.WORLD_ZOOM
 		y_sort_enabled = true
 		world_tileset = EXPLORE.make_tileset()
-		EXPLORE.update_chunks(self, world_chunks, (Vector2(2048,3955) if location_key == "cordac_falls" else Vector2(800,900)), world_tileset)
+		EXPLORE.update_chunks(self, world_chunks, (Vector2(2048,3955) if location_key == "cordac_falls" else Vector2(float(map_spec.spawns[0][0]), float(map_spec.spawns[0][1]))), world_tileset)
 		ping_label.text = "PING 0 ms | LOCAL"
 		ping_label.modulate = Color("75df91")
 		ping_label.tooltip_text = "Modo Solo: simulacao local, sem conexao com o servidor."
@@ -136,7 +136,25 @@ func _ready() -> void:
 		status.text = "Falha ao conectar. Verifique pvp_config.gd."
 		finished = true
 
+var collision_debug: Node2D
+var collision_f7_down := false
+var collision_debug_enabled := false
+
 func _process(delta: float) -> void:
+	if training or (location_active and location_key == "forest_of_life"):
+		var pressed := Input.is_physical_key_pressed(KEY_F7)
+		if pressed and not collision_f7_down:
+			collision_debug_enabled = not collision_debug_enabled
+		collision_f7_down = pressed
+		if collision_debug_enabled and not is_instance_valid(collision_debug):
+			if location_key == "forest_of_life":
+				collision_debug = preload("res://world/locations/forest_of_life/collision_debug.gd").new()
+			else:
+				collision_debug = preload("res://debug/collision_overlay.gd").new()
+				collision_debug.battle = self
+			add_child(collision_debug)
+		if is_instance_valid(collision_debug):
+			collision_debug.visible = collision_debug_enabled
 	elapsed += delta
 	if training:
 		local_battle.tick(delta)
@@ -301,13 +319,15 @@ func _message(msg: Dictionary) -> void:
 				_reset_round()
 			you = int(msg.you)
 			if not training:
+				preload("res://world/visual/rebuild_remastered/training_map.gd").reset_trees()
 				location_key = str(msg.get("location", "cordac_falls"))
 				location_active = LOCATIONS.has_map(location_key) and bool(msg.get("world_map", false))
 				scale = Vector2.ONE * preload("res://combat/vfx/perspective.gd").ARENA_ZOOM
 				position = Vector2.ZERO
 				y_sort_enabled = true
 				if location_active:
-					EXPLORE = LOCATIONS.map_script(location_key)
+					EXPLORE = preload("res://world/visual/rebuild_remastered/training_map.gd") if location_key == "cordac_falls" else LOCATIONS.map_script(location_key)
+					if location_key == "forest_of_life": EXPLORE.reset_trees()
 					scale = Vector2.ONE * TIBIA_DIM.WORLD_ZOOM
 					y_sort_enabled = true
 					world_tileset = EXPLORE.make_tileset()
@@ -397,7 +417,10 @@ func _message(msg: Dictionary) -> void:
 		"state":
 			if you >= 0 and not finished:
 				_update_players(msg.players)
-				if not training: _network_snapshot(msg)
+				if not training:
+					if location_key == "cordac_falls": preload("res://world/visual/rebuild_remastered/training_map.gd").sync_trees(msg.get("trees",[]))
+					elif location_key == "forest_of_life": EXPLORE.sync_trees(msg.get("trees",[]))
+					_network_snapshot(msg)
 				_show_countdown(int(msg.get("countdown", 0)))
 				status.text = ("TREINO | " + LOCATIONS.title(location_key).to_upper()) if training else "%s  |  %ds" % [LOCATIONS.title(location_key).to_upper(), int(msg.remaining)]
 		"orb_open":
@@ -482,7 +505,9 @@ func _message(msg: Dictionary) -> void:
 						net_cast = maxf(net_cast, _network_pause(int(msg.get("card",-1))))
 						net_dash = 0.0
 		"projectile_intercept":
-			if not training and not finished:
+			if training and not finished:
+				_effect(msg)
+			elif not finished:
 				if int(msg.who) != you and not net_samples.is_empty():
 					net_events.append(msg)
 				else:
@@ -537,7 +562,10 @@ func _message(msg: Dictionary) -> void:
 				for i in fighters.size():
 					if fighters[i].energy <= 0.0:
 						_play_defeat(i)
-				await get_tree().create_timer(1.8).timeout
+				var defeat_delay := 1.8
+				for f in fighters:
+					if bool(f.get_meta("abyss_fall",false)): defeat_delay = 2.6
+				await get_tree().create_timer(defeat_delay).timeout
 				if generation != round_generation or not is_inside_tree():
 					return
 			_show_result(winner, reason)
@@ -583,6 +611,33 @@ func _play_defeat(index: int) -> void:
 		var old: Tween = hit_tweens[f]
 		if old.is_valid(): old.kill()
 	if index < health_bars.size(): health_bars[index].hide()
+	if bool(f.get_meta("abyss_fall",false)):
+		# Use authoritative foot position, not the interpolated render position.
+		f.position = targets[index]
+		f.velocity = Vector2.ZERO
+		f._dead = true
+		f.z_index = 20
+		var start := f.position
+		var inward := (Vector2(2048,1455) - start).normalized()
+		var fall := create_tween()
+		fall.tween_method(func(t: float):
+			if not is_instance_valid(f) or not is_instance_valid(sprite): return
+			if sprite == f._sprite:
+				f._update_animation(maxf(0.0, t - float(f.get_meta("abyss_anim_progress", 0.0))) * 0.65, false)
+				f.set_meta("abyss_anim_progress", t)
+				# Animation V2 resets scale every frame; apply shrink afterwards.
+				sprite.scale *= lerpf(1.0, 0.55, t)
+			f.position = start + inward * 52.0 * t
+		, 0.0, 1.0, 0.65)
+		fall.tween_callback(func():
+			if not is_instance_valid(f) or not is_instance_valid(sprite): return
+			var abyss_fx = preload("res://combat/shared/defeat_fx.gd").new()
+			abyss_fx.sprite = sprite
+			f.add_child(abyss_fx)
+			var shrink := create_tween()
+			shrink.tween_property(sprite, "scale", sprite.scale * 0.18, 1.35)
+		)
+		return
 	var fx = preload("res://combat/shared/defeat_fx.gd").new()
 	fx.sprite = sprite
 	f.add_child(fx)
@@ -771,7 +826,7 @@ func _update_players(players: Array) -> void:
 		if f.energy < previous_energy:
 			_play_hit_reaction(f)
 			if f.visible:
-				FLOATING_DAMAGE.show_damage(f, previous_energy - f.energy, health_bars[i].offset + Vector2(0, -18))
+				FLOATING_DAMAGE.show_damage(f, 1000.0 if bool(p.get("abyss_fall",false)) else previous_energy - f.energy, health_bars[i].offset + Vector2(0, -18))
 		elif f.energy > previous_energy and combat_started and f.visible:
 			FLOATING_DAMAGE.show_heal(f, f.energy - previous_energy, health_bars[i].offset + Vector2(0, -18))
 		for event in p.get("feedback", []):
@@ -848,6 +903,7 @@ func _update_players(players: Array) -> void:
 				var tint := Color(0.78, 0.48, 1.0) if value.ends_with("-25") else Color(1.0, 0.78, 0.30)
 				FLOATING_DAMAGE.show_text(f, value, tint, offset)
 				offset.y -= 19.0
+		f.set_meta("abyss_fall", bool(p.get("abyss_fall",false)))
 		f._dead = f.energy <= 0
 		var visual_sprite: Sprite2D = f.get_node_or_null("TrainingDummySprite") as Sprite2D
 		if visual_sprite == null: visual_sprite = f._sprite
@@ -1089,9 +1145,9 @@ func _setup_preparation(msg: Dictionary) -> void:
 		_prep_label(panel, "%s  |  %d ENERGY" % [p.creature, int(p.energy)], Rect2(x-20, 405, 260, 32), 19)
 	_prep_card(panel, str(LOCATIONS.spec(location_key).get("card_art", "")), Rect2(325, 100, 310, 222))
 	_prep_label(panel, LOCATIONS.title(location_key).to_upper(), Rect2(300, 62, 360, 32), 24, gold)
-	_prep_label(panel, "+5 ENERGY para OverWorld", Rect2(285, 330, 390, 30), 17)
+	_prep_label(panel, "+5 ENERGY para maior Poder" if location_key == "forest_of_life" else ("+5 ENERGY para OverWorld" if location_key == "cordac_falls" else LOCATIONS.title(location_key)), Rect2(285, 330, 390, 30), 17)
 	var first := int(msg.get("initiative", -1))
-	var initiative_text := "Iniciativa: OverWorld"
+	var initiative_text := "Iniciativa: Sabedoria" if location_key == "forest_of_life" else ("Iniciativa: OverWorld" if location_key == "cordac_falls" else "Iniciativa: " + str(LOCATIONS.spec(location_key).get("initiative", "")).capitalize())
 	if first >= 0 and first < msg.players.size():
 		initiative_text += "\n" + str(msg.players[first].name)
 	_prep_label(panel, initiative_text, Rect2(285, 366, 390, 65), 19, gold)
@@ -1271,6 +1327,9 @@ func _network_motion(delta: float) -> void:
 	if net_cast > 0: motion = Vector2.ZERO
 	if net_recoil > 0: motion = Vector2(net_local.get("recoil_x",0),net_local.get("recoil_y",0))
 	if bool(net_local.get("immobile",false)) or float(net_local.get("movement_multiplier",1.0)) <= 0.0: motion = Vector2.ZERO
+	if float(net_local.get("knockback_left",0.0)) > 0.0:
+		motion = Vector2(net_local.get("knockback_x",0.0),net_local.get("knockback_y",0.0))
+		net_local["knockback_left"] = maxf(0.0,float(net_local.get("knockback_left",0.0))-delta)
 	var correction := net_correction * (1.0-exp(-12.0*delta))
 	net_correction -= correction
 	local.position = _network_move(local.position,motion*delta)

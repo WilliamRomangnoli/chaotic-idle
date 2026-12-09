@@ -6,7 +6,7 @@ const GEAR = preload("res://battlegears/battlegear_database.gd")
 const MUGIC = preload("res://mugics/mugic_database.gd")
 const RULES = {1: [1, 10, 1, 1, 10], 3: [3, 20, 3, 5, 20], 6: [6, 20, 6, 10, 20]}
 
-const LOCATIONS = [15]
+const LOCATIONS = [15, 82, 83, 84, 85, 86, 87, 88]
 
 static func category(id: int) -> String:
     if ATTACK.CARDS.has(id): return "attack"

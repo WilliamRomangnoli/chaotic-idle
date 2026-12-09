@@ -17,6 +17,12 @@ def movement_step(p, now, TICK_DT):
     if now < p.get('recoil_until',0):
         mx=p['recoil_x']*TICK_DT; my=p['recoil_y']*TICK_DT
     if gear_flag(p,'immobile') or status.movement_multiplier(p)==0: mx=my=0
+    left=p.get('knockback_left',0.)
+    if left>0:
+        elapsed=min(left,TICK_DT)
+        p['knockback_left']=left-elapsed
+        if not gear_flag(p,'immobile'):
+            mx=p['knockback_x']*elapsed; my=p['knockback_y']*elapsed
     return mx,my
 
 def movement_state(p):

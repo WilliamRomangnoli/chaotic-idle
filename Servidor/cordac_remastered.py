@@ -7,23 +7,26 @@ def north_blocked(x,y):
     q=max(0,min(4095,x))/32; i=int(q)
     return y < FEET[i]+(FEET[i+1]-FEET[i])*(q-i)+6
 SPAWNS = [[2048,3955],[2048,3827]]
+ROCK_IDS = (4,5,7,9,12,14,15)
 BUCKETS = defaultdict(list)
-for x,y,size,idx,solid in json.loads(Path(__file__).with_name('cordac_remastered_props.json').read_text()):
-    if solid: BUCKETS[int(x//512),int(y//512)].append((x,y,(max(5,size*.09)+6)**2))
-def allowed(x,y):
-    if not (6 <= x < 4090 and 6 <= y < 4090): return False
-    if north_blocked(x,y): return False
+for ident,(x,y,size,idx,solid) in enumerate(json.loads(Path(__file__).with_name('cordac_remastered_props.json').read_text())):
+    if solid: BUCKETS[int(x//512),int(y//512)].append((x,y,(max(5,size*(.30 if idx in ROCK_IDS else .09))+6)**2,ident))
+def in_abyss(x,y):
     dx,dy=x-2048,y-1455
     a=math.atan2(dy/334.8,dx/388.8)
     r=13*math.sin(5*a+.3)+12*math.sin(9*a+1.4)+6*math.sin(19*a-.8)
-    if (dx/(409.8+r/2))**2+(dy/(355.8+.425*r))**2 < 1: return False
+    return (dx/(370.0+r/2))**2+(dy/(315.0+.425*r))**2 < 1
+def allowed(x,y,fallen=()):
+    if not (6 <= x < 4090 and 6 <= y < 4090): return False
+    if north_blocked(x,y): return False
     kx,ky=int(x//512),int(y//512)
-    return not any((x-px)**2+(y-py)**2 < radius for i in range(kx-1,kx+2) for j in range(ky-1,ky+2) for px,py,radius in BUCKETS.get((i,j),()))
-def step(x,y,dx,dy):
+    return not any(ident not in fallen and (x-px)**2+(y-py)**2 < radius for i in range(kx-1,kx+2) for j in range(ky-1,ky+2) for px,py,radius,ident in BUCKETS.get((i,j),()))
+def step(x,y,dx,dy,fallen=()):
     n=max(1,math.ceil(math.hypot(dx,dy)/4)); dx/=n; dy/=n
     for _ in range(n):
-        if allowed(x+dx,y+dy): x+=dx; y+=dy
+        if in_abyss(x,y): break
+        if allowed(x+dx,y+dy,fallen): x+=dx; y+=dy
         else:
-            if allowed(x+dx,y): x+=dx
-            if allowed(x,y+dy): y+=dy
+            if allowed(x+dx,y,fallen): x+=dx
+            if allowed(x,y+dy,fallen): y+=dy
     return x,y

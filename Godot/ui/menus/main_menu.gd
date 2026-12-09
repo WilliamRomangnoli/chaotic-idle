@@ -61,9 +61,10 @@ func _build_ui() -> void:
 
     var options := VBoxContainer.new()
     options.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    options.add_theme_constant_override("separation", 12)
+    options.add_theme_constant_override("separation", 8)
     root.add_child(options)
 
+    _add_option(options, "EXPLORAR O MUNDO", "VIAJE POR PERIM", "◈", Color(0.25, 0.85, 0.48), true, _open_exploration)
     _add_option(options, "MODO BATALHA 1 V 1", "LUTA RÁPIDA E CAÓTICA", "⚔", Color(0.95, 0.22, 0.10), true, _open_pvp)
     _add_option(options, "DECK BUILDER", "MONTE SEU DECK", "✦", Color(0.05, 0.72, 0.91), true, _open_deck)
     _add_option(options, "TREINAMENTO COM DECKS", "TESTE SUAS CARTAS CONTRA O DUMMY", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
@@ -77,7 +78,7 @@ func _build_ui() -> void:
 
 func _add_option(parent: VBoxContainer, title_text: String, subtitle_text: String, symbol: String, accent: Color, enabled: bool, callback: Callable) -> void:
     var button := Button.new()
-    button.custom_minimum_size = Vector2(0, 104)
+    button.custom_minimum_size = Vector2(0, 78)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.disabled = not enabled
@@ -169,3 +170,6 @@ func _open_deck() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
         get_tree().change_scene_to_file("res://world/visual/tibia_lab.tscn")
+
+func _open_exploration() -> void:
+    get_tree().change_scene_to_file("res://modes/exploration/scenes/exploration.tscn")

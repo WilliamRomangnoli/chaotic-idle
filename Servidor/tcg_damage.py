@@ -48,7 +48,11 @@ def card_damage(p, card, target):
         if discipline(p, stat) >= threshold: total += bonus
     if card.get("all_lower") and all(discipline(p, stat) < discipline(target, stat) for stat in ("power", "courage", "wisdom", "speed")) and p["energy"] < target["energy"]:
         total += card["all_lower"]
-    return total
+    location = RULES['locations'].get(p.get('location'), {})
+    for element, modifier in location.get('element_damage', {}).items():
+        if element in elements and card.get('elements', {}).get(element, 0) > 0:
+            total += modifier
+    return max(0, total)
 
 def apply_damage(target, amount):
     # Avoid residual floating-point HP after seven fractional hits.
@@ -75,6 +79,14 @@ def gear_flag(p, flag):
 
 def hit_card(p, card, target, bonus=0, fraction=1):
     amount=deck_damage(p,card,target)*fraction+bonus
+    location = RULES["locations"].get(p.get("location"), {})
+    if card >= 0 and not p.get("location_first_hit_used", False):
+        p["location_first_hit_used"] = True
+        if RULES["creatures"][p["creature"]]["tribe"] == location.get("first_hit_tribe"):
+            amount += location.get("first_hit_bonus", 0)
+        stat = location.get("first_hit_zero_stat")
+        if stat and discipline(p, stat) < discipline(target, stat):
+            amount = 0
     apply_damage(target,amount)
     rule = card_rule(card)
     gear = RULES['gears'].get(p.get('battlegear',''), {}) if p.get('gear_state','active') == 'active' else {}
@@ -95,6 +107,10 @@ def hit_card(p, card, target, bonus=0, fraction=1):
     if card == 44 and target["energy"] > 0 and status.apply(target, "root", 2.0):
         target["dash_left"] = 0.0
         labels.append("ROOT")
+    if "slow" in effect and target["energy"] > 0:
+        slow = effect["slow"]
+        if status.apply(target, "slow", slow["duration"], slow["amount"]):
+            labels.append("SLOW")
     from special_attack_effects import resolve
     labels.extend(resolve(p,target,effect.get('special',[]),discipline,RULES['creatures']))
     events = target.setdefault('feedback', [])

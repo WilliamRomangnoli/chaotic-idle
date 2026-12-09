@@ -3,6 +3,7 @@ const ATTACK_DB = preload("res://combat/rules/attack_database.gd")
 const ATTACK_EXECUTOR = preload("res://combat/rules/attack_executor.gd")
 const ATTACK_PARAMS = preload("res://combat/rules/attack_parameters.gd")
 const LOCATIONS = preload("res://world/locations/location_catalog.gd")
+const TREE_MAP = preload("res://world/visual/rebuild_remastered/training_map.gd")
 var LOCATION_MAP
 const GEAR_MANAGER = preload("res://battlegears/battlegear_manager.gd")
 const GEAR = preload("res://battlegears/battlegear_database.gd")
@@ -44,6 +45,7 @@ var orb_opened := false
 var orb_left := 10.8
 var cooldowns := [0.0,0.0,0.0,0.0]
 var hits: Array = []
+var environmental_hits: Array = []
 var dummy_next_attack: float = 5.0
 var rock_walls: Array[Dictionary] = []
 var dummy_projectiles: Array[Dictionary] = []
@@ -84,10 +86,12 @@ func setup(deck: Dictionary, callback: Callable) -> void:
 	var map_spec: Dictionary = LOCATIONS.MAPS[int(deck.locations[0])]
 	var location_key: String = map_spec.key
 	LOCATION_MAP = preload("res://world/visual/rebuild_remastered/training_map.gd") if location_key == "cordac_falls" else LOCATIONS.map_script(location_key)
+	LOCATION_MAP.reset_trees()
+	environmental_hits.clear()
 	var location: Dictionary = TCG.RULES.locations[location_key]
 	var max_energy: float = float(profile.energy) + mandiblor_energy_bonus(creature, [{"creature":creature}]) + (float(location.energy_bonus) if profile.tribe == location.required_tribe else 0.0)
 	for i in 2:
-		players.append({"name":PlayerSession.player_name if i == 0 else "Dummy", "creature":creature if i == 0 else "FRAFDO", "x":2048.0 if location_key == "cordac_falls" else (4096.0 if i == 0 else 4357.12),"y":(3955.0 if i == 0 else 3827.0) if location_key == "cordac_falls" else (7910.0 if i == 0 else 7910.4),"dx":0.0,"dy":0.0,"fx":1.0-2*i,"fy":0.0,"run":false,"height":0.0,"vz":0.0,"energy":max_energy if i == 0 else 1000.0,"max_energy":max_energy if i == 0 else 1000.0,"mugic":MUGICS.initial_count(creature) if i == 0 else 0,"mugic_slots":[MUGIC_DB.from_card_id(int(deck.categories.mugic[0])),null,null] if i == 0 else [null,null,null],"mugic_spent":[false,false,false],"battlegear":GEAR.CARDS.get(deck.categories.battlegear[0], "") if i == 0 else "","dash_cd":0.0,"dash_left":0.0,"dash_x":0.0,"dash_y":0.0})
+		players.append({"name":PlayerSession.player_name if i == 0 else "Dummy", "creature":creature if i == 0 else "FRAFDO", "x":(2048.0 if i == 0 or bot_mode else 2530.0) if location_key == "cordac_falls" else float(map_spec.spawns[i][0]),"y":((3955.0 if i == 0 else 3827.0) if bot_mode else (1890.0 if i == 0 else 1620.0)) if location_key == "cordac_falls" else float(map_spec.spawns[i][1]),"dx":0.0,"dy":0.0,"fx":1.0-2*i,"fy":0.0,"run":false,"height":0.0,"vz":0.0,"energy":max_energy if i == 0 else 1000.0,"max_energy":max_energy if i == 0 else 1000.0,"mugic":MUGICS.initial_count(creature) if i == 0 else 0,"mugic_slots":[MUGIC_DB.from_card_id(int(deck.categories.mugic[0])),null,null] if i == 0 else [null,null,null],"mugic_spent":[false,false,false],"battlegear":GEAR.CARDS.get(deck.categories.battlegear[0], "") if i == 0 else "","dash_cd":0.0,"dash_left":0.0,"dash_x":0.0,"dash_y":0.0})
 	for actor in players:
 		STATUS.reset(actor)
 	players[0]["strike_ready"] = PASSIVES.kind(players[0]) == "first_strike"
@@ -110,6 +114,31 @@ func setup(deck: Dictionary, callback: Callable) -> void:
 		bot_pile.shuffle()
 		for i in 3: bot_hand.append(bot_pile.pop_back())
 	GEAR.sync_intimidate(players)
+	for actor in players:
+		actor["location"] = location_key
+		actor["location_first_hit_used"] = false
+		if actor.creature == location.get("grant_creature", ""):
+			var elements: Array = actor.get("elements", TCG.profile(actor.creature).elements).duplicate()
+			if not elements.has(location.grant_element): elements.append(location.grant_element)
+			actor["elements"] = elements
+	if location.has("opening_loss_stat"):
+		var stat := str(location.opening_loss_stat)
+		var a := TCG.discipline(players[0], stat)
+		var b := TCG.discipline(players[1], stat)
+		if a != b:
+			STATUS.damage(players[0 if a < b else 1], float(location.opening_loss))
+	var initiative := 0 if profile.tribe == location.initiative_tribe else -1
+	if location.has("opening_energy_stat"):
+		var a := TCG.discipline(players[0], str(location.opening_energy_stat))
+		var b := TCG.discipline(players[1], str(location.opening_energy_stat))
+		if a != b:
+			var winner: Dictionary = players[0 if a > b else 1]
+			winner.max_energy += float(location.opening_energy_bonus)
+			winner.energy += float(location.opening_energy_bonus)
+	if location.has("initiative_stat"):
+		var a := TCG.discipline(players[0], str(location.initiative_stat))
+		var b := TCG.discipline(players[1], str(location.initiative_stat))
+		initiative = randi_range(0, 1) if a == b else (0 if a > b else 1)
 	sequential_test = TEST_DECK.matches(deck)
 	pile = deck.attacks.duplicate()
 	if sequential_test:
@@ -118,7 +147,7 @@ func setup(deck: Dictionary, callback: Callable) -> void:
 		pile.shuffle()
 	orb_pending = GEAR_MANAGER.opening_choice_count(players[0]) > 0
 	for i in 3: hand.append(pile.pop_back())
-	emit_message.call({"type":"match","you":0,"players":players,"countdown":0,"initiative":0 if profile.tribe == location.initiative_tribe else -1,"location":location_key,"attack_deck":deck_state()})
+	emit_message.call({"type":"match","you":0,"players":players,"countdown":0,"initiative":initiative,"location":location_key,"attack_deck":deck_state()})
 func deck_state() -> Dictionary:
 	var visible_hand := hand.duplicate()
 	for slot in debug_slots:
@@ -206,8 +235,8 @@ func receive(m: Dictionary) -> void:
 			if direction == Vector2.ZERO: return
 			p.fx=direction.x; p.fy=direction.y
 			cooldowns[k]=clock+ATTACK_PARAMS.cooldown_for_card(card)
-			pause_cast(p,float({-1:0.15,45:0.20,10:0.20,51:0.40,5:1.75}.get(card,0.25)))
-			if card == 5: p["channel_until"] = clock+1.75
+			pause_cast(p,float({-1:0.15,45:0.20,10:0.20,51:0.40,5:1.75}.get(card,ATTACK_PARAMS.execution(card).get("pause",0.25))))
+			if card == 5 or card == 59: p["channel_until"] = clock + (1.75 if card == 5 else 1.35)
 			var reach: float = ATTACK_PARAMS.ground_range(card, true)
 			var distance := clampf(float(m.get("aim_distance",reach)),0.0,reach)
 			var bonus := PASSIVES.attack_bonus(p, not EFFECTS.rule(card).get("utility_only",false))
@@ -219,6 +248,7 @@ func receive(m: Dictionary) -> void:
 			if card == 1 and not miss: rock_walls.append({"origin":Vector2(p.x,p.y),"dir":direction,"start":clock})
 			if not miss and not EFFECTS.cast(p,card,players[1],m.get("hive_consent",false) == true):
 				hits.append({"card":card,"origin":Vector2(p.x,p.y),"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":bonus,"zone_hit":false})
+				queue_environment(hits[-1],0)
 			if k < 3 and EFFECTS.rule(card).get("squeeze_play", false):
 				if pile.size() < 2:
 					if sequential_test:
@@ -269,7 +299,38 @@ func choose_orb(index: int) -> void:
 	orb_pending = false
 	emit_message.call({"type":"orb_close"})
 
+const KNOCKBACK_DISTANCE = {70:100.0,50:90.0,1:80.0,64:80.0,80:60.0,5:50.0,79:50.0,60:40.0,45:30.0}
+
+func queue_knockback(a: Dictionary, target: Dictionary) -> void:
+	var distance: float = KNOCKBACK_DISTANCE.get(int(a.card),0.0)
+	if distance <= 0.0 or target.energy <= 0.0 or not GEAR_MANAGER.allows_movement(target): return
+	var direction := Vector2(a.dir).normalized()
+	if int(a.card) in [70,79,45]:
+		direction = (Vector2(target.x,target.y)-Vector2(a.origin)).normalized()
+	if direction == Vector2.ZERO: direction = Vector2(a.dir).normalized()
+	if direction == Vector2.ZERO: return
+	target["knockback_dir"] = direction
+	target["knockback_left"] = 0.2
+	target["knockback_speed"] = distance/0.2
+	target.dash_left = 0.0
+
+func knockback_motion(actor: Dictionary, normal: Vector2, delta: float) -> Vector2:
+	var left := float(actor.get("knockback_left",0.0))
+	if left <= 0.0: return normal
+	var elapsed := minf(left,delta)
+	actor["knockback_left"] = left-elapsed
+	return Vector2(actor.get("knockback_dir",Vector2.ZERO))*float(actor.get("knockback_speed",0.0))*elapsed
+
+func abyss_check(actor: Dictionary) -> bool:
+	if LOCATION_MAP != TREE_MAP or not TREE_MAP.in_abyss(Vector2(actor.x,actor.y)): return false
+	if not bool(actor.get("abyss_fall",false)):
+		actor["abyss_fall"] = true
+		actor.energy = 0.0
+		actor.dash_left = 0.0
+	return true
+
 func move_pair(move: Vector2, dummy_move: Vector2) -> void:
+	if bool(players[0].get("abyss_fall",false)) or bool(players[1].get("abyss_fall",false)): return
 	var p: Dictionary = players[0]
 	var t: Dictionary = players[1]
 	var steps: int = maxi(1, ceili(maxf(move.length(), dummy_move.length()) / 4.0))
@@ -299,6 +360,9 @@ func move_pair(move: Vector2, dummy_move: Vector2) -> void:
 			break
 		p.x=next_a.x; p.y=next_a.y
 		t.x=next_b.x; t.y=next_b.y
+		var fall_a := abyss_check(p)
+		var fall_b := abyss_check(t)
+		if fall_a or fall_b: break
 
 func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 	if p.energy <= 0.0 or t.energy <= 0.0:
@@ -328,9 +392,9 @@ func tick_dummy_attack(p: Dictionary, t: Dictionary, delta: float) -> void:
 		var direction: Vector2 = projectile.dir
 		var offset: Vector2 = target_position - Vector2(projectile.origin)
 		var current: Vector2 = Vector2(projectile.origin) + direction * (30.0 + distance)
-		var previous: Vector2 = projectile.get("previous", current)
+		var previous: Vector2 = projectile.get("previous", Vector2(projectile.origin))
 		projectile["previous"] = current
-		if COLLISIONS.wall_blocks(rock_walls,clock,previous,current) or COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, false):
+		if (LOCATION_MAP.cover(int(projectile.card),previous,current)) or COLLISIONS.wall_blocks(rock_walls,clock,previous,current) or COLLISIONS.blocks_projectile(hits, clock, previous, current, delta, false):
 			dummy_projectiles.erase(projectile)
 			emit_message.call({"type":"training_intercept","x":current.x,"y":current.y})
 			continue
@@ -373,7 +437,8 @@ func bot_motion(p: Dictionary, t: Dictionary, delta: float) -> Vector2:
 		t.dash_x = move.normalized().x
 		t.dash_y = move.normalized().y
 	t.dx = move.x; t.dy = move.y; t.run = false
-	t.fx = direction.x; t.fy = direction.y
+	if clock >= float(t.get("channel_until",0.0)):
+		t.fx = direction.x; t.fy = direction.y
 	t["cast_locked"] = clock < float(t.get("cast_until",0.0))
 	if t.cast_locked: return Vector2.ZERO
 	var step := minf(delta,float(t.dash_left))
@@ -396,12 +461,16 @@ func tick_bot(p: Dictionary, t: Dictionary, delta: float) -> void:
 				direction = direction.rotated(randf_range(-spread, spread))
 			var distance := minf(offset.length(),ATTACK_PARAMS.ground_range(card,true))
 			bot_cooldowns[k] = clock+ATTACK_PARAMS.cooldown_for_card(card)
-			pause_cast(t,1.75 if card == 5 else 0.25)
+			pause_cast(t,1.75 if card == 5 else float(ATTACK_PARAMS.execution(card).get("pause",0.25)))
+			if card == 59:
+				t["channel_until"] = clock + 1.35
+				t.fx = direction.x; t.fy = direction.y
 			var miss := bool(t.get("blind",false)) and ATTACK_PARAMS.kind(card) != "heal"
 			if card == 48 and not miss: BLIND.add(blind_zones,1,origin,direction,clock)
 			if card == 1 and not miss: rock_walls.append({"origin":origin,"dir":direction,"start":clock})
 			if not miss and not EFFECTS.cast(t,card,p,true):
 				bot_hits.append({"card":card,"origin":origin,"dir":direction,"distance":distance,"start":clock,"next":0,"bonus":PASSIVES.attack_bonus(t,true),"zone_hit":false})
+				queue_environment(bot_hits[-1],1)
 			if k < 3:
 				bot_discard.append(card)
 				if bot_pile.is_empty():
@@ -417,10 +486,17 @@ func tick_bot(p: Dictionary, t: Dictionary, delta: float) -> void:
 		if not INTERACTIONS.can_track(p,card):
 			bot_hits.erase(a)
 			continue
+
 		var outcome: Dictionary = ATTACK_EXECUTOR.evaluate(a,clock-float(a.start),Vector2(t.x,t.y),Vector2(p.x,p.y))
+		if tree_block(a,Vector2(t.x,t.y),Vector2(p.x,p.y),bool(outcome.hit)):
+			bot_hits.erase(a)
+			emit_message.call({"type":"projectile_intercept","who":1,"card":card,"cast_time":a.start,"x":p.x,"y":p.y})
+			continue
 		if outcome.hit:
 			var amount := RESOLVER.hit(t,p,card,float(a.bonus),bool(a.zone_hit))
-			if not a.zone_hit: record_feedback(card,t,p,amount)
+			if not a.zone_hit:
+				record_feedback(card,t,p,amount)
+				queue_knockback(a,p)
 			a.zone_hit = true
 		if outcome.done or (outcome.hit and not EFFECTS.rule(card).get("persistent",false)): bot_hits.erase(a)
 
@@ -441,6 +517,8 @@ func tick(delta: float) -> void:
 	var p: Dictionary = players[0]
 	var t: Dictionary = players[1]
 	if clock >= 0:
+		LOCATION_MAP.tick_trees(delta,players)
+		tick_environment()
 		STATUS.tick(p, delta)
 		STATUS.tick(t, delta)
 		if not STATUS.can_move(p): p.dash_left = 0.0
@@ -464,12 +542,15 @@ func tick(delta: float) -> void:
 			move = Vector2.ZERO if not GEAR_MANAGER.allows_movement(p) else -dummy_move
 		if not STATUS.can_move(p): move = Vector2.ZERO
 		if not STATUS.can_move(t): dummy_move = Vector2.ZERO
+		move = knockback_motion(p,move,delta)
+		dummy_move = knockback_motion(t,dummy_move,delta)
 		if p.energy > 0.0 and t.energy > 0.0: move_pair(move,dummy_move)
 		BLIND.refresh(blind_zones, players, clock)
-		if bot_mode:
-			tick_bot(p,t,delta)
-		else:
-			tick_dummy_attack(p,t,delta)
+		if p.energy > 0.0 and t.energy > 0.0:
+			if bot_mode:
+				tick_bot(p,t,delta)
+			else:
+				tick_dummy_attack(p,t,delta)
 		for a in hits.duplicate():
 			if p.energy <= 0.0 or t.energy <= 0.0: break
 			var age: float = clock-a.start
@@ -477,14 +558,21 @@ func tick(delta: float) -> void:
 			if not INTERACTIONS.can_track(t, card):
 				hits.erase(a)
 				continue
+
 			var outcome: Dictionary = ATTACK_EXECUTOR.evaluate(a, age, Vector2(p.x,p.y), Vector2(t.x,t.y))
 			var hit: bool = outcome.hit
 			var done: bool = outcome.done
 			if outcome.retreat and GEAR_MANAGER.allows_movement(p) and STATUS.can_move(p):
 				move_pair(-Vector2(a.dir)*ATTACK_PARAMS.QUICK_EXIT_RETREAT,Vector2.ZERO)
+			if tree_block(a,Vector2(p.x,p.y),Vector2(t.x,t.y),hit):
+				hits.erase(a)
+				emit_message.call({"type":"projectile_intercept","who":0,"card":card,"cast_time":a.start,"x":t.x,"y":t.y})
+				continue
 			if hit:
 				var amount := RESOLVER.hit(p,t,card,float(a.bonus),bool(a.zone_hit))
-				if not bool(a.zone_hit): record_feedback(card,p,t,amount)
+				if not bool(a.zone_hit):
+					record_feedback(card,p,t,amount)
+					queue_knockback(a,t)
 				a.zone_hit = true
 			if done or (hit and not EFFECTS.rule(card).get("persistent",false)): hits.erase(a)
 	emit_message.call({"type":"state","players":players,"countdown":maxi(0,ceili(-clock)),"remaining":0})
@@ -528,7 +616,7 @@ func debug_set_slot(slot: int, card: int) -> bool:
 
 func _shot_position(a: Dictionary, time: float) -> Vector2:
 	var card: int = int(a.card)
-	var distance := clampf((time-float(a.start)-ATTACK_PARAMS.PROJECTILE_DELAY)*ATTACK_PARAMS.projectile_speed(card),0.0,ATTACK_PARAMS.projectile_range(card))
+	var distance := clampf((time-float(a.start)-ATTACK_PARAMS.projectile_delay(card))*ATTACK_PARAMS.projectile_speed(card),0.0,ATTACK_PARAMS.projectile_range(card))
 	return Vector2(a.origin)+Vector2(a.dir)*(ATTACK_PARAMS.PROJECTILE_OFFSET+distance)
 
 func _resolve_projectile_clashes(opposing: Array, delta: float) -> void:
@@ -536,8 +624,8 @@ func _resolve_projectile_clashes(opposing: Array, delta: float) -> void:
 		if ATTACK_PARAMS.kind(int(a.card)) != "projectile": continue
 		for b in opposing.duplicate():
 			if ATTACK_PARAMS.kind(int(b.card)) != "projectile": continue
-			var lo := maxf(clock-delta,maxf(float(a.start),float(b.start))+ATTACK_PARAMS.PROJECTILE_DELAY)
-			var hi := minf(clock,minf(float(a.start)+ATTACK_PARAMS.PROJECTILE_DELAY+ATTACK_PARAMS.projectile_range(int(a.card))/ATTACK_PARAMS.projectile_speed(int(a.card)),float(b.start)+ATTACK_PARAMS.PROJECTILE_DELAY+ATTACK_PARAMS.projectile_range(int(b.card))/ATTACK_PARAMS.projectile_speed(int(b.card))))
+			var lo := maxf(clock-delta,maxf(float(a.start)+ATTACK_PARAMS.projectile_delay(int(a.card)),float(b.start)+ATTACK_PARAMS.projectile_delay(int(b.card))))
+			var hi := minf(clock,minf(float(a.start)+ATTACK_PARAMS.projectile_delay(int(a.card))+ATTACK_PARAMS.projectile_range(int(a.card))/ATTACK_PARAMS.projectile_speed(int(a.card)),float(b.start)+ATTACK_PARAMS.projectile_delay(int(b.card))+ATTACK_PARAMS.projectile_range(int(b.card))/ATTACK_PARAMS.projectile_speed(int(b.card))))
 			if hi < lo: continue
 			var a0 := _shot_position(a,lo)
 			var b0 := _shot_position(b,lo)
@@ -553,3 +641,55 @@ func _resolve_projectile_clashes(opposing: Array, delta: float) -> void:
 			emit_message.call({"type":"projectile_intercept","who":0,"card":a.card,"cast_time":a.start,"x":point.x,"y":point.y})
 			emit_message.call({"type":"projectile_intercept","who":1,"card":b.card,"cast_time":b.start,"x":point.x,"y":point.y,"silent":true})
 			break
+
+func tree_block(a: Dictionary, caster: Vector2, target: Vector2, hit: bool) -> bool:
+	var card := int(a.card)
+	var age := clock-float(a.start)
+	var kind := ATTACK_PARAMS.kind(card)
+	if kind in ["projectile","homing"] and age >= ATTACK_PARAMS.projectile_delay(card):
+		var origin := Vector2(a.origin)
+		var direction := Vector2(a.dir)
+		var distance := clampf((age-ATTACK_PARAMS.projectile_delay(card))*ATTACK_PARAMS.projectile_speed(card),0.0,ATTACK_PARAMS.projectile_range(card))
+		if kind == "homing": direction = direction.rotated(clampf(direction.angle_to(target-origin),-PI/3.0,PI/3.0)*minf(1.0,distance/160.0))
+		var current := origin+direction*(30.0+distance)
+		var previous: Vector2 = a.get("tree_previous",origin)
+		a["tree_previous"] = current
+		if LOCATION_MAP.cover(card,previous,current): return true
+	return hit and LOCATION_MAP.cover(card,Vector2(a.origin),target)
+
+func tree_area(a: Dictionary, caster: Vector2) -> void:
+	var card := int(a.card)
+	if int(preload("res://combat/rules/attack_database.gd").COSTS.get(card,0)) <= 1: return
+	if ATTACK_PARAMS.kind(card) in ["projectile","homing"]: return
+	for ident in LOCATION_MAP.trees:
+		if LOCATION_MAP.fallen.has(ident): continue
+		if LOCATION_MAP != TREE_MAP and int(LOCATION_MAP.trees[ident][3]) != 0: continue
+		var e: Array = LOCATION_MAP.trees[ident]
+		var pos := Vector2(float(e[0]),float(e[1]))
+		var probe: Dictionary = a.duplicate()
+		probe["next"] = 0
+		probe["zone_hit"] = false
+		var result: Dictionary = ATTACK_EXECUTOR.evaluate(probe,clock-float(a.start),caster,pos)
+		if ATTACK_PARAMS.kind(card) == "radial":
+			var spec: Dictionary = ATTACK_PARAMS.execution(card)
+			var age := clock-float(a.start)
+			var front := float(spec.radius)*clampf((age-float(spec.delay))/float(spec.duration),0.0,1.0)
+			result.hit = age >= float(spec.delay) and pos.distance_to(Vector2(a.origin)) <= front+24.0+LOCATION_MAP.prop_radius(e)
+		if bool(result.hit): LOCATION_MAP.impact_tree(int(ident),pos-Vector2(a.origin))
+
+func queue_environment(a: Dictionary, who: int) -> void:
+	if int(preload("res://combat/rules/attack_database.gd").COSTS.get(int(a.card),0)) <= 1: return
+	if ATTACK_PARAMS.kind(int(a.card)) in ["projectile","homing"]: return
+	var copy: Dictionary = a.duplicate()
+	copy["who"] = who
+	environmental_hits.append(copy)
+
+func tick_environment() -> void:
+	for a in environmental_hits.duplicate():
+		var caster: Dictionary = players[int(a.who)]
+		var pos := Vector2(float(caster.x),float(caster.y))
+		tree_area(a,pos)
+		var probe: Dictionary = a.duplicate()
+		probe["next"] = 0
+		var result: Dictionary = ATTACK_EXECUTOR.evaluate(probe,clock-float(a.start),pos,Vector2(-10000,-10000))
+		if bool(result.done) or clock-float(a.start)>4.0: environmental_hits.erase(a)

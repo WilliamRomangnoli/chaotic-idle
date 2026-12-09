@@ -8,7 +8,7 @@ def gd(v, numeric=False):
     s=json.dumps(v,ensure_ascii=False,separators=(', ', ': '))
     return re.sub(r'"(\d+)":',r'\1:',s) if numeric else s
 outputs={
- 'world/locations/location_catalog.gd': {'MAPS':gd(DATA['location_maps'],True)},
+ 'world/locations/location_catalog.gd': {'MAPS':gd(DATA['location_maps'],True), 'PENDING_MAPS':gd(DATA.get('pending_location_maps',{}),True)},
  'creatures/shared/creature_database.gd': {'PROFILES':gd(rules['creatures']), 'CARD_IDS':gd(DATA['creature_ids'],True), 'VISUALS':gd(DATA['creature_visuals'])},
  'creatures/shared/creature_stats.gd': {'DATA':gd(DATA['creature_stats'])},
  'battlegears/battlegear_database.gd': {'CARDS':gd(DATA['gear_ids'],True)},

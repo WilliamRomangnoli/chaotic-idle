@@ -9,3 +9,6 @@ build/
 exports/
 .DS_Store
 Thumbs.db
+
+.godot/
+Godot.zip

@@ -31,9 +31,9 @@ static func evaluate(a: Dictionary, age: float, _caster_position: Vector2, targe
 				if hit: break
 			done = a.next >= ATTACK_PARAMS.ROCK_PULSE_COUNT
 		"projectile":
-			if age < ATTACK_PARAMS.PROJECTILE_DELAY: return {"hit":false,"done":false,"retreat":false}
+			if age < ATTACK_PARAMS.projectile_delay(card): return {"hit":false,"done":false,"retreat":false}
 			var limit := ATTACK_PARAMS.projectile_range(card)
-			var d := minf(limit,(age-ATTACK_PARAMS.PROJECTILE_DELAY)*ATTACK_PARAMS.projectile_speed(card))
+			var d := minf(limit,(age-ATTACK_PARAMS.projectile_delay(card))*ATTACK_PARAMS.projectile_speed(card))
 			hit=offset.distance_to(direction*(30+d))<=float(ATTACK_PARAMS.execution(card).get("hit_radius", ATTACK_PARAMS.PROJECTILE_HIT_RADIUS)); done=d>=limit
 		_:
 			return {"hit":false,"done":true,"retreat":false}

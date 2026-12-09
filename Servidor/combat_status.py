@@ -9,6 +9,11 @@ def apply(p, kind, duration, amount=0., interval=1., blocked=()):
     if any(e['kind']=='immunity' and kind in e['blocked'] for e in effects): return False
     if kind=='hive_active':
         effects[:]=[e for e in effects if e['kind']!=kind]
+    if kind == "slow":
+        for e in effects[:]:
+            if e["kind"] == kind and math.isclose(e["amount"], amount):
+                duration = max(duration, e["remaining"])
+                effects.remove(e)
     effects.append(dict(kind=kind,remaining=duration,amount=amount,interval=interval,until_tick=interval,blocked=list(blocked)))
     return True
 def movement_multiplier(p):

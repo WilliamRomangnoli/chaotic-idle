@@ -35,6 +35,10 @@ static func on_hit(actor: Dictionary, target: Dictionary, card: int) -> Array:
 	if card == 44 and float(target.get("energy", 0.0)) > 0.0 and STATUS.apply(target, "root", 2.0):
 		target["dash_left"] = 0.0
 		labels.append("ROOT")
+	if effect.has("slow") and float(target.get("energy", 0.0)) > 0.0:
+		var slow: Dictionary = effect.slow
+		if STATUS.apply(target, "slow", float(slow.duration), float(slow.amount)):
+			labels.append("SLOW")
 	return labels
 static func hit_amount(card: int, base: float, bonus: float, already_hit: bool) -> float:
 	if rule(card).get("periodic",false): return base*PARAMS.TORRENT_DAMAGE_FRACTION + (0.0 if already_hit else bonus)

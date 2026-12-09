@@ -27,6 +27,11 @@ static func apply(actor: Dictionary, kind: String, duration: float, amount: floa
 	if kind == "hive_active":
 		for effect in effects.duplicate():
 			if effect.kind == kind: effects.erase(effect)
+	if kind == "slow":
+		for effect in effects.duplicate():
+			if effect.kind == kind and is_equal_approx(float(effect.amount), amount):
+				duration = maxf(duration, float(effect.remaining))
+				effects.erase(effect)
 	effects.append({"kind":kind,"remaining":duration,"amount":amount,"interval":interval,"until_tick":interval,"blocked":blocked.duplicate()})
 	actor["status_effects"] = effects
 	return true

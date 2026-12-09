@@ -38,14 +38,43 @@ const FEAR_VFX = preload("res://combat/effects/fearocity_vfx.gd")
 const SLUDGE_VFX = preload("res://combat/effects/sludge_gush_vfx.gd")
 const HAIL_VFX = preload("res://combat/vfx/elements/ice/hail_storm_visual.gd")
 var hail_fx: Node2D
+const EMBER_VFX = preload("res://combat/vfx/elements/fire/ember_swarm/ember_visual.gd")
+var ember_fx: Node2D
 const ASH_VFX = preload("res://combat/vfx/elements/earth/ash_torrent/ash_visual.gd")
 var ash_fx: Node2D
+const MEGA_VFX = preload("res://combat/vfx/elements/neutral/megaroar/mega_visual.gd")
+var mega_fx: Node2D
+const VIPER_VFX = preload("res://combat/vfx/elements/neutral/viperlash/viper_visual.gd")
+var viper_fx: Node2D
+const FROST_VFX = preload("res://combat/vfx/elements/ice/frost_blight/frost_visual.gd")
+var frost_fx: Node2D
 func _ready() -> void:
 	z_index = 50
+	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "frost_blight":
+		frost_fx = FROST_VFX.new()
+		frost_fx.heading = direction.normalized()
+		add_child(frost_fx)
+		return
+	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "viperlash":
+		viper_fx = VIPER_VFX.new()
+		viper_fx.heading = direction.normalized()
+		viper_fx.caster = caster
+		viper_fx.target = target
+		add_child(viper_fx)
+		return
+	if PARAMS.kind(card) == "radial":
+		mega_fx = MEGA_VFX.new()
+		add_child(mega_fx)
+		return
 	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "ash_torrent":
 		ash_fx = ASH_VFX.new()
 		ash_fx.heading = direction.normalized()
 		add_child(ash_fx)
+		return
+	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "ember_swarm":
+		ember_fx = EMBER_VFX.new()
+		add_child(ember_fx)
+		ember_fx.begin(direction * ground_distance, PARAMS.area_radius(card), float(PARAMS.execution(card).get("delay", 0.65)))
 		return
 	if str(PARAMS.DB.CARDS.get(card, {}).get("key", "")) == "hail_storm":
 		z_index = 0
@@ -93,6 +122,9 @@ func confirm_fearocity_hit(at: Vector2) -> void:
 	if is_instance_valid(fear_fx):
 		fear_fx.confirm_hit(at)
 
+func confirm_frost_hit(at: Vector2) -> void:
+	if is_instance_valid(frost_fx): frost_fx.confirm_hit(frost_fx.to_local(at))
+
 func finish_confirmed_hit() -> void:
 	impact_done = true
 	hide()
@@ -100,6 +132,18 @@ func finish_confirmed_hit() -> void:
 	queue_free()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(frost_fx):
+		if frost_fx.complete: queue_free()
+		return
+	if is_instance_valid(viper_fx):
+		if viper_fx.complete: queue_free()
+		return
+	if is_instance_valid(mega_fx):
+		if mega_fx.complete: queue_free()
+		return
+	if is_instance_valid(ember_fx):
+		if ember_fx.complete: queue_free()
+		return
 	if is_instance_valid(ash_fx):
 		ash_fx.update_effect(delta)
 		if ash_fx.age >= 1.55: queue_free()
@@ -144,6 +188,10 @@ func _process(delta: float) -> void:
 		queue_free()
 	queue_redraw()
 func _draw() -> void:
+	if is_instance_valid(frost_fx): return
+	if is_instance_valid(viper_fx): return
+	if is_instance_valid(mega_fx): return
+	if is_instance_valid(ember_fx): return
 	if is_instance_valid(ash_fx): return
 	if is_instance_valid(hail_fx) or is_instance_valid(sludge_fx) or is_instance_valid(fear_fx): return
 	var kind := PARAMS.kind(card)

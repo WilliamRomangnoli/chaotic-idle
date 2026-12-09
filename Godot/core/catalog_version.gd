@@ -1,2 +1,2 @@
 extends RefCounted
-const VERSION = "ec50967a832121de9c81343ffd9b676ee1c0b1e0d2dfd33d582aa83749647f5b"
+const VERSION = "357e40beda0b5d610efb04f86b8a4a4eedf18b6a497b08d1925f498260017c6c"

@@ -21,13 +21,15 @@ func _ready() -> void:
 		var art := Sprite2D.new()
 		art.texture = textures[idx]
 		art.scale = Vector2.ONE * width / (cell-4)
-		art.position.y = -width*0.42
+		var height_factor := 1.2 if idx in [0,1,2,16,17,18,19,20,25,26,27] else 1.0
+		art.scale.y *= height_factor
+		art.position.y = -width*0.42*height_factor
 		prop.add_child(art)
 		if entry[4]:
 			var body := StaticBody2D.new()
 			var shape := CollisionShape2D.new()
 			var circle := CircleShape2D.new()
-			circle.radius = maxf(5.0,width*0.09)
+			circle.radius = maxf(5.0,width*(0.30 if idx in [4,5,7,9,12,14,15] else 0.09))
 			shape.shape = circle
 			body.add_child(shape)
 			prop.add_child(body)
