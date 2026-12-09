@@ -1,0 +1,40 @@
+{
+  "area": "bedroom",
+  "largura": 384.0,
+  "altura": 352.0,
+  "escala_das_imagens": 2.0,
+  "chao": {
+    "imagem": "chao.png",
+    "x": 0.0,
+    "y": 0.0,
+    "largura": 384.0,
+    "altura": 352.0
+  },
+  "colisao": "colisao.png",
+  "pecas": [
+    {
+      "imagem": "peca_000.png",
+      "x": 236.0,
+      "y": 62.0,
+      "largura": 88.0,
+      "altura": 35.0,
+      "profundidade": 97.0,
+      "grupo": 0,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_001.png",
+      "x": 238.0,
+      "y": 150.0,
+      "largura": 68.0,
+      "altura": 32.0,
+      "profundidade": 182.0,
+      "grupo": 1,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    }
+  ]
+}

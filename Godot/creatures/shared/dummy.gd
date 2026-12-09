@@ -58,6 +58,8 @@ func take_damage(amount: float) -> void:
 		return
 	var previous_hp := hp
 	hp = maxf(0.0, hp - amount)
+	if hp < 0.0000001:
+		hp = 0.0
 	damaged.emit(amount)
 	_flash(Color(1.0, 0.18, 0.18))
 	_shake()

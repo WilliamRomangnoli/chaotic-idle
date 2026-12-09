@@ -1,10 +1,10 @@
-extends "res://modes/training/siado_test.gd"
+extends "res://modes/training/solo_battle_base.gd"
 
 const FLOATING_DAMAGE = preload("res://combat/shared/floating_damage.gd")
 
 const ARENA := Rect2(48, 80, 864, 286)
 
-const NEW_HUD = preload("res://ui/hud/pvp_hud.gd")
+const NEW_HUD = preload("res://ui/hud/creature_summary_hud.gd")
 const HEALTH_BAR = preload("res://ui/hud/creature_health_bar.gd")
 var new_hud: CanvasLayer
 var player_bar: Node2D
@@ -20,7 +20,7 @@ func _ready() -> void:
 	super._ready()
 	var touch := PlayerSession.is_touch_device()
 	# Camera only: preserve world coordinates and local attack ranges.
-	for child in siado.get_children():
+	for child in fighter.get_children():
 		if child is Camera2D:
 			child.enabled = false
 	var camera := Camera2D.new()
@@ -44,15 +44,15 @@ func _ready() -> void:
 	new_hud = NEW_HUD.new()
 	add_child(new_hud)
 	new_hud.set_creature(PlayerSession.selected_creature)
-	new_hud.update_energy(siado.energy, siado.max_energy)
+	new_hud.update_energy(fighter.energy, fighter.max_energy)
 	player_bar = HEALTH_BAR.new()
-	siado.add_child(player_bar)
+	fighter.add_child(player_bar)
 	player_bar.z_index = 20
 	player_bar.offset = Vector2(0, -110)
 	player_bar.configure(PlayerSession.player_name, true)
-	player_bar.update_energy(siado.energy, siado.max_energy)
-	previous_energy = siado.energy
-	siado.energy_changed.connect(_energy_changed)
+	player_bar.update_energy(fighter.energy, fighter.max_energy)
+	previous_energy = fighter.energy
+	fighter.energy_changed.connect(_energy_changed)
 	info.position = Vector2(400, 12)
 	info.size = Vector2(420, 55)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -60,15 +60,16 @@ func _ready() -> void:
 
 func _energy_changed(current: float, maximum: float) -> void:
 	new_hud.update_energy(current, maximum)
+	new_hud.update_mugic(hud.mugic_count)
 	player_bar.update_energy(current, maximum)
 	if current < previous_energy:
-		FLOATING_DAMAGE.show_damage(siado, previous_energy - current, Vector2(0, -128 - siado.height))
+		FLOATING_DAMAGE.show_damage(fighter, previous_energy - current, Vector2(0, -128 - fighter.height))
 		if hit_tween != null and hit_tween.is_valid():
 			hit_tween.kill()
 		hit_started = Time.get_ticks_msec()
-		var sprite := siado._sprite
+		var sprite := fighter._sprite
 		sprite.self_modulate = Color(1.0, 0.18, 0.18)
-		sprite.rotation = -0.12 if siado._face_left else 0.12
+		sprite.rotation = -0.12 if fighter._face_left else 0.12
 		hit_tween = create_tween().bind_node(sprite).set_parallel(true)
 		hit_tween.tween_property(sprite, "self_modulate", Color.WHITE, HIT_DURATION)
 		hit_tween.tween_property(sprite, "rotation", 0.0, HIT_DURATION)
@@ -79,19 +80,19 @@ func _is_frafdo() -> bool:
 
 func _process(_delta: float) -> void:
 	info.text = "TREINO | %s" % PlayerSession.selected_creature
-	player_bar.offset = Vector2(0, -110 - siado.height)
+	player_bar.offset = Vector2(0, -110 - fighter.height)
 	player_bar.queue_redraw()
 	if hit_started >= 0:
 		var age := float(Time.get_ticks_msec() - hit_started) / 1000.0
 		if age >= HIT_DURATION:
 			hit_started = -1
-		elif _is_frafdo() and not siado._dead:
-			siado._sprite.frame = 24 + mini(int(age * 12.0), 2)
-			siado._sprite.flip_h = siado._face_left
+		elif _is_frafdo() and not fighter._dead:
+			fighter._sprite.frame = 24 + mini(int(age * 12.0), 2)
+			fighter._sprite.flip_h = fighter._face_left
 
 func _physics_process(_delta: float) -> void:
 	# Bound the existing controller without changing its combat code.
-	siado.position = siado.position.clamp(ARENA.position + Vector2(24, 30), ARENA.end - Vector2(24, 16))
+	fighter.position = fighter.position.clamp(ARENA.position + Vector2(24, 30), ARENA.end - Vector2(24, 16))
 
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, 960, 540), Color(0.07, 0.09, 0.12))

@@ -1,0 +1,34 @@
+{
+  "attack": "vine_snare",
+  "approved_visual": "V17",
+  "consolidation": "19.3.18",
+  "entrypoint": "res://combat/vfx/elements/earth/vine_snare_premium.gd",
+  "assets": [
+    {
+      "path": "res://combat/vfx/elements/earth/vine_bark_atlas_v15.png",
+      "sha256": "4bb97b53074e8bedfec9450039a731e3aa931d0d8e7c30696d1d19fad3ec4bc6"
+    },
+    {
+      "path": "res://combat/vfx/elements/earth/vine_curl_v6.png",
+      "sha256": "858bca2c07c17ba284976347fdecedcbf0b817fc54cab9acb90479368d4da147"
+    },
+    {
+      "path": "res://combat/vfx/elements/earth/vine_coil_v6.png",
+      "sha256": "7b61bb37e694ddbfe07387ff199f731b13ff82250bc27b7d93721e4d2dc40946"
+    },
+    {
+      "path": "res://combat/vfx/elements/earth/vine_wrap_front_v15.png",
+      "sha256": "205ca671320bae7ddb092ad21f0a25222e603fc219b2e60bf92bcbfc40b5e740"
+    },
+    {
+      "path": "res://combat/vfx/elements/earth/vine_wrap_rear_v15.png",
+      "sha256": "88dd29c03c827823383ae87360fe5a3a6e468f7e9b8f578b7d37fec1a6828aae"
+    }
+  ],
+  "range": 250,
+  "radius": 50,
+  "zone_start": 0.35,
+  "zone_end": 2.35,
+  "capture_visual_seconds": 0.95,
+  "validation": "static only; Godot runtime pending"
+}

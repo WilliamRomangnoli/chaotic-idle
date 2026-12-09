@@ -14,5 +14,14 @@ func is_touch_device() -> bool:
 
 func _detect_touch() -> bool:
 	if OS.has_feature("web"):
-		return bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches"))
+		return bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches"))
 	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+
+var selected_deck: Dictionary = {}
+
+var matchmaking_mode: String = "public"
+var private_code: String = ""
+
+var training_bot := false
+
+var training_bot_difficulty := 1

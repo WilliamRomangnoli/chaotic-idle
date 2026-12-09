@@ -1,0 +1,76 @@
+{
+  "area": "packShop",
+  "largura": 384.0,
+  "altura": 352.0,
+  "escala_das_imagens": 2.0,
+  "chao": {
+    "imagem": "chao.png",
+    "x": 0.0,
+    "y": 0.0,
+    "largura": 384.0,
+    "altura": 352.0
+  },
+  "colisao": "colisao.png",
+  "pecas": [
+    {
+      "imagem": "peca_000.png",
+      "x": 140.0,
+      "y": 64.0,
+      "largura": 104.0,
+      "altura": 28.0,
+      "profundidade": 92.0,
+      "grupo": 0,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_001.png",
+      "x": 48.0,
+      "y": 64.0,
+      "largura": 80.0,
+      "altura": 44.0,
+      "profundidade": 108.0,
+      "grupo": 1,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_002.png",
+      "x": 256.0,
+      "y": 64.0,
+      "largura": 80.0,
+      "altura": 44.0,
+      "profundidade": 108.0,
+      "grupo": 2,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_003.png",
+      "x": 58.0,
+      "y": 150.0,
+      "largura": 66.0,
+      "altura": 84.0,
+      "profundidade": 234.0,
+      "grupo": 3,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_004.png",
+      "x": 260.0,
+      "y": 150.0,
+      "largura": 66.0,
+      "altura": 84.0,
+      "profundidade": 234.0,
+      "grupo": 4,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    }
+  ]
+}

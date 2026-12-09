@@ -1,0 +1,37 @@
+{
+  "cell": [
+    256,
+    256
+  ],
+  "columns": 8,
+  "rows": 2,
+  "frames": 16,
+  "anchor": [
+    128,
+    210
+  ],
+  "source": "unnamed(20261205-192157).webp",
+  "status": "reference extraction, not integrated",
+  "phases": {
+    "formation": [
+      0,
+      5
+    ],
+    "growth": [
+      6,
+      7
+    ],
+    "active": [
+      8,
+      11
+    ],
+    "collapse": [
+      12,
+      13
+    ],
+    "dissipation": [
+      14,
+      15
+    ]
+  }
+}

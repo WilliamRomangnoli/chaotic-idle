@@ -1,0 +1,414 @@
+[
+  {
+    "id": "test_visit_village",
+    "title": "Teste de visita",
+    "requires": [],
+    "objectives": [
+      {
+        "id": "visit",
+        "type": "visit",
+        "target": "human_village",
+        "count": 1
+      }
+    ],
+    "rewards": [],
+    "legacy": true
+  },
+  {
+    "id": "test_visit_lab",
+    "title": "Teste de pre-requisito",
+    "requires": [
+      "test_visit_village"
+    ],
+    "objectives": [
+      {
+        "id": "visit",
+        "type": "visit",
+        "target": "human_laboratory",
+        "count": 1
+      }
+    ],
+    "rewards": [],
+    "legacy": true
+  },
+  {
+    "id": "npc_intro_aurora",
+    "title": "Conhecendo Aurora",
+    "requires": [],
+    "giver": "vila-casa",
+    "turn_in": "vila-casa",
+    "offer": "Você pode visitar o Professor Ivo no laboratório e voltar para me contar?",
+    "active": "Procure o Professor Ivo no laboratório.",
+    "ready": "Que bom que encontrou o professor!",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "vila-lab",
+        "count": 1
+      }
+    ],
+    "rewards": [],
+    "legacy": true
+  },
+  {
+    "id": "npc_intro_school",
+    "title": "Conhecendo a escola",
+    "requires": [
+      "npc_intro_aurora"
+    ],
+    "giver": "vila-lab",
+    "turn_in": "vila-lab",
+    "offer": "Vá à escola, converse com Sansy e depois retorne aqui.",
+    "active": "Sansy está na escola.",
+    "ready": "Muito bem! Agora você conhece um dos alunos.",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "sansy",
+        "count": 1
+      }
+    ],
+    "rewards": [],
+    "legacy": true
+  },
+  {
+    "id": "story-mother",
+    "title": "Bom dia, mãe",
+    "giver": "vila-casa",
+    "turn_in": "vila-lab",
+    "offer": "Lançaram um jogo novo chamado Chaotic. Vá falar com o professor Ivo, ele tem algo para você.",
+    "active": "Procure Ivo no laboratório.",
+    "ready": "Sua mãe contou que eu tinha uma surpresa? Seja bem-vindo!",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "vila-lab",
+        "count": 1,
+        "description": "Conversar com Professor Ivo"
+      }
+    ],
+    "rewards": [],
+    "requires": []
+  },
+  {
+    "id": "story-professor",
+    "title": "O Primeiro Deck",
+    "giver": "vila-lab",
+    "turn_in": "vila-lab",
+    "offer": "Quero lhe apresentar Chaotic. Aceite este deck inicial OverWorld com Maxxor.",
+    "active": "Converse com Professor Ivo para receber seu deck.",
+    "ready": "Agora você tem seu primeiro deck!",
+    "objectives": [
+      {
+        "id": "starter",
+        "type": "starter_deck",
+        "target": "chosen",
+        "count": 1,
+        "description": "Receber deck inicial OverWorld"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "starter_deck",
+        "count": 1,
+        "mode": "external"
+      }
+    ],
+    "requires": [
+      "story-mother"
+    ]
+  },
+  {
+    "id": "story-school",
+    "title": "Hora da escola",
+    "giver": "vila-lab",
+    "turn_in": "sansy",
+    "offer": "Já está na hora de ir para a escola! Converse com os colegas.",
+    "active": "Conheça os colegas da escola.",
+    "ready": "Bem-vindo à escola!",
+    "objectives": [
+      {
+        "id": "visit",
+        "type": "visit",
+        "target": "human_school",
+        "count": 1,
+        "description": "Visitar a escola"
+      },
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "sansy",
+        "count": 1,
+        "description": "Conversar com Sansy"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-professor"
+    ]
+  },
+  {
+    "id": "story-code",
+    "title": "Conheça seu scanner",
+    "giver": "sansy",
+    "turn_in": "vila-lab",
+    "offer": "Abra o scanner para conhecer suas funções.",
+    "active": "Abra o scanner com K ou pelo botão na tela.",
+    "ready": "Agora você conhece o scanner!",
+    "objectives": [
+      {
+        "id": "code",
+        "type": "scanner_code",
+        "target": "obtained",
+        "count": 1,
+        "description": "Abrir o scanner"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-school"
+    ]
+  },
+  {
+    "id": "story-visit",
+    "title": "Onde está o professor?",
+    "giver": "sansy",
+    "turn_in": "vila-lab",
+    "offer": "Procure o professor.",
+    "active": "Por enquanto Ivo está no laboratório.",
+    "ready": "Quero que você derrote a colega mais forte da escola.",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "vila-lab",
+        "count": 1,
+        "description": "Encontrar Ivo"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-code"
+    ]
+  },
+  {
+    "id": "story-doretea",
+    "title": "Encontre Dorotéia",
+    "giver": "vila-lab",
+    "turn_in": "doroteia",
+    "offer": "Encontre Dorotéia na loja de cartas. Ela pode ajudar.",
+    "active": "A loja e os duelos de história ainda precisam ser integrados.",
+    "ready": "Agora derrote os três mais fortes.",
+    "objectives": [
+      {
+        "id": "win",
+        "type": "win_npc",
+        "target": "doroteia",
+        "count": 1,
+        "description": "Vencer Dorotéia"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-visit"
+    ]
+  },
+  {
+    "id": "story-rivals",
+    "title": "Os três mais fortes",
+    "giver": "doroteia",
+    "turn_in": "duelista-patio",
+    "offer": "Derrote Sansy, Gabriel e Leba.",
+    "active": "Vença os três rivais e a colega mais forte.",
+    "ready": "Foi uma ótima partida! Vá contar ao professor.",
+    "objectives": [
+      {
+        "id": "sansy",
+        "type": "win_npc",
+        "target": "sansy",
+        "count": 1,
+        "description": "Vencer Sansy"
+      },
+      {
+        "id": "gabriel",
+        "type": "win_npc",
+        "target": "gabriel",
+        "count": 1,
+        "description": "Vencer Gabriel"
+      },
+      {
+        "id": "leba",
+        "type": "win_npc",
+        "target": "leba",
+        "count": 1,
+        "description": "Vencer Leba"
+      },
+      {
+        "id": "duelista-patio",
+        "type": "win_npc",
+        "target": "duelista-patio",
+        "count": 1,
+        "description": "Vencer Nara"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-doretea"
+    ]
+  },
+  {
+    "id": "story-report",
+    "title": "Volte ao professor",
+    "giver": "duelista-patio",
+    "turn_in": "vila-lab",
+    "offer": "Conte ao professor como foram as batalhas.",
+    "active": "Volte ao laboratório.",
+    "ready": "Parabéns! A área da lagoa está aberta novamente.",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "vila-lab",
+        "count": 1,
+        "description": "Conversar com Ivo"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "free_pack",
+        "count": 1
+      }
+    ],
+    "requires": [
+      "story-rivals"
+    ]
+  },
+  {
+    "id": "story-lake",
+    "title": "A lagoa reabriu",
+    "giver": "vila-lab",
+    "turn_in": "arvore",
+    "offer": "Explore a passagem a oeste da floresta.",
+    "active": "A lagoa ainda precisa ser integrada.",
+    "ready": "Ei! Aqui dentro da árvore!",
+    "objectives": [
+      {
+        "id": "visit",
+        "type": "visit",
+        "target": "human_lake",
+        "count": 1,
+        "description": "Explorar a lagoa"
+      },
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "arvore",
+        "count": 1,
+        "description": "Encontrar a pessoa na árvore"
+      }
+    ],
+    "rewards": [],
+    "requires": [
+      "story-report"
+    ]
+  },
+  {
+    "id": "story-pack",
+    "title": "O pacote perdido",
+    "giver": "arvore",
+    "turn_in": "arvore",
+    "offer": "Perdi um pacote de cartas perto da lagoa. Pode trazê-lo?",
+    "active": "Procure entre as folhas.",
+    "ready": "Obrigado! Tome um pacote grátis!",
+    "objectives": [
+      {
+        "id": "pack",
+        "type": "collect",
+        "target": "lost-pack",
+        "count": 1,
+        "description": "Encontrar o pacote perdido"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "free_pack",
+        "count": 1
+      }
+    ],
+    "requires": [
+      "story-lake"
+    ]
+  },
+  {
+    "id": "story-mentor",
+    "title": "O Duelo de Honra do Mentor",
+    "giver": "vila-lab",
+    "turn_in": "vila-lab",
+    "offer": "Chegou a hora do Duelo de Honra do Mentor.",
+    "active": "Vença o duelo mestre e conclua o evento da floresta.",
+    "ready": "Você conquistou o título de Discípulo Consagrado.",
+    "objectives": [
+      {
+        "id": "forest",
+        "type": "story_event",
+        "target": "forest-event-complete",
+        "count": 1,
+        "description": "Concluir evento da floresta"
+      },
+      {
+        "id": "win",
+        "type": "win_npc",
+        "target": "mentor",
+        "count": 1,
+        "description": "Vencer o duelo mestre"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "free_pack",
+        "count": 1
+      },
+      {
+        "type": "title",
+        "id": "Discípulo Consagrado"
+      },
+      {
+        "type": "deckbox_skin",
+        "id": "mentor"
+      }
+    ],
+    "requires": [
+      "story-pack"
+    ]
+  },
+  {
+    "id": "hidden-notebook",
+    "title": "Entrega do caderno de regras",
+    "giver": "cidade-0",
+    "turn_in": "cidade-0",
+    "offer": "Leve um caderno de regras para Nara, no pátio da escola. Ao voltar, você recebe 40 moedas.",
+    "active": "Leve o caderno para Nara e volte para Teo.",
+    "ready": "Você entregou o caderno? Obrigado! A recompensa é de 40 moedas.",
+    "objectives": [
+      {
+        "id": "talk",
+        "type": "talk",
+        "target": "duelista-patio",
+        "count": 1,
+        "description": "Entregar o caderno a Nara"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "coins",
+        "count": 40
+      }
+    ],
+    "requires": [
+      "story-school"
+    ]
+  }
+]

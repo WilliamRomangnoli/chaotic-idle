@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://combat/vfx/elements/air/library/fearocity_rebuild/fearocity_premium_visual.gd" id="1"]
+[node name="FearocityPremiumPreview" type="Node2D"]
+[node name="Ground" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0,0,640,0,640,400,0,400)
+color = Color(0.29,0.32,0.22,1)
+[node name="Tornado" type="Node2D" parent="."]
+position = Vector2(320,280)
+script = ExtResource("1")

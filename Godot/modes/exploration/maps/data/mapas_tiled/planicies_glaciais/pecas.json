@@ -1,0 +1,1595 @@
+[
+{
+"nome": "paredao_meio_1",
+"x": 2526,
+"y": 970,
+"escala": 1.0,
+"espelho": false,
+"w": 1359,
+"h": 615
+},
+{
+"nome": "paredao_esquerda_1",
+"x": 1337,
+"y": 1010,
+"escala": 1.0,
+"espelho": false,
+"w": 1319,
+"h": 714
+},
+{
+"nome": "paredao_direita_1",
+"x": 3697,
+"y": 1010,
+"escala": 1.0,
+"espelho": false,
+"w": 1283,
+"h": 707
+},
+{
+"nome": "pinheiro_1",
+"x": 380,
+"y": 2611,
+"escala": 1.3,
+"espelho": false,
+"w": 186,
+"h": 297
+},
+{
+"nome": "cristal_5",
+"x": 825,
+"y": 2857,
+"escala": 0.9,
+"espelho": true,
+"w": 124,
+"h": 148
+},
+{
+"nome": "pinheiro_3",
+"x": 1344,
+"y": 2925,
+"escala": 1.3,
+"espelho": true,
+"w": 133,
+"h": 200
+},
+{
+"nome": "cristal_7",
+"x": 1884,
+"y": 2835,
+"escala": 0.9,
+"espelho": true,
+"w": 101,
+"h": 128
+},
+{
+"nome": "pinheiro_2",
+"x": 2309,
+"y": 2719,
+"escala": 1.3,
+"espelho": false,
+"w": 166,
+"h": 244
+},
+{
+"nome": "cristal_5",
+"x": 2758,
+"y": 2792,
+"escala": 0.9,
+"espelho": false,
+"w": 124,
+"h": 148
+},
+{
+"nome": "pinheiro_1",
+"x": 3363,
+"y": 3022,
+"escala": 1.3,
+"espelho": true,
+"w": 186,
+"h": 297
+},
+{
+"nome": "cristal_7",
+"x": 3797,
+"y": 2887,
+"escala": 0.9,
+"espelho": true,
+"w": 101,
+"h": 128
+},
+{
+"nome": "pinheiro_3",
+"x": 4242,
+"y": 2856,
+"escala": 1.3,
+"espelho": true,
+"w": 133,
+"h": 200
+},
+{
+"nome": "penhasco_bloco_1",
+"x": 169,
+"y": 963,
+"escala": 0.9,
+"espelho": false,
+"w": 286,
+"h": 337
+},
+{
+"nome": "cristal_2",
+"x": 186,
+"y": 778,
+"escala": 1.0,
+"espelho": false,
+"w": 201,
+"h": 219
+},
+{
+"nome": "penhasco_lado_2",
+"x": 135,
+"y": 1190,
+"escala": 0.9,
+"espelho": false,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 147,
+"y": 1424,
+"escala": 0.9,
+"espelho": false,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_4",
+"x": 209,
+"y": 1216,
+"escala": 1.3,
+"espelho": false,
+"w": 97,
+"h": 152
+},
+{
+"nome": "penhasco_bloco_4",
+"x": 164,
+"y": 1639,
+"escala": 0.9,
+"espelho": false,
+"w": 285,
+"h": 333
+},
+{
+"nome": "cristal_1",
+"x": 134,
+"y": 1470,
+"escala": 1.0,
+"espelho": true,
+"w": 215,
+"h": 253
+},
+{
+"nome": "penhasco_lado_5",
+"x": 139,
+"y": 1885,
+"escala": 0.9,
+"espelho": false,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 148,
+"y": 2110,
+"escala": 0.9,
+"espelho": false,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_3",
+"x": 202,
+"y": 1909,
+"escala": 1.3,
+"espelho": true,
+"w": 133,
+"h": 200
+},
+{
+"nome": "penhasco_bloco_7",
+"x": 163,
+"y": 2341,
+"escala": 0.9,
+"espelho": false,
+"w": 290,
+"h": 363
+},
+{
+"nome": "cristal_4",
+"x": 198,
+"y": 2143,
+"escala": 1.0,
+"espelho": true,
+"w": 170,
+"h": 184
+},
+{
+"nome": "penhasco_lado_2",
+"x": 135,
+"y": 2561,
+"escala": 0.9,
+"espelho": false,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 282,
+"y": 1641,
+"escala": 0.9,
+"espelho": false,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_2",
+"x": 328,
+"y": 1436,
+"escala": 1.3,
+"espelho": false,
+"w": 166,
+"h": 244
+},
+{
+"nome": "penhasco_bloco_2",
+"x": 309,
+"y": 1885,
+"escala": 0.9,
+"espelho": false,
+"w": 285,
+"h": 337
+},
+{
+"nome": "cristal_3",
+"x": 332,
+"y": 1708,
+"escala": 1.0,
+"espelho": true,
+"w": 193,
+"h": 236
+},
+{
+"nome": "penhasco_lado_5",
+"x": 298,
+"y": 2132,
+"escala": 0.9,
+"espelho": false,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 403,
+"y": 829,
+"escala": 0.9,
+"espelho": false,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_1",
+"x": 446,
+"y": 619,
+"escala": 1.3,
+"espelho": true,
+"w": 186,
+"h": 297
+},
+{
+"nome": "penhasco_bloco_5",
+"x": 418,
+"y": 1048,
+"escala": 0.9,
+"espelho": false,
+"w": 291,
+"h": 363
+},
+{
+"nome": "cristal_2",
+"x": 427,
+"y": 863,
+"escala": 1.0,
+"espelho": false,
+"w": 201,
+"h": 219
+},
+{
+"nome": "penhasco_lado_2",
+"x": 407,
+"y": 1293,
+"escala": 0.9,
+"espelho": false,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 380,
+"y": 1527,
+"escala": 0.9,
+"espelho": false,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_4",
+"x": 456,
+"y": 1336,
+"escala": 1.3,
+"espelho": true,
+"w": 97,
+"h": 152
+},
+{
+"nome": "penhasco_bloco_8",
+"x": 392,
+"y": 1777,
+"escala": 0.9,
+"espelho": false,
+"w": 292,
+"h": 362
+},
+{
+"nome": "cristal_1",
+"x": 374,
+"y": 1584,
+"escala": 1.0,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "penhasco_lado_5",
+"x": 654,
+"y": 705,
+"escala": 0.9,
+"espelho": false,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 623,
+"y": 941,
+"escala": 0.9,
+"espelho": false,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_3",
+"x": 647,
+"y": 749,
+"escala": 1.3,
+"espelho": true,
+"w": 133,
+"h": 200
+},
+{
+"nome": "penhasco_bloco_3",
+"x": 4885,
+"y": 951,
+"escala": 0.9,
+"espelho": true,
+"w": 284,
+"h": 333
+},
+{
+"nome": "cristal_4",
+"x": 4877,
+"y": 780,
+"escala": 1.0,
+"espelho": false,
+"w": 170,
+"h": 184
+},
+{
+"nome": "penhasco_lado_2",
+"x": 4852,
+"y": 1181,
+"escala": 0.9,
+"espelho": true,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 4863,
+"y": 1415,
+"escala": 0.9,
+"espelho": true,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_2",
+"x": 4893,
+"y": 1216,
+"escala": 1.3,
+"espelho": false,
+"w": 166,
+"h": 244
+},
+{
+"nome": "penhasco_bloco_6",
+"x": 4859,
+"y": 1662,
+"escala": 0.9,
+"espelho": true,
+"w": 309,
+"h": 343
+},
+{
+"nome": "cristal_3",
+"x": 4878,
+"y": 1464,
+"escala": 1.0,
+"espelho": true,
+"w": 193,
+"h": 236
+},
+{
+"nome": "penhasco_lado_5",
+"x": 4875,
+"y": 1875,
+"escala": 0.9,
+"espelho": true,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 4881,
+"y": 2095,
+"escala": 0.9,
+"espelho": true,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_1",
+"x": 4842,
+"y": 1909,
+"escala": 1.3,
+"espelho": false,
+"w": 186,
+"h": 297
+},
+{
+"nome": "penhasco_bloco_1",
+"x": 4846,
+"y": 2354,
+"escala": 0.9,
+"espelho": true,
+"w": 286,
+"h": 337
+},
+{
+"nome": "cristal_2",
+"x": 4824,
+"y": 2158,
+"escala": 1.0,
+"espelho": false,
+"w": 201,
+"h": 219
+},
+{
+"nome": "penhasco_lado_2",
+"x": 4878,
+"y": 2575,
+"escala": 0.9,
+"espelho": true,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 4740,
+"y": 1626,
+"escala": 0.9,
+"espelho": true,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_4",
+"x": 4725,
+"y": 1436,
+"escala": 1.3,
+"espelho": false,
+"w": 97,
+"h": 152
+},
+{
+"nome": "penhasco_bloco_4",
+"x": 4713,
+"y": 1900,
+"escala": 0.9,
+"espelho": true,
+"w": 285,
+"h": 333
+},
+{
+"nome": "cristal_1",
+"x": 4683,
+"y": 1710,
+"escala": 1.0,
+"espelho": true,
+"w": 215,
+"h": 253
+},
+{
+"nome": "penhasco_lado_5",
+"x": 4706,
+"y": 2134,
+"escala": 0.9,
+"espelho": true,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 4633,
+"y": 814,
+"escala": 0.9,
+"espelho": true,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_3",
+"x": 4593,
+"y": 619,
+"escala": 1.3,
+"espelho": false,
+"w": 133,
+"h": 200
+},
+{
+"nome": "penhasco_bloco_7",
+"x": 4626,
+"y": 1050,
+"escala": 0.9,
+"espelho": true,
+"w": 290,
+"h": 363
+},
+{
+"nome": "cristal_4",
+"x": 4615,
+"y": 863,
+"escala": 1.0,
+"espelho": false,
+"w": 170,
+"h": 184
+},
+{
+"nome": "penhasco_lado_2",
+"x": 4596,
+"y": 1310,
+"escala": 0.9,
+"espelho": true,
+"w": 426,
+"h": 376
+},
+{
+"nome": "penhasco_lado_3",
+"x": 4596,
+"y": 1538,
+"escala": 0.9,
+"espelho": true,
+"w": 322,
+"h": 364
+},
+{
+"nome": "pinheiro_2",
+"x": 4607,
+"y": 1336,
+"escala": 1.3,
+"espelho": false,
+"w": 166,
+"h": 244
+},
+{
+"nome": "penhasco_bloco_2",
+"x": 4621,
+"y": 1787,
+"escala": 0.9,
+"espelho": true,
+"w": 285,
+"h": 337
+},
+{
+"nome": "cristal_3",
+"x": 4664,
+"y": 1598,
+"escala": 1.0,
+"espelho": false,
+"w": 193,
+"h": 236
+},
+{
+"nome": "penhasco_lado_5",
+"x": 4392,
+"y": 686,
+"escala": 0.9,
+"espelho": true,
+"w": 422,
+"h": 361
+},
+{
+"nome": "penhasco_lado_6",
+"x": 4361,
+"y": 952,
+"escala": 0.9,
+"espelho": true,
+"w": 345,
+"h": 360
+},
+{
+"nome": "pinheiro_1",
+"x": 4420,
+"y": 749,
+"escala": 1.3,
+"espelho": true,
+"w": 186,
+"h": 297
+},
+{
+"nome": "cristal_1",
+"x": 1921,
+"y": 1040,
+"escala": 1.1,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "cristal_2",
+"x": 3130,
+"y": 1040,
+"escala": 1.1,
+"espelho": true,
+"w": 201,
+"h": 219
+},
+{
+"nome": "cristal_3",
+"x": 757,
+"y": 1020,
+"escala": 1.1,
+"espelho": false,
+"w": 193,
+"h": 236
+},
+{
+"nome": "cristal_4",
+"x": 1097,
+"y": 1030,
+"escala": 1.1,
+"espelho": true,
+"w": 170,
+"h": 184
+},
+{
+"nome": "cristal_1",
+"x": 2478,
+"y": 1060,
+"escala": 1.1,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "cristal_2",
+"x": 2768,
+"y": 1050,
+"escala": 1.1,
+"espelho": true,
+"w": 201,
+"h": 219
+},
+{
+"nome": "cristal_3",
+"x": 3918,
+"y": 1030,
+"escala": 1.25,
+"espelho": false,
+"w": 193,
+"h": 236
+},
+{
+"nome": "cristal_4",
+"x": 4258,
+"y": 1020,
+"escala": 1.25,
+"espelho": true,
+"w": 170,
+"h": 184
+},
+{
+"nome": "cristal_1",
+"x": 2508,
+"y": 1820,
+"escala": 1.25,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "cristal_2",
+"x": 2508,
+"y": 2350,
+"escala": 1.25,
+"espelho": true,
+"w": 201,
+"h": 219
+},
+{
+"nome": "cristal_3",
+"x": 2508,
+"y": 2950,
+"escala": 1.25,
+"espelho": false,
+"w": 193,
+"h": 236
+},
+{
+"nome": "cristal_4",
+"x": 560,
+"y": 1600,
+"escala": 1.25,
+"espelho": true,
+"w": 170,
+"h": 184
+},
+{
+"nome": "cristal_1",
+"x": 4456,
+"y": 1600,
+"escala": 1.25,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "cristal_2",
+"x": 700,
+"y": 2580,
+"escala": 1.25,
+"espelho": true,
+"w": 201,
+"h": 219
+},
+{
+"nome": "cristal_3",
+"x": 4316,
+"y": 2580,
+"escala": 1.25,
+"espelho": false,
+"w": 193,
+"h": 236
+},
+{
+"nome": "cristal_4",
+"x": 2400,
+"y": 1530,
+"escala": 1.25,
+"espelho": true,
+"w": 170,
+"h": 184
+},
+{
+"nome": "cristal_1",
+"x": 2620,
+"y": 1530,
+"escala": 1.25,
+"espelho": false,
+"w": 215,
+"h": 253
+},
+{
+"nome": "cristal_6",
+"x": 695,
+"y": 1256,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 127
+},
+{
+"nome": "cristal_7",
+"x": 1331,
+"y": 1461,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 128
+},
+{
+"nome": "cristal_5",
+"x": 2765,
+"y": 2386,
+"escala": 1.1,
+"espelho": false,
+"w": 124,
+"h": 148
+},
+{
+"nome": "cristal_6",
+"x": 2245,
+"y": 2093,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 127
+},
+{
+"nome": "cristal_7",
+"x": 972,
+"y": 2655,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 128
+},
+{
+"nome": "cristal_5",
+"x": 952,
+"y": 2221,
+"escala": 1.1,
+"espelho": true,
+"w": 124,
+"h": 148
+},
+{
+"nome": "cristal_6",
+"x": 4237,
+"y": 1842,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 127
+},
+{
+"nome": "cristal_7",
+"x": 481,
+"y": 2400,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 128
+},
+{
+"nome": "cristal_5",
+"x": 2606,
+"y": 1279,
+"escala": 1.1,
+"espelho": false,
+"w": 124,
+"h": 148
+},
+{
+"nome": "cristal_7",
+"x": 835,
+"y": 1832,
+"escala": 1.1,
+"espelho": false,
+"w": 101,
+"h": 128
+},
+{
+"nome": "cristal_5",
+"x": 803,
+"y": 1572,
+"escala": 1.1,
+"espelho": false,
+"w": 124,
+"h": 148
+},
+{
+"nome": "cristal_6",
+"x": 4403,
+"y": 2255,
+"escala": 1.1,
+"espelho": true,
+"w": 101,
+"h": 127
+},
+{
+"nome": "cristal_7",
+"x": 3432,
+"y": 2792,
+"escala": 1.1,
+"espelho": false,
+"w": 101,
+"h": 128
+},
+{
+"nome": "cristal_6",
+"x": 2002,
+"y": 1718,
+"escala": 1.1,
+"espelho": false,
+"w": 101,
+"h": 127
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 2846,
+"y": 1698,
+"escala": 1.2,
+"espelho": true,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 2996,
+"y": 2480,
+"escala": 1.2,
+"espelho": true,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 4489,
+"y": 2606,
+"escala": 1.2,
+"espelho": false,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 2116,
+"y": 2521,
+"escala": 1.2,
+"espelho": true,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_6",
+"x": 2655,
+"y": 2482,
+"escala": 1.2,
+"espelho": true,
+"w": 53,
+"h": 65
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 2592,
+"y": 1953,
+"escala": 1.2,
+"espelho": false,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 1054,
+"y": 1314,
+"escala": 1.2,
+"espelho": true,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 2734,
+"y": 2635,
+"escala": 1.2,
+"espelho": false,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 3907,
+"y": 2705,
+"escala": 1.2,
+"espelho": false,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 3687,
+"y": 1319,
+"escala": 1.2,
+"espelho": false,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_6",
+"x": 2494,
+"y": 2636,
+"escala": 1.2,
+"espelho": false,
+"w": 53,
+"h": 65
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 1976,
+"y": 1514,
+"escala": 1.2,
+"espelho": false,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 732,
+"y": 2703,
+"escala": 1.2,
+"espelho": false,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 3960,
+"y": 1549,
+"escala": 1.2,
+"espelho": true,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 3198,
+"y": 2744,
+"escala": 1.2,
+"espelho": false,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 4268,
+"y": 2181,
+"escala": 1.2,
+"espelho": false,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_6",
+"x": 4059,
+"y": 1871,
+"escala": 1.2,
+"espelho": true,
+"w": 53,
+"h": 65
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 2299,
+"y": 1889,
+"escala": 1.2,
+"espelho": false,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 4012,
+"y": 1398,
+"escala": 1.2,
+"espelho": true,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 2505,
+"y": 1356,
+"escala": 1.2,
+"espelho": false,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 4127,
+"y": 2155,
+"escala": 1.2,
+"espelho": false,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 2322,
+"y": 1373,
+"escala": 1.2,
+"espelho": true,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 3496,
+"y": 2912,
+"escala": 1.2,
+"espelho": true,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 810,
+"y": 1702,
+"escala": 1.2,
+"espelho": false,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 4201,
+"y": 1309,
+"escala": 1.2,
+"espelho": true,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 934,
+"y": 1545,
+"escala": 1.2,
+"espelho": false,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_6",
+"x": 3969,
+"y": 2147,
+"escala": 1.2,
+"espelho": true,
+"w": 53,
+"h": 65
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 1213,
+"y": 2808,
+"escala": 1.2,
+"espelho": false,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 4200,
+"y": 1179,
+"escala": 1.2,
+"espelho": true,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 4488,
+"y": 1721,
+"escala": 1.2,
+"espelho": false,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 393,
+"y": 2482,
+"escala": 1.2,
+"espelho": false,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 2272,
+"y": 2547,
+"escala": 1.2,
+"espelho": true,
+"w": 47,
+"h": 63
+},
+{
+"nome": "cristal_pequeno_1",
+"x": 2041,
+"y": 2045,
+"escala": 1.2,
+"espelho": false,
+"w": 41,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_2",
+"x": 4531,
+"y": 2179,
+"escala": 1.2,
+"espelho": true,
+"w": 78,
+"h": 97
+},
+{
+"nome": "cristal_pequeno_3",
+"x": 2353,
+"y": 1662,
+"escala": 1.2,
+"espelho": true,
+"w": 52,
+"h": 77
+},
+{
+"nome": "cristal_pequeno_4",
+"x": 625,
+"y": 1856,
+"escala": 1.2,
+"espelho": true,
+"w": 61,
+"h": 84
+},
+{
+"nome": "cristal_pequeno_5",
+"x": 2648,
+"y": 1823,
+"escala": 1.2,
+"espelho": true,
+"w": 47,
+"h": 63
+},
+{
+"nome": "pedra_gelo_2",
+"x": 3583,
+"y": 2710,
+"escala": 1.0,
+"espelho": false,
+"w": 110,
+"h": 116
+},
+{
+"nome": "pedra_gelo_3",
+"x": 2962,
+"y": 1124,
+"escala": 1.0,
+"espelho": false,
+"w": 118,
+"h": 108
+},
+{
+"nome": "pedra_gelo_5",
+"x": 1664,
+"y": 2822,
+"escala": 1.0,
+"espelho": false,
+"w": 118,
+"h": 110
+},
+{
+"nome": "pedra_gelo_6",
+"x": 4159,
+"y": 2511,
+"escala": 1.0,
+"espelho": false,
+"w": 98,
+"h": 110
+},
+{
+"nome": "pedra_gelo_7",
+"x": 2021,
+"y": 2723,
+"escala": 1.0,
+"espelho": true,
+"w": 116,
+"h": 94
+},
+{
+"nome": "pedra_gelo_8",
+"x": 886,
+"y": 1307,
+"escala": 1.0,
+"espelho": false,
+"w": 104,
+"h": 107
+},
+{
+"nome": "pedra_gelo_1",
+"x": 2282,
+"y": 1214,
+"escala": 1.0,
+"espelho": true,
+"w": 102,
+"h": 105
+},
+{
+"nome": "pedra_gelo_2",
+"x": 2959,
+"y": 2756,
+"escala": 1.0,
+"espelho": true,
+"w": 110,
+"h": 116
+},
+{
+"nome": "pedra_gelo_4",
+"x": 685,
+"y": 2053,
+"escala": 1.0,
+"espelho": true,
+"w": 113,
+"h": 113
+},
+{
+"nome": "pedra_gelo_5",
+"x": 2269,
+"y": 2332,
+"escala": 1.0,
+"espelho": true,
+"w": 118,
+"h": 110
+},
+{
+"nome": "pedra_gelo_6",
+"x": 3774,
+"y": 1163,
+"escala": 1.0,
+"espelho": false,
+"w": 98,
+"h": 110
+},
+{
+"nome": "pedra_gelo_7",
+"x": 1866,
+"y": 2616,
+"escala": 1.0,
+"espelho": true,
+"w": 116,
+"h": 94
+},
+{
+"nome": "pedra_gelo_8",
+"x": 1161,
+"y": 1610,
+"escala": 1.0,
+"espelho": true,
+"w": 104,
+"h": 107
+},
+{
+"nome": "pedra_gelo_1",
+"x": 2886,
+"y": 2181,
+"escala": 1.0,
+"espelho": true,
+"w": 102,
+"h": 105
+},
+{
+"nome": "pedra_gelo_2",
+"x": 4398,
+"y": 1441,
+"escala": 1.0,
+"espelho": false,
+"w": 110,
+"h": 116
+},
+{
+"nome": "pedra_gelo_3",
+"x": 2940,
+"y": 2017,
+"escala": 1.0,
+"espelho": true,
+"w": 118,
+"h": 108
+},
+{
+"nome": "monte_neve_2",
+"x": 1233,
+"y": 1201,
+"escala": 1.2,
+"espelho": true,
+"w": 129,
+"h": 79
+},
+{
+"nome": "monte_neve_3",
+"x": 1110,
+"y": 2049,
+"escala": 1.2,
+"espelho": true,
+"w": 116,
+"h": 69
+},
+{
+"nome": "monte_neve_4",
+"x": 2561,
+"y": 2207,
+"escala": 1.2,
+"espelho": true,
+"w": 98,
+"h": 59
+},
+{
+"nome": "monte_neve_1",
+"x": 1145,
+"y": 2693,
+"escala": 1.2,
+"espelho": true,
+"w": 127,
+"h": 76
+},
+{
+"nome": "monte_neve_2",
+"x": 1481,
+"y": 2814,
+"escala": 1.2,
+"espelho": true,
+"w": 129,
+"h": 79
+},
+{
+"nome": "monte_neve_3",
+"x": 4314,
+"y": 1971,
+"escala": 1.2,
+"espelho": false,
+"w": 116,
+"h": 69
+},
+{
+"nome": "monte_neve_4",
+"x": 541,
+"y": 1993,
+"escala": 1.2,
+"espelho": false,
+"w": 98,
+"h": 59
+},
+{
+"nome": "monte_neve_1",
+"x": 1369,
+"y": 2696,
+"escala": 1.2,
+"espelho": true,
+"w": 127,
+"h": 76
+},
+{
+"nome": "monte_neve_2",
+"x": 744,
+"y": 2400,
+"escala": 1.2,
+"espelho": true,
+"w": 129,
+"h": 79
+},
+{
+"nome": "monte_neve_3",
+"x": 2908,
+"y": 2598,
+"escala": 1.2,
+"espelho": true,
+"w": 116,
+"h": 69
+},
+{
+"nome": "monte_neve_4",
+"x": 4426,
+"y": 1188,
+"escala": 1.2,
+"espelho": true,
+"w": 98,
+"h": 59
+},
+{
+"nome": "monte_neve_1",
+"x": 4340,
+"y": 2720,
+"escala": 1.2,
+"espelho": false,
+"w": 127,
+"h": 76
+},
+{
+"nome": "monte_neve_2",
+"x": 4448,
+"y": 1895,
+"escala": 1.2,
+"espelho": false,
+"w": 129,
+"h": 79
+},
+{
+"nome": "monte_neve_3",
+"x": 2206,
+"y": 1730,
+"escala": 1.2,
+"espelho": false,
+"w": 116,
+"h": 69
+},
+{
+"nome": "monte_neve_4",
+"x": 2189,
+"y": 1506,
+"escala": 1.2,
+"espelho": false,
+"w": 98,
+"h": 59
+},
+{
+"nome": "monte_neve_1",
+"x": 2771,
+"y": 1559,
+"escala": 1.2,
+"espelho": false,
+"w": 127,
+"h": 76
+},
+{
+"nome": "monte_neve_2",
+"x": 878,
+"y": 1148,
+"escala": 1.2,
+"espelho": true,
+"w": 129,
+"h": 79
+},
+{
+"nome": "monte_neve_3",
+"x": 4409,
+"y": 2100,
+"escala": 1.2,
+"espelho": false,
+"w": 116,
+"h": 69
+},
+{
+"nome": "monte_neve_4",
+"x": 3843,
+"y": 1415,
+"escala": 1.2,
+"espelho": false,
+"w": 98,
+"h": 59
+},
+{
+"nome": "monte_neve_1",
+"x": 4555,
+"y": 2327,
+"escala": 1.2,
+"espelho": true,
+"w": 127,
+"h": 76
+},
+{
+"nome": "monte_neve_2",
+"x": 733,
+"y": 2212,
+"escala": 1.2,
+"espelho": false,
+"w": 129,
+"h": 79
+}
+]

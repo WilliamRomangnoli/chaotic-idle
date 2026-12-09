@@ -61,15 +61,15 @@ func _build_ui() -> void:
 
     var options := VBoxContainer.new()
     options.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    options.add_theme_constant_override("separation", 12)
+    options.add_theme_constant_override("separation", 8)
     root.add_child(options)
 
+    _add_option(options, "EXPLORAR O MUNDO", "VIAJE POR PERIM", "◈", Color(0.25, 0.85, 0.48), true, _open_exploration)
     _add_option(options, "MODO BATALHA 1 V 1", "LUTA RÁPIDA E CAÓTICA", "⚔", Color(0.95, 0.22, 0.10), true, _open_pvp)
-    _add_option(options, "TESTE DE VOO", "TESTE DE SISTEMA DE VOO", "✦", Color(0.05, 0.72, 0.91), false, _show_unavailable)
-    _add_option(options, "TESTE DE PERSONAGEM SOLO", "VALORIZAÇÃO DE HERÓI", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
+    _add_option(options, "TREINAMENTO COM DECKS", "TESTE SUAS CARTAS CONTRA O DUMMY", "◇", Color(0.78, 0.20, 0.92), true, _open_solo)
 
     status_label = Label.new()
-    status_label.text = "A/ENTER  SELECIONAR     B/ESC  VOLTAR"
+    status_label.text = "A/ENTER SELECIONAR | B/ESC VOLTAR | F6 LAB TIBIA"
     status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status_label.add_theme_font_size_override("font_size", 12)
     status_label.add_theme_color_override("font_color", Color(0.65, 0.79, 0.85))
@@ -77,7 +77,7 @@ func _build_ui() -> void:
 
 func _add_option(parent: VBoxContainer, title_text: String, subtitle_text: String, symbol: String, accent: Color, enabled: bool, callback: Callable) -> void:
     var button := Button.new()
-    button.custom_minimum_size = Vector2(0, 104)
+    button.custom_minimum_size = Vector2(0, 78)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.disabled = not enabled
@@ -131,7 +131,7 @@ func _add_option(parent: VBoxContainer, title_text: String, subtitle_text: Strin
     parent.add_child(button)
 
 func _open_solo() -> void:
-    get_tree().change_scene_to_file("res://ui/menus/solo_selection.tscn")
+    get_tree().change_scene_to_file("res://ui/menus/deck_training_selection.tscn")
 
 func _open_pvp() -> void:
     get_tree().change_scene_to_file(PVP_SCENE)
@@ -162,3 +162,13 @@ func _option_style(bg: Color, border: Color, border_size: int) -> StyleBoxFlat:
     style.content_margin_top = 12
     style.content_margin_bottom = 12
     return style
+
+func _open_deck() -> void:
+    get_tree().change_scene_to_file("res://ui/menus/deck_builder.tscn")
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
+        get_tree().change_scene_to_file("res://world/visual/tibia_lab.tscn")
+
+func _open_exploration() -> void:
+    get_tree().change_scene_to_file("res://modes/exploration/scenes/exploration.tscn")

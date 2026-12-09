@@ -1,0 +1,1438 @@
+[
+  {
+    "id": "loja-mila",
+    "nome": "Mila",
+    "area": "village",
+    "posicao": [
+      236.0,
+      164.0
+    ],
+    "direcao": 0,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Bem-vindo à Lazard Pack! Eu sou Mila, a vendedora de pacotes.",
+      "Cada pacote tem de 5 a 7 cartas. Você pode comprar 1 por 50 moedas ou 10 por 100 moedas. Quer ver os pacotes?"
+    ],
+    "map": "human_village",
+    "frames": [
+      [
+        "morador_040.png",
+        "",
+        ""
+      ],
+      [
+        "morador_041.png",
+        "",
+        ""
+      ],
+      [
+        "morador_042.png",
+        "",
+        ""
+      ],
+      [
+        "morador_043.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "vila-casa",
+    "nome": "Lia",
+    "area": "village",
+    "posicao": [
+      524.0,
+      148.0
+    ],
+    "direcao": 0,
+    "paleta": 0,
+    "cartas": false,
+    "duelista": false,
+    "casa": "vila-casa",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_village",
+    "frames": [
+      [
+        "morador_048.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_052.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_056.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_060.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "vila-lab",
+    "nome": "Professor Ivo",
+    "area": "laboratory",
+    "posicao": [
+      190.0,
+      252.0
+    ],
+    "direcao": 0,
+    "paleta": 1,
+    "cartas": false,
+    "duelista": false,
+    "casa": "vila-laboratorio",
+    "falas": [
+      "Bem-vindo ao laboratório! Estou estudando criaturas, equipamentos e Mugics de Chaotic.",
+      "Fique à vontade para conhecer as bancadas e os scanners."
+    ],
+    "map": "human_laboratory",
+    "frames": [
+      [
+        "morador_068.png",
+        "",
+        ""
+      ],
+      [
+        "morador_069.png",
+        "",
+        ""
+      ],
+      [
+        "morador_070.png",
+        "",
+        ""
+      ],
+      [
+        "morador_071.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "sansy",
+    "nome": "Sansy",
+    "area": "school",
+    "posicao": [
+      293.0,
+      374.0
+    ],
+    "direcao": 2,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-0-0-1",
+    "nome": "Aluno 2",
+    "area": "school",
+    "posicao": [
+      347.0,
+      374.0
+    ],
+    "direcao": 1,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-0-1-0",
+    "nome": "Aluno 3",
+    "area": "school",
+    "posicao": [
+      773.0,
+      374.0
+    ],
+    "direcao": 2,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-0-1-1",
+    "nome": "Aluno 4",
+    "area": "school",
+    "posicao": [
+      827.0,
+      374.0
+    ],
+    "direcao": 1,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "gabriel",
+    "nome": "Gabriel",
+    "area": "school",
+    "posicao": [
+      293.0,
+      440.0
+    ],
+    "direcao": 2,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-1-0-1",
+    "nome": "Aluno 6",
+    "area": "school",
+    "posicao": [
+      347.0,
+      440.0
+    ],
+    "direcao": 1,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-1-1-0",
+    "nome": "Aluno 7",
+    "area": "school",
+    "posicao": [
+      773.0,
+      440.0
+    ],
+    "direcao": 2,
+    "paleta": 2,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_016.png",
+        "morador_001.png",
+        "morador_002.png"
+      ],
+      [
+        "morador_017.png",
+        "morador_005.png",
+        "morador_006.png"
+      ],
+      [
+        "morador_018.png",
+        "morador_009.png",
+        "morador_010.png"
+      ],
+      [
+        "morador_019.png",
+        "morador_013.png",
+        "morador_014.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-1-1-1",
+    "nome": "Aluno 8",
+    "area": "school",
+    "posicao": [
+      827.0,
+      440.0
+    ],
+    "direcao": 1,
+    "paleta": 2,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_016.png",
+        "morador_001.png",
+        "morador_002.png"
+      ],
+      [
+        "morador_017.png",
+        "morador_005.png",
+        "morador_006.png"
+      ],
+      [
+        "morador_018.png",
+        "morador_009.png",
+        "morador_010.png"
+      ],
+      [
+        "morador_019.png",
+        "morador_013.png",
+        "morador_014.png"
+      ]
+    ]
+  },
+  {
+    "id": "leba",
+    "nome": "Leba",
+    "area": "school",
+    "posicao": [
+      293.0,
+      522.0
+    ],
+    "direcao": 2,
+    "paleta": 2,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_016.png",
+        "morador_001.png",
+        "morador_002.png"
+      ],
+      [
+        "morador_017.png",
+        "morador_005.png",
+        "morador_006.png"
+      ],
+      [
+        "morador_018.png",
+        "morador_009.png",
+        "morador_010.png"
+      ],
+      [
+        "morador_019.png",
+        "morador_013.png",
+        "morador_014.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-2-0-1",
+    "nome": "Aluno 10",
+    "area": "school",
+    "posicao": [
+      347.0,
+      522.0
+    ],
+    "direcao": 1,
+    "paleta": 2,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_016.png",
+        "morador_001.png",
+        "morador_002.png"
+      ],
+      [
+        "morador_017.png",
+        "morador_005.png",
+        "morador_006.png"
+      ],
+      [
+        "morador_018.png",
+        "morador_009.png",
+        "morador_010.png"
+      ],
+      [
+        "morador_019.png",
+        "morador_013.png",
+        "morador_014.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-2-1-0",
+    "nome": "Aluno 11",
+    "area": "school",
+    "posicao": [
+      773.0,
+      522.0
+    ],
+    "direcao": 2,
+    "paleta": 3,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_036.png",
+        "morador_021.png",
+        "morador_022.png"
+      ],
+      [
+        "morador_037.png",
+        "morador_025.png",
+        "morador_026.png"
+      ],
+      [
+        "morador_038.png",
+        "morador_029.png",
+        "morador_030.png"
+      ],
+      [
+        "morador_039.png",
+        "morador_033.png",
+        "morador_034.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-2-1-1",
+    "nome": "Aluno 12",
+    "area": "school",
+    "posicao": [
+      827.0,
+      522.0
+    ],
+    "direcao": 1,
+    "paleta": 3,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_036.png",
+        "morador_021.png",
+        "morador_022.png"
+      ],
+      [
+        "morador_037.png",
+        "morador_025.png",
+        "morador_026.png"
+      ],
+      [
+        "morador_038.png",
+        "morador_029.png",
+        "morador_030.png"
+      ],
+      [
+        "morador_039.png",
+        "morador_033.png",
+        "morador_034.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-3-0-0",
+    "nome": "Aluno 13",
+    "area": "school",
+    "posicao": [
+      293.0,
+      604.0
+    ],
+    "direcao": 2,
+    "paleta": 3,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_036.png",
+        "morador_021.png",
+        "morador_022.png"
+      ],
+      [
+        "morador_037.png",
+        "morador_025.png",
+        "morador_026.png"
+      ],
+      [
+        "morador_038.png",
+        "morador_029.png",
+        "morador_030.png"
+      ],
+      [
+        "morador_039.png",
+        "morador_033.png",
+        "morador_034.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-3-0-1",
+    "nome": "Aluno 14",
+    "area": "school",
+    "posicao": [
+      347.0,
+      604.0
+    ],
+    "direcao": 1,
+    "paleta": 3,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_036.png",
+        "morador_021.png",
+        "morador_022.png"
+      ],
+      [
+        "morador_037.png",
+        "morador_025.png",
+        "morador_026.png"
+      ],
+      [
+        "morador_038.png",
+        "morador_029.png",
+        "morador_030.png"
+      ],
+      [
+        "morador_039.png",
+        "morador_033.png",
+        "morador_034.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-3-1-0",
+    "nome": "Aluno 15",
+    "area": "school",
+    "posicao": [
+      773.0,
+      604.0
+    ],
+    "direcao": 2,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-3-1-1",
+    "nome": "Aluno 16",
+    "area": "school",
+    "posicao": [
+      827.0,
+      604.0
+    ],
+    "direcao": 1,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-4-0-0",
+    "nome": "Aluno 17",
+    "area": "school",
+    "posicao": [
+      293.0,
+      784.0
+    ],
+    "direcao": 2,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-4-0-1",
+    "nome": "Aluno 18",
+    "area": "school",
+    "posicao": [
+      347.0,
+      784.0
+    ],
+    "direcao": 1,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_064.png",
+        "morador_049.png",
+        "morador_050.png"
+      ],
+      [
+        "morador_065.png",
+        "morador_053.png",
+        "morador_054.png"
+      ],
+      [
+        "morador_066.png",
+        "morador_057.png",
+        "morador_058.png"
+      ],
+      [
+        "morador_067.png",
+        "morador_061.png",
+        "morador_062.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-4-1-0",
+    "nome": "Aluno 19",
+    "area": "school",
+    "posicao": [
+      773.0,
+      784.0
+    ],
+    "direcao": 2,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "aluno-4-1-1",
+    "nome": "Aluno 20",
+    "area": "school",
+    "posicao": [
+      827.0,
+      784.0
+    ],
+    "direcao": 1,
+    "paleta": 1,
+    "cartas": true,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Estamos treinando Chaotic TCG. Cada ataque tem suas próprias condições.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_088.png",
+        "morador_073.png",
+        "morador_074.png"
+      ],
+      [
+        "morador_089.png",
+        "morador_077.png",
+        "morador_078.png"
+      ],
+      [
+        "morador_090.png",
+        "morador_081.png",
+        "morador_082.png"
+      ],
+      [
+        "morador_091.png",
+        "morador_085.png",
+        "morador_086.png"
+      ]
+    ]
+  },
+  {
+    "id": "duelista-patio",
+    "nome": "Nara",
+    "area": "school",
+    "posicao": [
+      400.0,
+      640.0
+    ],
+    "direcao": 1,
+    "paleta": 3,
+    "cartas": true,
+    "duelista": true,
+    "casa": null,
+    "falas": [
+      "Sou Nara. Que tal uma partida de Chaotic? Quero conhecer sua estratégia.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_school",
+    "frames": [
+      [
+        "morador_128.png",
+        "morador_113.png",
+        "morador_114.png"
+      ],
+      [
+        "morador_129.png",
+        "morador_117.png",
+        "morador_118.png"
+      ],
+      [
+        "morador_130.png",
+        "morador_121.png",
+        "morador_122.png"
+      ],
+      [
+        "morador_131.png",
+        "morador_125.png",
+        "morador_126.png"
+      ]
+    ]
+  },
+  {
+    "id": "bosque-oculto-1",
+    "nome": "Personagem oculto 1",
+    "area": "westernGrove",
+    "posicao": [
+      456.0,
+      148.0
+    ],
+    "direcao": 0,
+    "paleta": 2,
+    "cartas": false,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_grove",
+    "frames": [
+      [
+        "morador_000.png",
+        "",
+        ""
+      ],
+      [
+        "morador_004.png",
+        "",
+        ""
+      ],
+      [
+        "morador_008.png",
+        "",
+        ""
+      ],
+      [
+        "morador_012.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "bosque-oculto-2",
+    "nome": "Personagem oculto 2",
+    "area": "westernGrove",
+    "posicao": [
+      165.0,
+      372.0
+    ],
+    "direcao": 0,
+    "paleta": 3,
+    "cartas": false,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_grove",
+    "frames": [
+      [
+        "morador_020.png",
+        "",
+        ""
+      ],
+      [
+        "morador_024.png",
+        "",
+        ""
+      ],
+      [
+        "morador_028.png",
+        "",
+        ""
+      ],
+      [
+        "morador_032.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "mae",
+    "nome": "Mãe",
+    "area": "livingRoom",
+    "posicao": [
+      158.0,
+      142.0
+    ],
+    "direcao": 0,
+    "paleta": 3,
+    "cartas": false,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Bom dia! Você dormiu bem?",
+      "O professor Ivo pediu para conversar com você. Vá ao laboratório aqui na vila.",
+      "Ele deve estar cuidando das pesquisas. Aproveite para conhecer o lugar!"
+    ],
+    "map": "human_home",
+    "frames": [
+      [
+        "morador_020.png",
+        "",
+        ""
+      ],
+      [
+        "morador_024.png",
+        "",
+        ""
+      ],
+      [
+        "morador_028.png",
+        "",
+        ""
+      ],
+      [
+        "morador_032.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-0",
+    "nome": "Teo",
+    "area": "city",
+    "posicao": [
+      120.11039558417663,
+      396.2572614107884
+    ],
+    "direcao": 0,
+    "paleta": 0,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-0",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_048.png",
+        "",
+        ""
+      ],
+      [
+        "morador_052.png",
+        "",
+        ""
+      ],
+      [
+        "morador_056.png",
+        "",
+        ""
+      ],
+      [
+        "morador_060.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-1",
+    "nome": "Bia",
+    "area": "city",
+    "posicao": [
+      646.4765409383624,
+      396.2572614107884
+    ],
+    "direcao": 0,
+    "paleta": 1,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-1",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_068.png",
+        "",
+        ""
+      ],
+      [
+        "morador_069.png",
+        "",
+        ""
+      ],
+      [
+        "morador_070.png",
+        "",
+        ""
+      ],
+      [
+        "morador_071.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-2",
+    "nome": "Rui",
+    "area": "city",
+    "posicao": [
+      122.93652253909843,
+      593.2365145228216
+    ],
+    "direcao": 0,
+    "paleta": 2,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-2",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_000.png",
+        "",
+        ""
+      ],
+      [
+        "morador_004.png",
+        "",
+        ""
+      ],
+      [
+        "morador_008.png",
+        "",
+        ""
+      ],
+      [
+        "morador_012.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-3",
+    "nome": "Gabi",
+    "area": "city",
+    "posicao": [
+      647.1830726770929,
+      593.2365145228216
+    ],
+    "direcao": 0,
+    "paleta": 3,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-3",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_020.png",
+        "",
+        ""
+      ],
+      [
+        "morador_024.png",
+        "",
+        ""
+      ],
+      [
+        "morador_028.png",
+        "",
+        ""
+      ],
+      [
+        "morador_032.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-4",
+    "nome": "Davi",
+    "area": "city",
+    "posicao": [
+      122.93652253909843,
+      981.4854771784233
+    ],
+    "direcao": 0,
+    "paleta": 0,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-4",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_048.png",
+        "",
+        ""
+      ],
+      [
+        "morador_052.png",
+        "",
+        ""
+      ],
+      [
+        "morador_056.png",
+        "",
+        ""
+      ],
+      [
+        "morador_060.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cidade-5",
+    "nome": "Nina",
+    "area": "city",
+    "posicao": [
+      650.3624655013799,
+      981.4854771784233
+    ],
+    "direcao": 0,
+    "paleta": 1,
+    "cartas": false,
+    "duelista": false,
+    "casa": "cidade-5",
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_city",
+    "frames": [
+      [
+        "morador_068.png",
+        "",
+        ""
+      ],
+      [
+        "morador_069.png",
+        "",
+        ""
+      ],
+      [
+        "morador_070.png",
+        "",
+        ""
+      ],
+      [
+        "morador_071.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "doroteia",
+    "nome": "Dorotéia",
+    "area": "packShop",
+    "posicao": [
+      228.0,
+      224.0
+    ],
+    "direcao": 0,
+    "paleta": 0,
+    "cartas": true,
+    "duelista": true,
+    "casa": null,
+    "falas": [
+      "Sou Nara. Que tal uma partida de Chaotic? Quero conhecer sua estratégia.",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_shop",
+    "frames": [
+      [
+        "morador_048.png",
+        "",
+        ""
+      ],
+      [
+        "morador_052.png",
+        "",
+        ""
+      ],
+      [
+        "morador_056.png",
+        "",
+        ""
+      ],
+      [
+        "morador_060.png",
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "arvore",
+    "nome": "Voz na árvore",
+    "area": "route",
+    "posicao": [
+      480.0,
+      1318.0
+    ],
+    "direcao": 0,
+    "paleta": 0,
+    "cartas": false,
+    "duelista": false,
+    "casa": null,
+    "falas": [
+      "Bom dia! Está passeando pela vila?",
+      "Uma boa estratégia começa conhecendo as suas cartas."
+    ],
+    "map": "human_route",
+    "frames": [
+      [
+        "morador_048.png",
+        "",
+        ""
+      ],
+      [
+        "morador_052.png",
+        "",
+        ""
+      ],
+      [
+        "morador_056.png",
+        "",
+        ""
+      ],
+      [
+        "morador_060.png",
+        "",
+        ""
+      ]
+    ]
+  }
+]

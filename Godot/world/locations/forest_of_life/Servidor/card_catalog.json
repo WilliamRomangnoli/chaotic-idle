@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "creature_ids": {
+    "11": "MAXXOR",
+    "12": "FRAFDO",
+    "16": "CHAOR",
+    "18": "MUDEENU",
+    "19": "ODU_BATHAX"
+  },
+  "creature_stats": {
+    "odu_bathax": {
+      "name": "ODU-BATHAX",
+      "tribe": "Danian Warrior",
+      "energy": 100,
+      "courage": 55,
+      "power": 60,
+      "wisdom": 50,
+      "speed": 40,
+      "mugic": 1,
+      "elements": [
+        "earth"
+      ]
+    },
+    "mudeenu": {
+      "name": "PRINCE MUDEENU",
+      "tribe": "Mipedian Royal",
+      "energy": 100,
+      "courage": 55,
+      "power": 35,
+      "wisdom": 70,
+      "speed": 30,
+      "mugic": 1,
+      "elements": []
+    },
+    "chaor": {
+      "name": "CHAOR",
+      "tribe": "UnderWorld Conqueror Warrior",
+      "energy": 100,
+      "courage": 100,
+      "power": 85,
+      "wisdom": 60,
+      "speed": 65,
+      "mugic": 3,
+      "elements": [
+        "fire"
+      ]
+    },
+    "maxxor": {
+      "name": "MAXXOR",
+      "tribe": "OverWorld Hero",
+      "energy": 65,
+      "courage": 110,
+      "power": 75,
+      "wisdom": 90,
+      "speed": 60,
+      "mugic": 2,
+      "elements": [
+        "fire",
+        "earth"
+      ]
+    },
+    "frafdo": {
+      "name": "FRAFDO",
+      "tribe": "OverWorld Guardian",
+      "energy": 35,
+      "courage": 80,
+      "power": 75,
+      "wisdom": 45,
+      "speed": 85,
+      "mugic": 0,
+      "elements": []
+    }
+  },
+  "gear_ids": {
+    "13": "viledriver",
+    "20": "aqua_shield",
+    "21": "cyclance",
+    "22": "diamond_of_vlaric",
+    "23": "dragon_pulse",
+    "24": "elixir_of_tenacity",
+    "25": "whepcrack",
+    "26": "gauntlets_of_might",
+    "27": "liquilizer",
+    "28": "mipedian_cactus",
+    "29": "mowercycle",
+    "30": "mugicians_lyre",
+    "31": "vlaric_shard",
+    "32": "torwegg",
+    "33": "nexus_fuse",
+    "34": "phobia_mask",
+    "35": "riverland_star",
+    "36": "prism_of_vacuity",
+    "37": "pyroblaster",
+    "38": "ring_of_naarin",
+    "39": "staff_of_wisdom",
+    "40": "stone_mail",
+    "41": "talisman_of_the_mandiblor",
+    "42": "torrent_krinth",
+    "43": "orb_of_foresight"
+  },
+  "mugics": {
+    "song_of_resurgence": {
+      "card_id": 14,
+      "name": "Song of Resurgence",
+      "tribe": "overworld",
+      "cost": 1,
+      "effect": "heal",
+      "amount": 20.0,
+      "target": "self",
+      "icon": "res://ui/hud/skill_icons/song_of_resurgence.png"
+    },
+    "canon_of_casualty": {
+      "card_id": 17,
+      "name": "Canon of Casualty",
+      "tribe": "underworld",
+      "cost": 1,
+      "effect": "damage",
+      "amount": 20.0,
+      "target": "enemy",
+      "icon": "res://ui/hud/skill_icons/canon_of_casualty.png"
+    }
+  },
+  "deck_rules": {
+    "1": [
+      1,
+      10,
+      1,
+      1,
+      10
+    ],
+    "3": [
+      3,
+      20,
+      3,
+      5,
+      20
+    ],
+    "6": [
+      6,
+      20,
+      6,
+      10,
+      20
+    ]
+  },
+  "locations": [
+    15,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+  ],
+  "creature_visuals": {
+    "MAXXOR": {
+      "script": "res://creatures/shared/combat_creature.gd",
+      "portrait": "res://creatures/maxxor/maxxor_sheet.png",
+      "region": [
+        64,
+        8,
+        64,
+        68
+      ]
+    },
+    "FRAFDO": {
+      "script": "res://creatures/frafdo/frafdo.gd",
+      "portrait": "res://creatures/frafdo/frafdo_sheet.png",
+      "region": [
+        0,
+        512,
+        192,
+        128
+      ]
+    },
+    "CHAOR": {
+      "script": "res://creatures/chaor/chaor.gd",
+      "portrait": "res://creatures/chaor/chaor_sheet.png",
+      "region": [
+        57,
+        5,
+        78,
+        78
+      ]
+    },
+    "MUDEENU": {
+      "script": "res://creatures/mudeenu/mudeenu.gd",
+      "portrait": "res://creatures/mudeenu/mudeenu_sheet.png",
+      "region": [
+        96,
+        10,
+        64,
+        64
+      ]
+    },
+    "ODU_BATHAX": {
+      "script": "res://creatures/odu_bathax/odu_bathax.gd",
+      "portrait": "res://creatures/odu_bathax/odu_bathax_sheet.png",
+      "region": [
+        62,
+        10,
+        78,
+        78
+      ]
+    }
+  },
+  "location_maps": {
+    "15": {
+      "key": "cordac_falls",
+      "name": "Cordac Falls",
+      "script": "res://world/locations/cordac_rebuild/map.gd",
+      "minimap": "res://world/locations/modular/minimap.png",
+      "card_art": "res://ui/menus/deck_cards/cordac_falls.png",
+      "mask": "cordac_walkable.bin",
+      "size": [
+        8192,
+        8192
+      ],
+      "mask_size": [
+        1600,
+        1600
+      ],
+      "spawns": [
+        [
+          3856,
+          7700
+        ],
+        [
+          4336,
+          7700
+        ]
+      ]
+    },
+    "82": {
+      "key": "forest_of_life",
+      "name": "Floresta da Vida",
+      "script": "res://world/locations/forest_of_life/map.gd",
+      "minimap": "res://world/locations/forest_of_life/minimapa.png",
+      "card_art": "res://ui/menus/deck_cards/forest_of_life.png",
+      "mask": "forest_walkable.bin",
+      "size": [
+        6016,
+        3328
+      ],
+      "mask_size": [
+        1504,
+        832
+      ],
+      "spawns": [
+        [
+          2750,
+          2800
+        ],
+        [
+          3250,
+          2800
+        ]
+      ]
+    },
+    "83": {
+      "key": "lava_pond",
+      "name": "Lava Pond",
+      "initiative": "speed",
+      "card_art": "res://ui/menus/deck_cards/lava_pond.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "lava_pond",
+      "size": [
+        2592,
+        2592
+      ],
+      "spawns": [
+        [
+          1160,
+          2396
+        ],
+        [
+          1400,
+          2396
+        ]
+      ],
+      "minimap": "res://modes/exploration/maps/data/perim_exportado/lagoa_de_lava/minimapa.png"
+    },
+    "84": {
+      "key": "mipedim_oasis",
+      "name": "Mipedim Oasis",
+      "initiative": "courage",
+      "card_art": "res://ui/menus/deck_cards/mipedim_oasis.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "mipedim_oasis",
+      "size": [
+        16384,
+        9216
+      ],
+      "spawns": [
+        [
+          3150,
+          3260
+        ],
+        [
+          3390,
+          3260
+        ]
+      ]
+    },
+    "85": {
+      "key": "fear_valley",
+      "name": "Fear Valley",
+      "initiative": "wisdom",
+      "card_art": "res://ui/menus/deck_cards/fear_valley.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "fear_valley",
+      "size": [
+        13312,
+        7424
+      ],
+      "spawns": [
+        [
+          6152,
+          3968
+        ],
+        [
+          6392,
+          3968
+        ]
+      ],
+      "minimap": "res://modes/exploration/maps/data/perim_exportado/vale_do_medo/minimapa.png"
+    },
+    "86": {
+      "key": "glacial_plains",
+      "name": "Glacier Plains",
+      "initiative": "power",
+      "card_art": "res://ui/menus/deck_cards/glacial_plains.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "glacial_plains",
+      "size": [
+        4992,
+        3328
+      ],
+      "spawns": [
+        [
+          2392,
+          2608
+        ],
+        [
+          2632,
+          2608
+        ]
+      ],
+      "minimap": "res://modes/exploration/maps/data/mapas_tiled/planicies_glaciais/minimapa.png"
+    },
+    "87": {
+      "key": "crystal_cave",
+      "name": "Crystal Cave",
+      "initiative": "speed",
+      "card_art": "res://ui/menus/deck_cards/crystal_cave.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "crystal_cave",
+      "size": [
+        2290,
+        2290
+      ],
+      "spawns": [
+        [
+          904,
+          1768
+        ],
+        [
+          1144,
+          1768
+        ]
+      ],
+      "minimap": "res://modes/exploration/maps/data/perim_exportado/caverna_de_cristal/minimapa.png"
+    },
+    "88": {
+      "key": "storm_tunnel",
+      "name": "Storm Tunnel",
+      "initiative": "power",
+      "card_art": "res://ui/menus/deck_cards/storm_tunnel.png",
+      "script": "res://modes/exploration/maps/imported_map.gd",
+      "constructor_key": "storm_tunnel",
+      "size": [
+        2172.5,
+        2172.5
+      ],
+      "spawns": [
+        [
+          966.25,
+          1830
+        ],
+        [
+          1206.25,
+          1830
+        ]
+      ],
+      "minimap": "res://modes/exploration/maps/data/perim_exportado/tunel_da_tempestade/minimapa.png"
+    }
+  },
+  "pending_location_maps": {}
+}

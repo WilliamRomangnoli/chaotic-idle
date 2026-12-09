@@ -1,0 +1,15 @@
+{
+  "key": "inferno_gust",
+  "reach": 220,
+  "active_seconds": 0.65,
+  "visual_seconds": 0.95,
+  "layers": [
+    "flame_wind",
+    "wind_arc",
+    "embers_smoke",
+    "procedural_embers",
+    "ground_shadow"
+  ],
+  "source": "user reference",
+  "runtime_tested": false
+}

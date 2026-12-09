@@ -1,0 +1,120 @@
+{
+  "formation": {
+    "frames": 8,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "main": {
+    "frames": 24,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      7,
+      8,
+      9,
+      8
+    ]
+  },
+  "crest": {
+    "frames": 16,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      7,
+      8,
+      9,
+      8
+    ]
+  },
+  "base": {
+    "frames": 16,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      7,
+      8,
+      9,
+      8
+    ]
+  },
+  "side_splash": {
+    "frames": 16,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "trail": {
+    "frames": 24,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      13,
+      14,
+      15
+    ]
+  },
+  "collapse": {
+    "frames": 24,
+    "columns": 8,
+    "cell_width": 256,
+    "cell_height": 256,
+    "anchor": [
+      128,
+      236
+    ],
+    "source_cels": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  }
+}

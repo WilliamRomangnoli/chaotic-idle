@@ -1,0 +1,1180 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": 0,
+      "key": "ektoplasm",
+      "asset_key": "ectoplasma",
+      "name": "Ektoplasm",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Ektoplasm",
+        "base": 0,
+        "check": [
+          "power",
+          50,
+          5
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
+      }
+    },
+    {
+      "id": 1,
+      "key": "rock_wave",
+      "asset_key": "rock_wave",
+      "name": "Rock Wave",
+      "category": "directional",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Rock Wave",
+        "base": 5,
+        "elements": {
+          "earth": 5
+        },
+        "check": [
+          "wisdom",
+          75,
+          10
+        ],
+        "parts": 5
+      },
+      "execution": {
+        "kind": "wave"
+      }
+    },
+    {
+      "id": 2,
+      "key": "skeletal_strike",
+      "asset_key": "skeletal_strike",
+      "name": "Skeletal Strike",
+      "category": "melee",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Skeletal Strike",
+        "base": 10,
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "melee"
+      }
+    },
+    {
+      "id": 3,
+      "key": "shadow_strike",
+      "asset_key": "shadow_strike",
+      "name": "Shadow Strike",
+      "category": "melee",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Shadow Strike",
+        "base": 0,
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "melee"
+      }
+    },
+    {
+      "id": 4,
+      "key": "power_pulse",
+      "asset_key": "power_pulse",
+      "name": "Power Pulse",
+      "category": "cone",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Power Pulse",
+        "base": 10,
+        "challenge": [
+          "power",
+          15,
+          10
+        ],
+        "parts": 7
+      },
+      "execution": {
+        "kind": "fan"
+      }
+    },
+    {
+      "id": 5,
+      "key": "lavalanche",
+      "asset_key": "lavalanche",
+      "name": "Lavalanche",
+      "category": "directional",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Lavalanche",
+        "base": 10,
+        "elements": {
+          "fire": 5,
+          "earth": 5
+        }
+      },
+      "execution": {
+        "kind": "projectile",
+        "projectile_range": 420,
+        "speed": 420,
+        "hit_radius": 24
+      }
+    },
+    {
+      "id": 6,
+      "key": "quick_exit",
+      "asset_key": "quick_exit",
+      "name": "Quick Exit",
+      "category": "utility",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "challenge": [
+          "wisdom",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "retreat"
+      }
+    },
+    {
+      "id": 7,
+      "key": "shriek_shock",
+      "asset_key": "shriek_shock",
+      "name": "Shriek Shock",
+      "category": "cone",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "check": [
+          "speed",
+          50,
+          5
+        ]
+      },
+      "execution": {
+        "kind": "cone"
+      }
+    },
+    {
+      "id": 8,
+      "key": "spirit_gust",
+      "asset_key": "sprit_gust",
+      "name": "Spirit Gust",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "check": [
+          "courage",
+          50,
+          5
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
+      }
+    },
+    {
+      "id": 9,
+      "key": "flashwarp",
+      "asset_key": "flashwarp",
+      "name": "Flashwarp",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "challenge": [
+          "power",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 10,
+      "key": "flash_mend",
+      "asset_key": "flash_mend",
+      "name": "Flash Mend",
+      "category": "utility",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "base": 0
+      },
+      "execution": {
+        "kind": "heal",
+        "pause": 0.2
+      },
+      "effects": {
+        "heal": 5,
+        "check": [
+          "wisdom",
+          50
+        ],
+        "utility_only": true
+      }
+    },
+    {
+      "id": 44,
+      "key": "vine_snare",
+      "asset_key": "vine_snare",
+      "name": "Vine Snare",
+      "category": "zone",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 5,
+        "elements": {
+          "earth": 5
+        }
+      },
+      "execution": {
+        "kind": "barrier",
+        "reach": 250
+      },
+      "effects": {
+        "element": "earth",
+        "stat": "speed",
+        "delta": -25,
+        "persistent": true
+      }
+    },
+    {
+      "id": 45,
+      "key": "flash_kick",
+      "asset_key": "flash_kick",
+      "name": "Flash Kick",
+      "category": "melee",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 5
+      },
+      "execution": {
+        "kind": "lunge",
+        "pause": 0.2
+      },
+      "effects": {
+        "advance": 30.0
+      }
+    },
+    {
+      "id": 46,
+      "key": "inferno_gust",
+      "asset_key": "inferno_gust",
+      "name": "Inferno Gust",
+      "category": "cone",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "elements": {
+          "fire": 5,
+          "air": 5
+        },
+        "challenge": [
+          "speed",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "sweep",
+        "reach": 220,
+        "duration": 0.65
+      }
+    },
+    {
+      "id": 47,
+      "key": "lightning_burst",
+      "asset_key": "lightning_burst",
+      "name": "Lightning Burst",
+      "category": "area",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 5,
+        "elements": {
+          "air": 5
+        }
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.4,
+        "reach": 240,
+        "radius": 48
+      },
+      "effects": {
+        "element": "air",
+        "stat": "power",
+        "delta": -25
+      }
+    },
+    {
+      "id": 48,
+      "key": "rustoxic",
+      "asset_key": "rustoxic",
+      "name": "Rustoxic",
+      "category": "cone",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "elements": {
+          "earth": 5,
+          "water": 5
+        },
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "sweep",
+        "reach": 200,
+        "duration": 0.75
+      }
+    },
+    {
+      "id": 49,
+      "key": "torrent_of_flame",
+      "asset_key": "torrent_of_flame",
+      "name": "Torrent of Flame",
+      "category": "zone",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "base": 0,
+        "elements": {
+          "fire": 10,
+          "water": 10
+        }
+      },
+      "execution": {
+        "kind": "periodic",
+        "reach": 250
+      },
+      "effects": {
+        "periodic": true,
+        "persistent": true
+      }
+    },
+    {
+      "id": 50,
+      "key": "rip_tide",
+      "asset_key": "rip_tide",
+      "name": "Rip Tide",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "base": 5,
+        "elements": {
+          "water": 5
+        }
+      },
+      "execution": {
+        "kind": "split",
+        "reach": 220
+      },
+      "effects": {
+        "element": "water",
+        "stat": "courage",
+        "delta": -25
+      }
+    },
+    {
+      "id": 51,
+      "key": "allmageddon",
+      "asset_key": "allmageddon",
+      "name": "Allmageddon",
+      "category": "area",
+      "cost": 5,
+      "max_copies": 1,
+      "damage": {
+        "base": 10,
+        "elements": {
+          "fire": 10,
+          "air": 10,
+          "earth": 10,
+          "water": 10
+        }
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.9,
+        "reach": 240,
+        "radius": 85,
+        "pause": 0.4
+      }
+    },
+    {
+      "id": 52,
+      "key": "frost_blight",
+      "asset_key": "frost_blight",
+      "name": "Frost Blight",
+      "category": "directional",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Frost Blight",
+        "base": 5,
+        "elements": {
+          "water": 5
+        },
+        "check": [
+          "speed",
+          75,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 355.5555556,
+        "projectile_range": 320,
+        "projectile_delay": 0.4,
+        "hit_radius": 42.5,
+        "cooldown": 8
+      },
+      "effects": {
+        "slow": {
+          "duration": 3.0,
+          "amount": 0.35
+        }
+      }
+    },
+    {
+      "id": 53,
+      "key": "unsanity",
+      "asset_key": "unsanity",
+      "name": "Unsanity",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Unsanity",
+        "base": 0,
+        "elements": {
+          "air": 5,
+          "water": 5
+        },
+        "challenge": [
+          "wisdom",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
+      }
+    },
+    {
+      "id": 54,
+      "key": "ember_swarm",
+      "asset_key": "ember_swarm",
+      "name": "Ember Swarm",
+      "category": "area",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Ember Swarm",
+        "base": 5,
+        "elements": {
+          "fire": 5
+        }
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.9,
+        "reach": 400,
+        "radius": 100
+      },
+      "effects": {
+        "stat": "wisdom",
+        "element": "fire",
+        "delta": -25
+      }
+    },
+    {
+      "id": 55,
+      "key": "delerium",
+      "asset_key": "delerium",
+      "name": "Delerium",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Delerium",
+        "base": 0,
+        "check": [
+          "wisdom",
+          50,
+          5
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
+      }
+    },
+    {
+      "id": 56,
+      "key": "thunder_shout",
+      "asset_key": "thunder_shout",
+      "name": "Thunder Shout",
+      "category": "cone",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Thunder Shout",
+        "base": 0,
+        "elements": {
+          "air": 10,
+          "earth": 10
+        }
+      },
+      "execution": {
+        "kind": "cone"
+      }
+    },
+    {
+      "id": 57,
+      "key": "steam_rage",
+      "asset_key": "steam_rage",
+      "name": "Steam Rage",
+      "category": "area",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Steam Rage",
+        "base": 0,
+        "elements": {
+          "fire": 5,
+          "water": 5
+        }
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.65,
+        "reach": 250,
+        "radius": 80
+      }
+    },
+    {
+      "id": 58,
+      "key": "pebblestorm",
+      "asset_key": "pebblestorm",
+      "name": "Pebblestorm",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Pebblestorm",
+        "base": 0,
+        "elements": {
+          "air": 5,
+          "earth": 5
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 59,
+      "key": "viperlash",
+      "asset_key": "viperlash",
+      "name": "Viperlash",
+      "category": "directional",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Viperlash",
+        "base": 15
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 600,
+        "projectile_range": 170,
+        "projectile_delay": 0.8,
+        "pause": 1.35
+      }
+    },
+    {
+      "id": 60,
+      "key": "ash_torrent",
+      "asset_key": "ash_torrent",
+      "name": "Ash Torrent",
+      "category": "cone",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Ash Torrent",
+        "base": 0,
+        "elements": {
+          "fire": 5,
+          "earth": 5
+        },
+        "challenge": [
+          "power",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "cone"
+      }
+    },
+    {
+      "id": 61,
+      "key": "paral_eyes",
+      "asset_key": "paral_eyes",
+      "name": "Paral-Eyes",
+      "category": "directional",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Paral-Eyes",
+        "base": 10,
+        "challenge": [
+          "speed",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile",
+        "speed": 240,
+        "projectile_range": 420
+      }
+    },
+    {
+      "id": 62,
+      "key": "sludge_gush",
+      "asset_key": "sludge_gush",
+      "name": "Sludge Gush",
+      "category": "directional",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Sludge Gush",
+        "base": 10,
+        "elements": {
+          "earth": 5,
+          "water": 5
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 63,
+      "key": "flame_orb",
+      "asset_key": "flame_orb",
+      "name": "Flame Orb",
+      "category": "directional",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Flame Orb",
+        "base": 5,
+        "elements": {
+          "fire": 5
+        },
+        "check": [
+          "power",
+          75,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 64,
+      "key": "fearocity",
+      "asset_key": "fearocity",
+      "name": "Fearocity",
+      "category": "directional",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Fearocity",
+        "base": 5,
+        "elements": {
+          "air": 5
+        },
+        "check": [
+          "courage",
+          75,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 65,
+      "key": "velocitrap",
+      "asset_key": "velocitrap",
+      "name": "Velocitrap",
+      "category": "area",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Velocitrap",
+        "base": 0,
+        "challenge": [
+          "speed",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.65,
+        "reach": 250,
+        "radius": 80
+      }
+    },
+    {
+      "id": 66,
+      "key": "sleep_sting",
+      "asset_key": "sleep_sting",
+      "name": "Sleep Sting",
+      "category": "melee",
+      "cost": 2,
+      "max_copies": 2,
+      "damage": {
+        "name": "Sleep Sting",
+        "base": 10,
+        "challenge": [
+          "wisdom",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "melee"
+      }
+    },
+    {
+      "id": 67,
+      "key": "hail_storm",
+      "asset_key": "hail_storm",
+      "name": "Hail Storm",
+      "category": "area",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Hail Storm",
+        "base": 10,
+        "elements": {
+          "air": 5,
+          "water": 5
+        }
+      },
+      "execution": {
+        "kind": "area",
+        "delay": 0.65,
+        "reach": 250,
+        "radius": 80
+      }
+    },
+    {
+      "id": 68,
+      "key": "toxic_gust",
+      "asset_key": "toxic_gust",
+      "name": "Toxic Gust",
+      "category": "directional",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Toxic Gust",
+        "base": 10,
+        "elements": {
+          "fire": 5,
+          "air": 5
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 69,
+      "key": "lucky_shot",
+      "asset_key": "lucky_shot",
+      "name": "Lucky Shot",
+      "category": "directional",
+      "cost": 4,
+      "max_copies": 1,
+      "damage": {
+        "name": "Lucky Shot",
+        "base": 0,
+        "all_lower": 40
+      },
+      "execution": {
+        "kind": "projectile"
+      }
+    },
+    {
+      "id": 70,
+      "key": "megaroar",
+      "asset_key": "megaroar",
+      "name": "Megaroar",
+      "category": "area",
+      "cost": 4,
+      "max_copies": 1,
+      "damage": {
+        "name": "Megaroar",
+        "base": 0,
+        "checks": [
+          [
+            "courage",
+            70,
+            10
+          ],
+          [
+            "power",
+            70,
+            10
+          ],
+          [
+            "wisdom",
+            70,
+            10
+          ],
+          [
+            "speed",
+            70,
+            10
+          ]
+        ]
+      },
+      "execution": {
+        "kind": "radial",
+        "radius": 280,
+        "delay": 0.45,
+        "duration": 0.65,
+        "pause": 0.45,
+        "cooldown": 20
+      }
+    },
+    {
+      "id": 71,
+      "key": "evaporize",
+      "asset_key": "evaporize",
+      "name": "Evaporize",
+      "category": "utility",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Evaporize",
+        "base": 0
+      },
+      "execution": {
+        "kind": "heal"
+      },
+      "effects": {
+        "utility_only": true,
+        "challenge": [
+          "courage",
+          15
+        ],
+        "heal": 10
+      }
+    },
+    {
+      "id": 72,
+      "key": "coil_crush",
+      "asset_key": "coil_crush",
+      "name": "Coil Crush",
+      "category": "melee",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Coil Crush",
+        "base": 5
+      },
+      "execution": {
+        "kind": "melee"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "destroy_gear",
+            "check": [
+              "power",
+              75
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "key": "degenervate",
+      "asset_key": "degenervate",
+      "name": "Degenervate",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Degenervate",
+        "base": 0
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "reduce_all",
+            "element": "water",
+            "amount": 25
+          },
+          {
+            "op": "lose_element",
+            "element": "water"
+          }
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "key": "incinerase",
+      "asset_key": "incinerase",
+      "name": "Incinerase",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Incinerase",
+        "base": 0,
+        "elements": {
+          "fire": 10
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "lose_element",
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "key": "iron_balls",
+      "asset_key": "iron_balls",
+      "name": "Iron Balls",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Iron Balls",
+        "base": 0
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "generic_mugic_only",
+            "duration": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "key": "tornado_tackle",
+      "asset_key": "tornado_tackle",
+      "name": "Tornado Tackle",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Tornado Tackle",
+        "base": 0,
+        "elements": {
+          "air": 0
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "shuffle_decks",
+            "element": "air"
+          }
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "key": "windslash",
+      "asset_key": "windslash",
+      "name": "Windslash",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Windslash",
+        "base": 5
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "restore_gear"
+          }
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "key": "hive_call",
+      "asset_key": "hive_call",
+      "name": "Hive Call",
+      "category": "utility",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Hive Call",
+        "base": 0
+      },
+      "execution": {
+        "kind": "heal"
+      },
+      "effects": {
+        "utility_only": true,
+        "hive_call": true
+      }
+    },
+    {
+      "id": 79,
+      "key": "telekinetic_bolt",
+      "asset_key": "telekinetic_bolt",
+      "name": "Telekinetic Bolt",
+      "category": "directional",
+      "cost": 3,
+      "max_copies": 2,
+      "damage": {
+        "name": "Telekinetic Bolt",
+        "base": 10,
+        "challenge": [
+          "courage",
+          15,
+          10
+        ]
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "heal",
+            "challenge": [
+              "wisdom",
+              15
+            ],
+            "amount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "key": "mirthquake",
+      "asset_key": "mirthquake",
+      "name": "Mirthquake",
+      "category": "directional",
+      "cost": 0,
+      "max_copies": 2,
+      "damage": {
+        "name": "Mirthquake",
+        "base": 0,
+        "elements": {
+          "earth": 0
+        }
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "special": [
+          {
+            "op": "lose_element",
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "key": "squeeze_play",
+      "asset_key": "squeeze_play",
+      "name": "Squeeze Play",
+      "category": "directional",
+      "cost": 1,
+      "max_copies": 2,
+      "damage": {
+        "name": "Squeeze Play",
+        "base": 5
+      },
+      "execution": {
+        "kind": "projectile"
+      },
+      "effects": {
+        "squeeze_play": true
+      }
+    }
+  ]
+}

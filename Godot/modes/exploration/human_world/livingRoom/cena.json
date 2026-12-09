@@ -1,0 +1,64 @@
+{
+  "area": "livingRoom",
+  "largura": 384.0,
+  "altura": 352.0,
+  "escala_das_imagens": 2.0,
+  "chao": {
+    "imagem": "chao.png",
+    "x": 0.0,
+    "y": 0.0,
+    "largura": 384.0,
+    "altura": 352.0
+  },
+  "colisao": "colisao.png",
+  "pecas": [
+    {
+      "imagem": "peca_000.png",
+      "x": 48.0,
+      "y": 60.0,
+      "largura": 148.0,
+      "altura": 34.0,
+      "profundidade": 94.0,
+      "grupo": 0,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_001.png",
+      "x": 270.0,
+      "y": 60.0,
+      "largura": 58.0,
+      "altura": 34.0,
+      "profundidade": 94.0,
+      "grupo": 1,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_002.png",
+      "x": 64.0,
+      "y": 146.0,
+      "largura": 72.0,
+      "altura": 34.0,
+      "profundidade": 180.0,
+      "grupo": 2,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_003.png",
+      "x": 224.0,
+      "y": 156.0,
+      "largura": 76.0,
+      "altura": 52.0,
+      "profundidade": 208.0,
+      "grupo": 3,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    }
+  ]
+}

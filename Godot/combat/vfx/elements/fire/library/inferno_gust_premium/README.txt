@@ -1,0 +1,1 @@
+Extrair na raiz do projeto. Visual universal, sem alterar dano ou servidor. Texturas extraidas da referencia e animadas por codigo. Testar no treino e PvP. Sem teste de runtime neste ambiente.

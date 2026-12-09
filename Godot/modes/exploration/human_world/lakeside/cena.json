@@ -1,0 +1,160 @@
+{
+  "area": "lakeside",
+  "largura": 384.0,
+  "altura": 352.0,
+  "escala_das_imagens": 2.0,
+  "chao": {
+    "imagem": "chao.png",
+    "x": 0.0,
+    "y": 0.0,
+    "largura": 384.0,
+    "altura": 352.0
+  },
+  "colisao": "colisao.png",
+  "pecas": [
+    {
+      "imagem": "peca_000.png",
+      "x": 327.4894736842105,
+      "y": -13.199999999999996,
+      "largura": 53.02105263157898,
+      "altura": 57.199999999999996,
+      "profundidade": 43.0,
+      "grupo": 0,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_001.png",
+      "x": 288.44,
+      "y": -4.480000000000004,
+      "largura": 43.120000000000005,
+      "altura": 76.48,
+      "profundidade": 71.0,
+      "grupo": 1,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_002.png",
+      "x": 21.080000000000002,
+      "y": 8.64,
+      "largura": 37.84,
+      "altura": 67.36,
+      "profundidade": 75.0,
+      "grupo": 2,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_003.png",
+      "x": 310.0,
+      "y": 70.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 100.0,
+      "grupo": 3,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_004.png",
+      "x": 262.0,
+      "y": 82.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 112.0,
+      "grupo": 4,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_005.png",
+      "x": 280.0,
+      "y": 114.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 144.0,
+      "grupo": 5,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_006.png",
+      "x": 322.0,
+      "y": 126.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 156.0,
+      "grupo": 6,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_007.png",
+      "x": 258.0,
+      "y": 156.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 186.0,
+      "grupo": 7,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_008.png",
+      "x": 302.0,
+      "y": 174.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 204.0,
+      "grupo": 8,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_009.png",
+      "x": 326.0,
+      "y": 200.0,
+      "largura": 50.0,
+      "altura": 36.0,
+      "profundidade": 230.0,
+      "grupo": 9,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_010.png",
+      "x": 15.43356415478615,
+      "y": 264.64,
+      "largura": 41.13287169042769,
+      "altura": 67.36000000000001,
+      "profundidade": 331.0,
+      "grupo": 10,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    },
+    {
+      "imagem": "peca_011.png",
+      "x": 301.08,
+      "y": 280.64,
+      "largura": 37.84000000000003,
+      "altura": 67.36000000000001,
+      "profundidade": 347.0,
+      "grupo": 11,
+      "grupo_compartilhado": false,
+      "checa_transparencia": false,
+      "balanco": 0.0
+    }
+  ]
+}

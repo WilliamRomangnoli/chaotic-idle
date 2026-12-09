@@ -1,0 +1,212 @@
+{
+  "air_formation.png": {
+    "frames": 8,
+    "columns": 8,
+    "rows": 1,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_growth.png": {
+    "frames": 8,
+    "columns": 8,
+    "rows": 1,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_tornado_body.png": {
+    "frames": 32,
+    "columns": 8,
+    "rows": 4,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_tornado_crest.png": {
+    "frames": 32,
+    "columns": 8,
+    "rows": 4,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_tornado_base.png": {
+    "frames": 24,
+    "columns": 8,
+    "rows": 3,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_spiral.png": {
+    "frames": 24,
+    "columns": 8,
+    "rows": 3,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_turbulence.png": {
+    "frames": 24,
+    "columns": 8,
+    "rows": 3,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_dust.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_debris.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_fire_spiral.png": {
+    "frames": 32,
+    "columns": 8,
+    "rows": 4,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_embers.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_trail.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_impact.png": {
+    "frames": 24,
+    "columns": 8,
+    "rows": 3,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_collapse.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  },
+  "air_dissipation.png": {
+    "frames": 16,
+    "columns": 8,
+    "rows": 2,
+    "cell": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "anchor": [
+      128,
+      210
+    ]
+  }
+}

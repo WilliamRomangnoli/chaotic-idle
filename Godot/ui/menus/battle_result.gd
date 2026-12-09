@@ -3,6 +3,7 @@ extends CanvasLayer
 var outcome: int = 0
 var reason: String = ""
 var leaving := false
+var training := false
 signal rematch_requested
 signal exit_requested
 var rematch_button: Button
@@ -43,14 +44,14 @@ func _ready() -> void:
 	rematch_status = Label.new()
 	rematch_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(rematch_status)
-	rematch_button = _button("REMATCH", Color("594722"))
+	rematch_button = _button("RETRY" if training else "REMATCH", Color("594722"))
 	column.add_child(rematch_button)
 	rematch_button.pressed.connect(_request_rematch)
 	if reason == "desconexão":
 		unavailable()
-	var again := _button("NEW MATCH", Color("26262c"))
+	var again := _button("SELECT DECK" if training else "NEW MATCH", Color("26262c"))
 	column.add_child(again)
-	again.pressed.connect(_leave.bind("res://modes/pvp/pvp_online.tscn"))
+	again.pressed.connect(_leave.bind("res://ui/menus/deck_training_selection.tscn" if training else "res://modes/pvp/pvp_online.tscn"))
 	var menu := _button("MAIN MENU", Color("26262c"))
 	column.add_child(menu)
 	menu.pressed.connect(_leave.bind("res://ui/menus/main_menu.tscn"))

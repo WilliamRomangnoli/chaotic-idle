@@ -1,0 +1,212 @@
+{
+  "cast_circle": {
+    "file": "cast_circle.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "frost_spiral": {
+    "file": "frost_spiral.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "hail_small": {
+    "file": "hail_small.png",
+    "frames": 8,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "hail_medium": {
+    "file": "hail_medium.png",
+    "frames": 8,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "hail_large": {
+    "file": "hail_large.png",
+    "frames": 8,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "ice_lance": {
+    "file": "ice_lance.png",
+    "frames": 8,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "frost_trail": {
+    "file": "frost_trail.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "impact_small": {
+    "file": "impact_small.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "impact_large": {
+    "file": "impact_large.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "ice_explosion": {
+    "file": "ice_explosion.png",
+    "frames": 24,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "crystal_growth": {
+    "file": "crystal_growth.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      116
+    ]
+  },
+  "crystal_break": {
+    "file": "crystal_break.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      116
+    ]
+  },
+  "frozen_ground": {
+    "file": "frozen_ground.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "frost_mist": {
+    "file": "frost_mist.png",
+    "frames": 24,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  },
+  "dissipation": {
+    "file": "dissipation.png",
+    "frames": 16,
+    "columns": 8,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 24,
+    "anchor": [
+      64,
+      64
+    ]
+  }
+}

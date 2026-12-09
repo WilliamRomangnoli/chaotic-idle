@@ -1,0 +1,1 @@
+Instalar sobre V1.11.2 e entregas 01-03 da V1.11.3. Testar -slot 1 Fearocity. Visual sincronizado ao tempo do executor original; sem alteracao de servidor. Godot nao executado. Testar treino, PvP e Web/mobile.
